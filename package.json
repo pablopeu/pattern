@@ -34,6 +34,7 @@
     "share:benchmark": "node scripts/share-benchmark.mjs",
     "test:share:php": "node scripts/share-php-test.mjs",
     "test:share:browser": "node scripts/share-browser-test.mjs",
+    "examples:metadata": "node scripts/generate-example-metadata.mjs",
     "build:dist": "npm run build && node scripts/share-manifest.mjs"
   },
   "dependencies": {

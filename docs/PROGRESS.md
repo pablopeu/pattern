@@ -1548,3 +1548,39 @@ inicia otro incremento. Monitor conserva timer real, secundaria sólo avisa.
   230 E2E (216 reutilizadas+14 nuevas ejecuciones),16 estáticas,21 validadores,
   PHP37 y12 aperturas compiladas. Evidencia: .runtime/qa/
   2026-12-03T19-04-19-147Z-a62920cb/report.json. Servicios LAN conservados.
+
+
+## Saneamiento · Catálogo y diálogos bajo demanda
+
+- Catálogo de presentación separado de los constructores:23 descriptores generados,
+  miniaturas locales verificadas y metadatos públicos idénticos a la base.
+  Abrir/explorar la galería no construye estudios; seleccionar crea sólo el elegido.
+- Ocho diálogos diferidos con caché del módulo, espera cancelable y error que
+  conserva el acceso al guardado. Cancelación evita aperturas y creación tardías.
+- API síncrona, fallback histórico, geometrías, fixtures y atribuciones conservados.
+- FAST dirigida PASS5 unitarias/3 E2E (11s). Primera FAST detectó inferencia de tipos
+  en el loader: corregida con fábricas async tipadas, sin relajar TypeScript.
+- Una medición inicial con Suspense mostró300ms extra; cargador explícito elimina
+  esa espera. Build compilado:8 aperturas correctas, muestra local83–135ms.
+- JS inicial1285719→1144710 bytes; gzip local405498→359436. No se atribuye ahorro
+  de bytes a mejoras de latencia o a compresión real del hosting.
+- FULL de cierre en curso; después separación de responsabilidades de UI/estado.
+- FULL inicial:1190 unitarias correctas y221/233 E2E;12 esperas asumían carga
+  síncrona o confundían cancelar apertura/cálculo. Se espera galería cerrada,
+  ID realmente persistido y diálogo de exportación concreto; comparaciones de
+  fuente, geometría y archivo intactas. FAST de los5 archivos PASS39/39 (79s).
+  FULL final en curso con evidencia anterior íntegra reutilizable por archivo.
+- Diagnóstico de caché: una FULL fresca tenía proofs vacíos y se rechazaba como
+  candidata aun con archivos íntegros aprobados. Segunda FULL cancelada antes del
+  cierre para corregir el guard; su E2E incompleta no se reutiliza.2 regresiones
+  nuevas PASS: reutilización real sin lanzar Playwright y rechazo de hashes
+  heredados ausentes/alterados. FULL final posterior a la corrección en curso.
+- FULL final PASS36 pasos/170s:37 infraestructura,1190 unitarias,233 E2E
+  (32 archivos completos reutilizados:194+39 casos),16 estáticas,21 validadores,
+  PHP37,12 enlaces y16 aperturas de funciones. No se reutiliza la E2E cancelada.
+  Reporte .runtime/qa/2026-12-03T19-51-32-315Z-15e6cda8/report.json.
+- Carga inicial relativa1144710 bytes, gzip359436 frente a1285719/gzip405498 de
+  la base. Primeras aperturas finales90–138ms en local; mediciones firmadas en
+  la evidencia del gate. Sin porcentajes de mejora de latencia ni de hosting.
+- Siguiente: separación de responsabilidades de App/Canvas/estado; saneamiento
+  global pendiente. Servicios LAN conservados, cierre/push autorizado.

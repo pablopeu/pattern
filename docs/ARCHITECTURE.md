@@ -156,3 +156,25 @@ inferior y color inicial azul. Elegir color en los controles de relleno activa
 la herramienta y actualiza el color vigente. sceneLayers ordena rellenos
 regionales bajo los ejes de su conjunto; la paleta de composiciones conserva
 la misma clase de color primaria al separar siluetas y detalles.
+
+## Carga de funciones y catálogo
+
+App mantiene el editor y el guardado disponibles y carga ocho diálogos al abrirlos.
+`ui/DeferredDialog.tsx` cachea sólo el módulo de cada función; conserva el lienzo
+montado y muestra una espera modal cancelable. Una descarga fallida ofrece cerrar
+para guardar y recargar; cancelar evita aperturas tardías. El estado propio del
+diálogo se crea nuevamente al abrirlo, no se comparte con otras sesiones.
+
+ExampleGallery usa `examples/catalog-metadata.json`, una proyección de presentación
+sin geometría ni constructores, y miniaturas ya capturadas con el motor real.
+`npm run examples:metadata` regenera esa proyección mediante Vite en middleware,
+sin abrir otro puerto LAN. Una regresión compara los23 descriptores con el catálogo
+canónico y comprueba sus imágenes locales. Los cambios de texto se realizan en sus
+fuentes y se regenera la proyección; no se mantiene otra descripción a mano.
+
+`examples/lazy-entry.ts` deriva metadatos del constructor sólo cuando un consumidor
+los pide y conserva únicamente esos metadatos. `examples/load.ts` carga los
+constructores y crea sólo el estudio elegido; una selección cancelada no construye
+su proyecto al finalizar la descarga. En esa ruta, los constructores históricos quedan en otro
+módulo, consultado sólo para identificadores antiguos. La API síncrona del catálogo
+se conserva para fixtures, regresiones y herramientas.

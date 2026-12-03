@@ -139,6 +139,8 @@ test('integridad: idioma, tema y modo no modifican un proyecto complejo ni el hi
   const gallery = page.getByRole('dialog', { name: 'Galería de ejemplos' });
   await gallery.getByLabel('Buscar ejemplos').fill('Límite cuadrado');
   await gallery.getByRole('button', { name: /Abrir ejemplo Peces · Límite cuadrado/ }).click();
+  await expect(gallery).toBeHidden();
+  await expect.poll(async () => (await model(page))?.metadata.example?.id).toBe('v3-escher-square');
   await ready(page);
   const before = await model(page);
   await page.locator('.experience-menu summary').click();

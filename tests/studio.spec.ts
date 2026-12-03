@@ -457,7 +457,9 @@ test('SVG: preserveAspectRatio, viewport físico y escalado no uniforme conserva
 test('la exportación se puede cancelar y reintentar sin cambiar el documento', async ({ page }) => {
   await ready(page);
   await page.getByRole('button', { name: 'Exportar', exact: true }).click();
-  await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Exportar patrón', exact: true });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Cancelar', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('cancelada');
   await (await field(page, 'Qué exportar')).selectOption('tile');
   await expect(page.getByRole('button', { name: 'Descargar archivo', exact: true })).toBeEnabled();

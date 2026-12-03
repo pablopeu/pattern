@@ -6,43 +6,44 @@ saneamiento incremental posterior a la auditoría del sistema.
 
 ## Incremento de saneamiento
 
-- Enlaces compartidos: manifest generado por Vite, base única del sitio, ID en
-  atributo HTML y CSP sin scripts inline/eval. Funcionan las rutas normales,
-  con barra final y por query en raíz y subcarpetas.
-- Paper core conserva la geometría sin el compilador PaperScript: el bundle
-  correspondiente pasa de241115 a211728 bytes sin comprimir.
-- Publicación y retiro coordinan límites, idempotencia y contadores con un
-  lock de mutación breve. Compresión y miniaturas quedan fuera del lock.
-- QA selecciona las regresiones específicas de compartir, animación, esfera
-  e idioma/experiencia. PHP real y apertura del frontend compilado son pasos
-  obligatorios del gate correspondiente; las huellas incluyen PHP/extensiones.
-- Continuidad abreviada y documentación de formato/operación puesta al día.
+El cierre anterior99b96f2 corrigió enlaces compartidos/CSP y límites concurrentes,
+incorporó PHP real al gate y sustituyó Paper completo por Paper core. Su FULL pasó
+1185 unitarias,230 E2E,37 comprobaciones PHP y12 aperturas reales de enlaces.
+
+Ahora ocho diálogos se cargan bajo demanda, con espera cancelable y salida ante
+fallos que permite guardar. La galería muestra23 descriptores generados y sus
+miniaturas reales sin construir proyectos; se crea sólo el elegido. La API
+síncrona y los constructores históricos siguen disponibles. Metadatos públicos,
+geometrías, fixtures, atribuciones y logo se conservan.
 
 ## Verificación de este incremento
 
-Dirigidas correctas:37 comprobaciones PHP con varios workers,9 aperturas
-compiladas en Chromium (tres formas de URL en tres ubicaciones),3 pruebas del
-selector de QA. FAST PASS:35 infraestructura,859 unitarias y216 E2E (431s). FULL PASS:35 infraestructura,1185 unitarias,230 E2E,16 estáticas;34 pasos en179s.
-PHP37/37 y apertura compilada12/12 (9 relativas+3 base fija), validadores21/21.
-De230 E2E,216 reutilizan evidencia íntegra de la FAST y14 se ejecutaron al cerrar.
-Reporte: .runtime/qa/2026-12-03T19-04-19-147Z-a62920cb/report.json.
-La validación vigente corresponde al gate de este cierre.
+FULL PASS:36 pasos en170s,37 infraestructura,1190 unitarias,233 E2E y16 estáticas.
+También21 validadores independientes,37 comprobaciones PHP,12 aperturas reales de
+enlaces y16 primeras aperturas de funciones en ambos builds. E2E reúne32 archivos
+completos con entradas/inventario idénticos:194 casos íntegros de la primera FULL y
+39 de la FAST posterior a corregir esperas. La corrida cancelada no se reutiliza.
 
-La primera prueba compilada detectó el compilador PaperScript incompatible con
-CSP; se sustituyó por Paper core. Una FAST se canceló para aplicar esa corrección:
-no se consideró PASS ni se reutilizó su E2E incompleta. Las pruebas comparan la
-fuente íntegra del estudio de corte; los fixtures históricos se conservan intactos.
+Las regresiones ahora esperan el ID realmente persistido y distinguen cancelar
+apertura de cancelar cálculo; conservan todas sus comparaciones. La caché acepta
+una corrida fresca sin pruebas heredadas y sigue rechazando cadenas heredadas
+sin hashes o alteradas;2 pruebas nuevas lo verifican con archivos reales.
+
+JS inicial1285719→1144710 bytes (11,0% menos); gzip local405498→359436 bytes.
+Se contabilizan entrada y preloads del HTML. Muestra local final de primeras
+aperturas90–138ms, sin emulación de red/CPU. No describe la compresión o latencia
+del hosting; los módulos y workers diferidos se descargan al usarlos.
+
+Evidencia: .runtime/qa/2026-12-03T19-51-32-315Z-15e6cda8/report.json;
+mediciones en sus static-root-artifacts/loading.json y static-sub-artifacts/
+loading.json, incluidas en los hashes del gate.
 
 ## Siguiente trabajo
 
-1. Separar metadatos del catálogo y construir sólo el estudio elegido; cargar
-   diálogos opcionales bajo demanda y medir carga inicial/primera apertura.
-2. Extraer responsabilidades de App/Canvas/estado; perfilar historial/autosave
-   antes de sustituir sus estrategias.
-3. Mantener explícitos el recálculo de Fill linkeado en ciertos ejemplos, la
-   galería restante y la telemetría de cupo no disponible del monitor.
-
-No se declara completo el saneamiento ni se implementan PRD locales nuevos.
+Separar responsabilidades de App/Canvas/estado y perfilar historial/autosave.
+Siguen explícitos el recálculo de Fill linkeado en ciertos ejemplos, la galería
+restante y la telemetría de cupo no disponible. El saneamiento global continúa;
+los PRD locales futuros permanecen intactos.
 
 ## Operación y aceptación
 

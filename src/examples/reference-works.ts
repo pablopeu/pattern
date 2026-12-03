@@ -9,6 +9,7 @@ import { defaultSphereVisualization } from '../visualization/model';
 import { createTileFill } from '../fill/service';
 import { drawingStyle } from '../app/styles';
 import type { CatalogExample } from './archive';
+import { lazyExample } from './lazy-entry';
 import {
   gdjFishTessellation,
   nightDayBirds,
@@ -348,21 +349,12 @@ function sphereProject(): Project {
 
 export const referenceExamplesAll: CatalogExample[] = [
   ...referenceExamples,
-  ...[
-    spiralLizards,
-    nightDayBirds,
-    torturedLizards,
-    gdjFishTessellation,
-  ].map((create) => {
-    const draft = create(),
-      example = draft.metadata.example!;
-    return {
-      ...example,
-      title: draft.metadata.name,
-      featured: true,
-      create,
-    } satisfies CatalogExample;
-  }),
+  ...([
+    ['gallery-spiral-lizards', spiralLizards],
+    ['gallery-night-day', nightDayBirds],
+    ['gallery-tortured-lizard', torturedLizards],
+    ['gallery-gdj-fish', gdjFishTessellation],
+  ] satisfies [string, () => Project][]).map(([id, create]) => lazyExample(id, create)),
   {
     id: 'gallery-sphere-icosa',
     category: 'Esféricas',

@@ -1,21 +1,20 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import type { Project } from '../app/model';
+import { loadExample } from '../examples/load';
 import { Modal } from './Modal';
-import { exampleCatalog, catalogTitle } from '../examples/catalog';
-import { compositionThumbnail } from '../composition/preview';
-import { resolvePattern } from '../symmetry/config';
+import { exampleCards } from '../examples/metadata';
 import { tr, useI18n } from '../i18n';
 import { friendlyCategoryLabel } from '../app/ui-mode';
 export function ExampleGallery({
   onSelect,
   onClose,
 }: {
-  onSelect: (id: string) => void;
+  onSelect: (project: Project) => void;
   onClose: () => void;
 }) {
   const experience = useI18n(),
     simple = experience.uiMode === 'simple',
-    displayCategory = (value: string) =>
-      tr((simple && friendlyCategoryLabel(value)) || value);
+    displayCategory = (value: string) => tr((simple && friendlyCategoryLabel(value)) || value);
   const [viewport, setViewport] = useState({ width: innerWidth, height: innerHeight });
   const narrow = viewport.width < 650;
   useEffect(() => {
@@ -26,24 +25,43 @@ export function ExampleGallery({
   const [query, setQuery] = useState(''),
     [category, setCategory] = useState('Todas'),
     [page, setPage] = useState(0);
-  const entries = useMemo(
-    () =>
-      exampleCatalog.map((entry) => {
-        const project = entry.create();
-        return {
-          ...entry,
-          title: tr(catalogTitle(entry)),
-          thumbnail:
-            entry.thumbnail ??
-            compositionThumbnail(
-              resolvePattern(project.patterns[0], project),
-              undefined,
-              project.preferences.background,
-            ),
-        };
-      }),
-    [],
-  );
+  const [pending, setPending] = useState(''),
+    [error, setError] = useState('');
+  const mounted = useRef(true),
+    selecting = useRef(false);
+  const controller = useRef<AbortController | null>(null);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      controller.current?.abort();
+    };
+  }, []);
+  const select = async (id: string) => {
+    if (selecting.current) return;
+    selecting.current = true;
+    setPending(id);
+    setError('');
+    const current = new AbortController();
+    controller.current = current;
+    try {
+      const project = await loadExample(id, current.signal);
+      if (mounted.current) onSelect(project);
+    } catch {
+      if (mounted.current)
+        setError(
+          tr('No se pudo abrir esta función') +
+            '. ' +
+            tr('Guardá el estudio y recargá la página para volver a intentarlo.'),
+        );
+    } finally {
+      if (mounted.current) {
+        selecting.current = false;
+        setPending('');
+      }
+    }
+  };
+  const entries = exampleCards.map((entry) => ({ ...entry, title: tr(entry.title) }));
   const filtered = entries.filter(
     (entry) =>
       (category === 'Todas' || entry.category === category) &&
@@ -65,6 +83,8 @@ export function ExampleGallery({
           ✕
         </button>
       </header>
+      {pending && <p role="status">{tr('Abriendo…')}</p>}
+      {error && <p role="alert">{error}</p>}
       <div className="example-filters">
         <input
           aria-label={tr('Buscar ejemplos')}
@@ -97,12 +117,17 @@ export function ExampleGallery({
           <button
             key={entry.id}
             className="example-card"
-            onClick={() => onSelect(entry.id)}
+            onClick={() => void select(entry.id)}
+            disabled={!!pending}
+            aria-busy={pending === entry.id}
             aria-label={`${tr('Abrir ejemplo')} ${entry.title}`}
             aria-description={`${tr(entry.description)} ${tr(entry.construction)}`}
             title={`${tr(entry.description)} ${tr(entry.construction)}`}
           >
-            <img src={entry.thumbnail} alt={tr('Vista previa de {title}', { title: entry.title })} />
+            <img
+              src={entry.thumbnail}
+              alt={tr('Vista previa de {title}', { title: entry.title })}
+            />
             <span className="example-category">
               {displayCategory(entry.category)}
               {entry.artwork === 'original'

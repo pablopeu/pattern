@@ -56,6 +56,13 @@ export function reusableRun(report, step) {
       (Array.isArray(step.reusedFiles) && step.reusedFiles.length > 0))
   );
 }
+export async function validInheritedProofs(data) {
+  const hasProofs = Object.keys(data.proofs ?? {}).length > 0;
+  // A fresh complete run has no inherited evidence. A run claiming reused
+  // files must still carry the entire, unmodified chain of inherited hashes.
+  if (data.reusedFiles?.length && !hasProofs) return false;
+  return hasProofs ? validEvidence(data.proofs) : true;
+}
 export async function executeE2E({
   definition,
   root,
@@ -108,7 +115,7 @@ export async function executeE2E({
       )
         previousContext = legacy.context;
       if (!previousContext || JSON.stringify(previousContext) !== JSON.stringify(context)) continue;
-      if (data.proofs && !(await validEvidence(data.proofs))) continue;
+      if (!(await validInheritedProofs(data))) continue;
       const original = report.steps.find((s) => s.id === 'e2e');
       if (!reusableRun(report, original)) continue;
       for (const [file, expected] of byFile) {

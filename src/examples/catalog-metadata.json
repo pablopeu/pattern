@@ -1,0 +1,444 @@
+[
+  {
+    "id": "v3-escher-square",
+    "featured": true,
+    "title": "Peces · Límite cuadrado de geometría funcional",
+    "category": "Recursivas",
+    "description": "Reconstrucción de referencia:412 instancias de una fuente editable, con profundidad y tamaño ajustables.",
+    "construction": "Side/corner/nonet · composición afín finita",
+    "validity": "EXACT",
+    "artwork": "licensed",
+    "author": "mapio · datos del pez de Functional Geometry; adaptación Pattern Studio",
+    "references": [
+      {
+        "title": "Programming with Escher · datos vectoriales GPL-3.0",
+        "url": "https://github.com/mapio/programming-with-escher/blob/master/fish.path"
+      },
+      {
+        "title": "Geometría funcional · composición del pez",
+        "url": "https://mapio.github.io/programming-with-escher/"
+      },
+      {
+        "title": "Licencia de los datos reutilizados",
+        "url": "https://github.com/mapio/programming-with-escher/blob/master/LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "id": "gallery-fish",
+    "featured": true,
+    "title": "Peces de jade · IH43",
+    "category": "Figurativas",
+    "description": "Siluetas emparejadas, paleta de jade y detalles editables; celda sin huecos.",
+    "construction": "IH43 · teselación isoédrica verificada · silueta y detalles independientes",
+    "validity": "EXACT",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": [
+      {
+        "title": "Kaplan / Schattschneider · clasificación isoédrica",
+        "url": "https://isohedral.ca/isohedral-tiles-tilings-and-notations/"
+      },
+      {
+        "title": "Museo Escher · referencia conceptual, sin calcar imágenes",
+        "url": "https://www.escherinhetpaleis.nl/en/about-escher/escher-today/experimenting-fishes-birds"
+      }
+    ]
+  },
+  {
+    "id": "gallery-bird",
+    "featured": true,
+    "title": "Aves azules · IH44",
+    "category": "Figurativas",
+    "description": "Aves en una red de giros con colores por clase y bordes compartidos.",
+    "construction": "IH44 · teselación isoédrica verificada · silueta y detalles independientes",
+    "validity": "EXACT",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": [
+      {
+        "title": "Kaplan / Schattschneider · clasificación isoédrica",
+        "url": "https://isohedral.ca/isohedral-tiles-tilings-and-notations/"
+      },
+      {
+        "title": "Museo Escher · referencia conceptual, sin calcar imágenes",
+        "url": "https://www.escherinhetpaleis.nl/en/about-escher/escher-today/experimenting-fishes-birds"
+      }
+    ]
+  },
+  {
+    "id": "gallery-reptile",
+    "featured": true,
+    "title": "Reptiles de terracota · IH1",
+    "category": "Figurativas",
+    "description": "Mosaico de reptiles, perfiles emparejados y paleta de tierra.",
+    "construction": "IH1 · teselación isoédrica verificada · silueta y detalles independientes",
+    "validity": "EXACT",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": [
+      {
+        "title": "Kaplan / Schattschneider · clasificación isoédrica",
+        "url": "https://isohedral.ca/isohedral-tiles-tilings-and-notations/"
+      }
+    ]
+  },
+  {
+    "id": "gallery-abstract",
+    "featured": true,
+    "title": "Flores de cuatro giros · IH63",
+    "category": "Figurativas",
+    "description": "Tesela marcada con cuatro giros interiores y paleta de hojas; encastre continuo.",
+    "construction": "IH63 · teselación isoédrica verificada · silueta y detalles independientes",
+    "validity": "EXACT",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": [
+      {
+        "title": "Kaplan / Schattschneider · clasificación isoédrica",
+        "url": "https://isohedral.ca/isohedral-tiles-tilings-and-notations/"
+      }
+    ]
+  },
+  {
+    "id": "gallery-penrose",
+    "featured": true,
+    "title": "Penrose · Sol y sombra",
+    "category": "Aperiódicas",
+    "description": "Sustitución de dos triángulos en un parche más detallado, sin celda periódica.",
+    "construction": "Penrose P3 · parche finito, sin celda de traslación",
+    "validity": "EXACT",
+    "artwork": "mathematical",
+    "author": "Pattern Studio · reglas Smith/Myers/Kaplan/Goodman-Strauss",
+    "references": []
+  },
+  {
+    "id": "gallery-hat",
+    "featured": true,
+    "title": "Hat · Mosaico de hojas",
+    "category": "Aperiódicas",
+    "description": "Sustitución Hat con trazos vegetales originales y colores por tipo.",
+    "construction": "Hat por sustitución · parche finito, sin celda de traslación",
+    "validity": "EXACT",
+    "artwork": "mathematical",
+    "author": "Pattern Studio · reglas Smith/Myers/Kaplan/Goodman-Strauss",
+    "references": [
+      {
+        "title": "An aperiodic monotile",
+        "url": "https://cs.uwaterloo.ca/~csk/hat/"
+      }
+    ]
+  },
+  {
+    "id": "gallery-spectre",
+    "featured": true,
+    "title": "Spectre · Jardín quiral",
+    "category": "Aperiódicas",
+    "description": "Spectre curvo de una sola mano, pétalos interiores y colores por generación.",
+    "construction": "Spectre curvo quiral · parche finito, sin celda de traslación",
+    "validity": "EXACT",
+    "artwork": "mathematical",
+    "author": "Pattern Studio · reglas Smith/Myers/Kaplan/Goodman-Strauss",
+    "references": [
+      {
+        "title": "A chiral aperiodic monotile",
+        "url": "https://cs.uwaterloo.ca/~csk/spectre/"
+      }
+    ]
+  },
+  {
+    "id": "gallery-girih-rosette",
+    "featured": true,
+    "title": "Girih · Estrellas de cobre",
+    "category": "Girih",
+    "description": "Estrella central, bandas anchas y entrecruzado con alternancia global.",
+    "construction": "Girih · parche finito de polígonos compatibles · alternancia global de hebras",
+    "validity": "EXACT",
+    "artwork": "mathematical",
+    "author": "Pattern Studio · geometría propia, método de Hankin/Kaplan",
+    "references": [
+      {
+        "title": "Kaplan2005 · Polygons in Contact",
+        "url": "https://cs.uwaterloo.ca/~csk/publications/Papers/kaplan_2005.pdf"
+      },
+      {
+        "title": "Tilings Encyclopedia · Girih",
+        "url": "https://tilings.math.uni-bielefeld.de/glossary/girih/"
+      }
+    ]
+  },
+  {
+    "id": "gallery-girih-grid",
+    "featured": true,
+    "title": "Girih · Tejido de rombos",
+    "category": "Girih",
+    "description": "Red oblicua de rombos con bandas que atraviesan bordes y adornos editables.",
+    "construction": "Girih · parche finito de polígonos compatibles · alternancia global de hebras",
+    "validity": "EXACT",
+    "artwork": "mathematical",
+    "author": "Pattern Studio · geometría propia, método de Hankin/Kaplan",
+    "references": [
+      {
+        "title": "Kaplan2005 · Polygons in Contact",
+        "url": "https://cs.uwaterloo.ca/~csk/publications/Papers/kaplan_2005.pdf"
+      },
+      {
+        "title": "Tilings Encyclopedia · Girih",
+        "url": "https://tilings.math.uni-bielefeld.de/glossary/girih/"
+      }
+    ]
+  },
+  {
+    "id": "gallery-poincare-seven",
+    "featured": true,
+    "title": "Poincaré · Rosetas enlazadas {7,3}",
+    "category": "Poincaré",
+    "description": "Cámaras reflejadas con bordes compartidos y curvas de luz. Fuente plana editable.",
+    "construction": "{7,3} · cámaras reflejadas C0 · fuente editable",
+    "validity": "APPROXIMATED",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": [
+      {
+        "title": "Tschanz · Grupos triangulares por reflexión",
+        "url": "https://link.springer.com/article/10.1007/s12220-023-01208-x"
+      }
+    ]
+  },
+  {
+    "id": "gallery-poincare-five",
+    "featured": true,
+    "title": "Poincaré · Teselas florales {5,4}",
+    "category": "Poincaré",
+    "description": "Adaptación por cámaras con encastre C0 y paleta de arcilla. La tangente puede cambiar.",
+    "construction": "{5,4} · cámaras reflejadas C0 · fuente editable",
+    "validity": "APPROXIMATED",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": [
+      {
+        "title": "Tschanz · Grupos triangulares por reflexión",
+        "url": "https://link.springer.com/article/10.1007/s12220-023-01208-x"
+      }
+    ]
+  },
+  {
+    "id": "gallery-artistic",
+    "featured": true,
+    "title": "Disco radial · Campo de aves",
+    "category": "Discos artísticos",
+    "description": "Mosaico figurativo comprimido radialmente; composición artística derivada.",
+    "construction": "Deformación radial artística · mosaico IH44",
+    "validity": "ARTISTIC",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": [
+      {
+        "title": "Kaplan / Schattschneider · clasificación isoédrica",
+        "url": "https://isohedral.ca/isohedral-tiles-tilings-and-notations/"
+      },
+      {
+        "title": "Museo Escher · referencia conceptual, sin calcar imágenes",
+        "url": "https://www.escherinhetpaleis.nl/en/about-escher/escher-today/experimenting-fishes-birds"
+      }
+    ]
+  },
+  {
+    "id": "gallery-spiral",
+    "featured": true,
+    "title": "Peces · Roseta autosimilar",
+    "category": "Espirales",
+    "description": "Ensayo artístico de giros y semejanzas; espacios intencionales, sin certificar teselación.",
+    "construction": "Roseta finita de semejanzas · sin certificar encastre",
+    "validity": "ARTISTIC",
+    "artwork": "licensed",
+    "author": "mapio · datos del pez de Functional Geometry; adaptación Pattern Studio",
+    "references": [
+      {
+        "title": "Programming with Escher · datos vectoriales GPL-3.0",
+        "url": "https://github.com/mapio/programming-with-escher/blob/master/fish.path"
+      },
+      {
+        "title": "Geometría funcional · composición del pez",
+        "url": "https://mapio.github.io/programming-with-escher/"
+      },
+      {
+        "title": "Licencia de los datos reutilizados",
+        "url": "https://github.com/mapio/programming-with-escher/blob/master/LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "id": "gallery-cutting",
+    "featured": true,
+    "title": "Plantilla de corte · Peces vinculados",
+    "category": "Aplicaciones",
+    "description": "Patrón vectorial dentro de un perímetro físico; permite editar fuente y exportar el corte.",
+    "construction": "Perímetro físico · patrón vinculado editable",
+    "validity": "EXACT",
+    "artwork": "licensed",
+    "author": "mapio · datos del pez; aplicación Pattern Studio",
+    "references": [
+      {
+        "title": "Programming with Escher · datos vectoriales GPL-3.0",
+        "url": "https://github.com/mapio/programming-with-escher/blob/master/fish.path"
+      },
+      {
+        "title": "Geometría funcional · composición del pez",
+        "url": "https://mapio.github.io/programming-with-escher/"
+      },
+      {
+        "title": "Licencia de los datos reutilizados",
+        "url": "https://github.com/mapio/programming-with-escher/blob/master/LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "id": "gallery-escher-lizard",
+    "category": "Referencias",
+    "description": "Reconstrucción del mosaico de lagartos de Escher: tres orientaciones sobre una retícula hexagonal, fuente trazada editable.",
+    "construction": "Retícula hexagonal 120° · fuente única trazada · encastre aproximado del dibujo original",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "Trazado de reox (dominio público) sobre método de S. M. Ragan · obra original de M. C. Escher",
+    "references": [
+      {
+        "title": "reox · reconstrucción del mosaico (dominio público)",
+        "url": "https://www.reox.at/blog/posts/create_escher_lizard_tesselation/"
+      },
+      {
+        "title": "Sean Michael Ragan · MC Escher lizard vector art (dominio público)",
+        "url": "https://www.seanmichaelragan.com/html/%5B2008-04-18%5D_MC_Escher_lizard_vector_art.shtml"
+      }
+    ],
+    "title": "Lagartos de Escher · mosaico de referencia",
+    "featured": true
+  },
+  {
+    "id": "gallery-curve-square",
+    "category": "Ornamentales",
+    "description": "Teselación de encastre por curvas Bézier cúbicas. La arista es la fuente editable: mover un nodo rehace el mosaico exacto.",
+    "construction": "IH1 · perfil Bézier de referencia · encastre verificado",
+    "validity": "EXACT",
+    "artwork": "licensed",
+    "author": "Perfiles de Jared Forsyth (jaredly/tessellations, MIT) · reconstrucción Pattern Studio",
+    "references": [
+      {
+        "title": "jaredly/tessellations · perfiles Bézier (MIT)",
+        "url": "https://github.com/jaredly/tessellations/tree/master/docs"
+      },
+      {
+        "title": "Licencia MIT del proyecto de origen",
+        "url": "https://github.com/jaredly/tessellations/blob/master/LICENSE"
+      }
+    ],
+    "title": "Encaje Bézier · rombo",
+    "featured": true
+  },
+  {
+    "id": "gallery-curve-hex",
+    "category": "Ornamentales",
+    "description": "Panel hexagonal de encastre Bézier: tres orientaciones y una curvatura que encaja sin huecos.",
+    "construction": "IH7 · perfil Bézier de referencia · encastre verificado",
+    "validity": "EXACT",
+    "artwork": "licensed",
+    "author": "Perfiles de Jared Forsyth (jaredly/tessellations, MIT) · reconstrucción Pattern Studio",
+    "references": [
+      {
+        "title": "jaredly/tessellations · perfiles Bézier (MIT)",
+        "url": "https://github.com/jaredly/tessellations/tree/master/docs"
+      },
+      {
+        "title": "Licencia MIT del proyecto de origen",
+        "url": "https://github.com/jaredly/tessellations/blob/master/LICENSE"
+      }
+    ],
+    "title": "Panel Bézier · hexágono",
+    "featured": true
+  },
+  {
+    "id": "gallery-spiral-lizards",
+    "featured": true,
+    "title": "Lagartos en espiral · reconstrucción",
+    "category": "Referencias",
+    "description": "Remolino de lagartos por semejanza: doce motivos por vuelta, tres vueltas a escala 1/√1.8 y un lagarto interior a tres colores. Fuente Bézier editable extraída del original.",
+    "construction": "Espiral de semejanzas · rotación 60° · escala 1/√1.8 por nivél",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "HenryM (dominio público) · extracción y reconstrucción Pattern Studio",
+    "references": [
+      {
+        "title": "HenryM · Escher Lizard Spiral Set (dominio público, Openclipart)",
+        "url": "https://openclipart.org/detail/357838/escher-lizard-spiral-set"
+      }
+    ]
+  },
+  {
+    "id": "gallery-night-day",
+    "featured": true,
+    "title": "Night and Day · aves de dos motivos",
+    "category": "Referencias",
+    "description": "Reconstrucción vectorial del mosaico de aves claro/oscuro: silueta oscura rellena con plumas interiores, ave clara trazada y pueblo inferior, todo en una celda rómbica de 209×180 mm.",
+    "construction": "Retícula rómbica 209.2×180.4 · dos motivos por celda",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "donchico (dominio público) · reconstrucción Pattern Studio",
+    "references": [
+      {
+        "title": "donchico · Escher style (dominio público, Openclipart)",
+        "url": "https://openclipart.org/detail/249414/escher-style"
+      }
+    ]
+  },
+  {
+    "id": "gallery-tortured-lizard",
+    "featured": true,
+    "title": "Lagarto torturado · mosaico de referencia",
+    "category": "Referencias",
+    "description": "Celda figurativa de nueve piezas extraída del mosaico original de HenryM: contorno dentado y lagartos que se muerden el cuerpo en una retícula hexagonal.",
+    "construction": "Celda hexágono deformado · 9 piezas cerradas · retícula 60°",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "HenryM (dominio público) · reconstrucción Pattern Studio",
+    "references": [
+      {
+        "title": "HenryM · Tortured Lizard (dominio público, Openclipart)",
+        "url": "https://openclipart.org/detail/340157/tortured-lizard"
+      }
+    ]
+  },
+  {
+    "id": "gallery-gdj-fish",
+    "featured": true,
+    "title": "Peces con ojos · mosaico GDJ",
+    "category": "Referencias",
+    "description": "Mosaico de peces con ojos y aletas trazadas, extraído del original de GDJ: una silueta editable y sus detalles interiores repetidos sobre una retícula rómbica.",
+    "construction": "Retícula rómbica · silueta única · detalles interiores",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "GDJ (dominio público) · reconstrucción Pattern Studio",
+    "references": [
+      {
+        "title": "GDJ · Seamless Lizards Tessellation (dominio público, Openclipart)",
+        "url": "https://openclipart.org/detail/295026/seamless-lizards-tessellation"
+      }
+    ]
+  },
+  {
+    "id": "gallery-sphere-icosa",
+    "category": "Esféricas",
+    "description": "Icosaedro subdividido geodésicamente y proyectado sobre la esfera, con paleta por cara; la fuente plana sigue editable.",
+    "construction": "Sólido platónico · subdivisión geodésica nivel 2 · vista derivada",
+    "validity": "EXACT",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": [
+      {
+        "title": "Isohedral Tiles, Tilings and Notations · clasificación",
+        "url": "https://isohedral.ca/isohedral-tiles-tilings-and-notations/"
+      }
+    ],
+    "title": "Esfera geodésica · icosaedro",
+    "featured": true
+  }
+]

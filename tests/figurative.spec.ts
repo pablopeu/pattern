@@ -50,6 +50,8 @@ for (const viewport of [
     await reopened
       .getByRole('button', { name: 'Abrir ejemplo Peces de jade · IH43', exact: true })
       .click();
+    await expect(reopened).toBeHidden();
+    await expect.poll(async () => (await project(page))?.metadata.example?.id).toBe('gallery-fish');
     const p = (await project(page))!;
     expect(p.patterns[0].tiling?.isohedral?.type).toBe(43);
     expect(p.patterns[0].sourceGeometry).toHaveLength(8);
@@ -68,6 +70,8 @@ test('pez: borde enlazado actualiza silueta en vivo, conserva detalles y pasa a 
   await dialog
     .getByRole('button', { name: 'Abrir ejemplo Peces de jade · IH43', exact: true })
     .click();
+  await expect(dialog).toBeHidden();
+  await expect.poll(async () => (await project(page))?.metadata.example?.id).toBe('gallery-fish');
   const original = (await project(page))!.patterns[0].sourceGeometry,
     details = original.slice(1);
   const panel = page.getByRole('complementary', { name: 'Panel contextual' });

@@ -183,6 +183,8 @@ test('FULL exige todas las baterías, doble build/estáticas, persistencia y par
     'share-php',
     'share-browser-root',
     'share-browser-sub',
+    'loading-root',
+    'loading-sub',
     'infrastructure',
     'monitor',
     'unit',
@@ -672,7 +674,7 @@ test('FULL combinado exige inventario íntegro, sin duplicados ni casos desapare
   assert.throws(() => combineTests([a, b], [a], [a]), /duplicado/);
 });
 
-import { reusableRun } from './qa/e2e-cache.mjs';
+import { reusableRun, validInheritedProofs, executeE2E } from './qa/e2e-cache.mjs';
 test('archivos E2E de timeout, cancelación o supervisor incompleto nunca se reutilizan', () => {
   const step = { status: 'PASS', exitCode: 0 };
   assert(reusableRun({ status: 'PASS' }, step));
@@ -683,3 +685,69 @@ test('archivos E2E de timeout, cancelación o supervisor incompleto nunca se reu
     assert(!reusableRun({ status: 'FAIL' }, { ...step, status }));
   assert(!reusableRun({ status: 'FAIL' }, { status: 'FAIL', exitCode: null, reusedFiles: [] }));
 });
+
+test('un FULL fresco con evidencia heredada vacía reutiliza el archivo real sin relanzar Playwright', () =>
+  temporary(async (root) => {
+    const previous = join(root, '.runtime/qa/previous'),
+      current = join(root, '.runtime/qa/current');
+    await mkdir(previous, { recursive: true });
+    await mkdir(current, { recursive: true });
+    const context = { workers: 4, baseURL: 'http://127.0.0.1:4173', testStatic: false };
+    const inputs = {
+      files: { 'src/engine.ts': 'source', 'tests/a.spec.ts': 'test' },
+      versions: {},
+      environment: {},
+    };
+    const item = {
+      id: 'a',
+      location: { file: join(root, 'tests/a.spec.ts') },
+      outcome: 'expected',
+      expectedStatus: 'passed',
+      results: [{ status: 'passed', attachments: [] }],
+    };
+    await writeFile(join(previous, 'e2e.log'), 'Aprobado por ejecución real anterior');
+    await atomic(join(previous, 'manifest.json'), inputs);
+    await atomic(join(previous, 'report.json'), {
+      status: 'FAIL',
+      steps: [{ id: 'e2e', status: 'PASS', exitCode: 0, log: join(previous, 'e2e.log') }],
+    });
+    await atomic(join(previous, 'e2e.json'), {
+      status: 'passed',
+      tests: [item],
+      errors: [],
+      context,
+      proofs: {},
+      reusedFiles: [],
+      executedFiles: ['tests/a.spec.ts'],
+      counts: { passed: 1, failed: 0, flaky: 0, skipped: 0, total: 1 },
+    });
+    await atomic(join(current, 'inventory.json'), { tests: [item] });
+    const result = await executeE2E({
+      root,
+      dir: current,
+      inputs,
+      signal: new AbortController().signal,
+      definition: {
+        command: [node, '-e', 'process.exit(99)', '--workers=4'],
+        env: { TEST_BASE_URL: context.baseURL },
+        data: join(current, 'e2e.json'),
+      },
+    });
+    assert.equal(result.status, 'PASS');
+    assert.deepEqual(result.executedFiles, []);
+    assert.deepEqual(result.reusedFiles, ['tests/a.spec.ts']);
+    assert.equal((await json(join(current, 'e2e.json'))).counts.passed, 1);
+    assert(await validEvidence(result.proofs));
+  }));
+
+test('las pruebas heredadas declaradas exigen hashes completos y no alterados', () =>
+  temporary(async (dir) => {
+    assert(await validInheritedProofs({ proofs: {}, reusedFiles: [] }));
+    assert(!(await validInheritedProofs({ proofs: {}, reusedFiles: ['tests/a.spec.ts'] })));
+    const file = join(dir, 'original.log');
+    await writeFile(file, 'PASS');
+    const data = { proofs: await evidence([file]), reusedFiles: ['tests/a.spec.ts'] };
+    assert(await validInheritedProofs(data));
+    await writeFile(file, 'alterado');
+    assert(!(await validInheritedProofs(data)));
+  }));

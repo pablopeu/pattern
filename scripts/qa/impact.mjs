@@ -62,7 +62,7 @@ const associations = {
   experience: ['experience', 'i18n'],
   persistence: ['studio', 'v2', 'v21', 'v22', 'v23', 'v30', 'work-protection', 'feedback-study'],
   export: ['studio', 'v21', 'v22', 'v23', 'v30', 'poincare', 'artistic', 'chambers'],
-  ui: ['navigation-feedback', 'v23', 'work-protection', 'composition-preserve'],
+  ui: ['navigation-feedback', 'v23', 'work-protection', 'composition-preserve', 'loading'],
   deploy: ['studio'],
   infra: ['studio'],
 };

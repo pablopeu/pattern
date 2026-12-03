@@ -1,3 +1,4 @@
+import { lazyExample } from './lazy-entry';
 import { geometry, newProject, node } from '../app/model';
 import { defaultVisualization } from '../visualization/model';
 import type { ExampleProvenance } from './model';
@@ -58,11 +59,5 @@ export function chamberProject() {
   return project;
 }
 export const chamberExamples = [
-  {
-    ...chamberProject().metadata.example!,
-    title: 'Bordes compartidos · {7,3}',
-    featured: true,
-    thumbnail: `${import.meta.env.BASE_URL}examples/poincare-chambers.png`,
-    create: chamberProject,
-  },
+  lazyExample('poincare-chambers', chamberProject, 'Bordes compartidos · {7,3}'),
 ];

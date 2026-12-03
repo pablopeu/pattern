@@ -151,3 +151,25 @@ terminado; Pablo recibe fallos por email y Codex no inspecciona el deploy tras e
 
 La ejecución real y mediciones finales se registran en `QA_ACCEPTANCE.md` al cerrar.
 No se anuncian conteos ni ahorros calculados a partir de una corrida aún activa.
+
+## Carga bajo demanda
+
+`tests/loading.spec.ts` retrasa o rechaza módulos reales para verificar espera,
+cancelación sin apertura tardía, estudio intacto y acceso al guardado ante fallos.
+`example-loading.test.ts` comprueba metadatos, miniaturas, construcción selectiva,
+identidades independientes y compatibilidad histórica.
+
+INTEGRATION y FULL también ejecutan `scripts/check-loading.mjs` sobre el build.
+Comprueba que ocho diálogos no se descargan al iniciar, que cada primera apertura
+carga su módulo y que explorar la galería no descarga constructores. FULL repite
+el recorrido con base fija. Los JSON de bytes y tiempos quedan en
+`static-root-artifacts/loading.json` y `static-sub-artifacts/loading.json`, dentro
+de la evidencia con hashes del gate. Los tiempos son muestras locales de primera
+apertura, sin emulación de red o CPU; gzip es una compresión local de los assets,
+no una medición del transporte del hosting.
+
+Una corrida FULL sin archivos reutilizados puede tener `proofs:{}`: su evidencia
+propia se verifica desde inventario, reporte, manifest y logs. Si declara archivos
+heredados, los hashes heredados siguen siendo obligatorios e íntegros. Regresiones
+con archivos reales comprueban que una evidencia vacía válida no relanza Playwright
+y que una cadena ausente o alterada nunca se acepta.

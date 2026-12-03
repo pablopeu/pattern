@@ -129,6 +129,13 @@ export async function makePlan(profile, impact, root, dir) {
     );
     if (profile === 'full' || impact.sharing)
       add('share-browser-root', [node, 'scripts/share-browser-test.mjs', `${dir}/dist-root`]);
+    add('loading-root', [
+      node,
+      'scripts/check-loading.mjs',
+      `${dir}/dist-root`,
+      '/pattern/',
+      `${dir}/static-root-artifacts/loading.json`,
+    ]);
     if (profile === 'full') {
       add('build-sub', ['npm', 'run', 'build', '--', `--outDir=${dir}/dist-sub`], {
         env: { BASE_PATH: '/pattern/' },
@@ -150,6 +157,13 @@ export async function makePlan(profile, impact, root, dir) {
         'scripts/share-browser-test.mjs',
         `${dir}/dist-sub`,
         '/pattern/',
+      ]);
+      add('loading-sub', [
+        node,
+        'scripts/check-loading.mjs',
+        `${dir}/dist-sub`,
+        '/pattern/',
+        `${dir}/static-sub-artifacts/loading.json`,
       ]);
     }
   }

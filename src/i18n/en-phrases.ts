@@ -1,5 +1,8 @@
 /** Frases de interfaz (clave = texto en español). Ampliar al traducir componentes. */
 export const englishPhrases: Record<string, string> = {
+  'Abriendo…': 'Opening…',
+  'No se pudo abrir esta función': 'This feature could not be opened',
+  'Guardá el estudio y recargá la página para volver a intentarlo.': 'Save your study and reload the page to try again.',
   'Guardar archivo': 'Save file',
   'Guardando…': 'Saving…',
   'Cancelar': 'Cancel',

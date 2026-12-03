@@ -512,6 +512,11 @@ BASE_PATH=/pattern/ npm run build
 
 Copy `dist/` into the `/pattern/` subdirectory. No rewrite rules are needed: the application uses a single HTML document. HTTP over LAN works; it does not depend on service workers, HTTPS context, CDN, external fonts or an Internet connection. Files must be served over HTTP; opening the worker via `file://` is not promised.
 
+Optional galleries, export, sharing and visualisation dialogs load when opened.
+The example gallery uses saved thumbnails and descriptions; choosing a study
+constructs that study. Saving and the canvas remain available if a feature fails
+to load.
+
 ### Publish and share creations (optional)
 
 Full QA also requires PHP 8.1+ to exercise the real publication backend.
@@ -1133,6 +1138,11 @@ BASE_PATH=/pattern/ npm run build
 ```
 
 Copiar `dist/` al subdirectorio `/pattern/`. No se necesitan reglas de reescritura: la aplicación usa un único documento HTML. HTTP por LAN funciona; no depende de service workers, contexto HTTPS, CDN, fuentes externas ni conexión a Internet. Hace falta servir los archivos por HTTP; no se promete abrir el worker mediante `file://`.
+
+Las galerías y los diálogos de exportación, compartición y visualización se cargan
+al abrirse. La galería usa miniaturas y descripciones guardadas; al elegir un
+estudio se construye ese estudio. El lienzo y el guardado siguen disponibles si
+una función no se puede descargar.
 
 ### Publicar y compartir creaciones (opcional)
 

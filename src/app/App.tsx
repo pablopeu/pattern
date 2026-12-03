@@ -1,7 +1,3 @@
-import { DiskDialog } from '../ui/DiskDialog';
-import { SphereDialog } from '../ui/SphereDialog';
-import { AnimationDialog } from '../ui/AnimationDialog';
-import { ShareDialog } from '../ui/ShareDialog';
 import {
   fetchShare,
   suggestionEnabled,
@@ -10,12 +6,9 @@ import {
 } from '../share/api';
 import { defaultVisualization } from '../visualization/model';
 import { finiteGenerator } from '../aperiodic/model';
-import { ExampleGallery } from '../ui/ExampleGallery';
-import { ReferencesDialog } from '../ui/ReferencesDialog';
-import { IsohedralGallery } from '../ui/IsohedralGallery';
 import { newIsohedralTiling } from '../tiling/tiles';
 import { isohedralPreset } from '../isohedral/catalog';
-import { compositionExample } from '../examples/catalog';
+import { deferDialog } from '../ui/DeferredDialog';
 import { SaveDialog } from '../ui/SaveDialog';
 import { studyFileName } from './naming';
 import { Modal } from '../ui/Modal';
@@ -38,10 +31,17 @@ import { parsePreset } from '../persistence/presets';
 import { importSVG } from '../persistence/svg-import';
 import { Canvas } from '../editor/Canvas';
 import { Panels } from '../ui/Panels';
-import { ExportDialog } from '../ui/ExportDialog';
 import { buildScene } from '../patterns/engine';
 import { tr, message, useI18n, useExperienceActions, type LanguagePreference, type MessageKey, type ThemePreference, type UiMode , translateMessage } from '../i18n';
 import { isToolVisible } from './ui-mode';
+const DiskDialog = deferDialog(async () => ({ default: (await import('../ui/DiskDialog')).DiskDialog }));
+const SphereDialog = deferDialog(async () => ({ default: (await import('../ui/SphereDialog')).SphereDialog }));
+const AnimationDialog = deferDialog(async () => ({ default: (await import('../ui/AnimationDialog')).AnimationDialog }));
+const ShareDialog = deferDialog(async () => ({ default: (await import('../ui/ShareDialog')).ShareDialog }));
+const ExampleGallery = deferDialog(async () => ({ default: (await import('../ui/ExampleGallery')).ExampleGallery }));
+const ReferencesDialog = deferDialog(async () => ({ default: (await import('../ui/ReferencesDialog')).ReferencesDialog }));
+const IsohedralGallery = deferDialog(async () => ({ default: (await import('../ui/IsohedralGallery')).IsohedralGallery }));
+const ExportDialog = deferDialog(async () => ({ default: (await import('../ui/ExportDialog')).ExportDialog }));
 const stylePages: { id: StylePage; key: MessageKey; icon: typeof Palette }[] = [
   { id: 'stroke', key: 'style.stroke', icon: PenLine },
   { id: 'profile', key: 'style.profile', icon: Activity },
@@ -1165,8 +1165,7 @@ export default function App() {
       {examplesOpen && (
         <ExampleGallery
           onClose={() => setExamplesOpen(false)}
-          onSelect={(id) => {
-            const project = compositionExample(id);
+          onSelect={(project) => {
             setExamplesOpen(false);
             replaceProject(project, 'cargar un ejemplo', () => {
               s.setMode('edit');

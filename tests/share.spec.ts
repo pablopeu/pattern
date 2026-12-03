@@ -55,6 +55,8 @@ async function openFish(page: Page) {
   await gallery
     .getByRole('button', { name: 'Abrir ejemplo Peces de jade · IH43', exact: true })
     .click();
+  await expect(gallery).toBeHidden();
+  await expect.poll(async () => (await model(page))?.metadata.example?.id).toBe('gallery-fish');
   await model(page);
 }
 async function saveFile(page: Page) {

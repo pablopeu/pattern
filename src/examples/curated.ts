@@ -10,6 +10,7 @@ import { defaultComposition } from '../composition/model';
 import { example } from '../app/examples';
 import type { CatalogExample } from './archive';
 import { referenceExamplesAll } from './reference-works';
+import { lazyExample } from './lazy-entry';
 function finish(p: Project, id: string, title: string, category: string, description: string) {
   p.metadata.name = title;
   p.patterns[0].name = title;
@@ -291,15 +292,7 @@ const definitions: [string, string, string, string, () => Project][] = [
 ];
 export const curatedCatalog: CatalogExample[] = [
   ...definitions.map(([id, title, category, description, factory]) => {
-    const create = () => finish(factory(), id, title, category, description),
-      p = create();
-    return {
-      ...p.metadata.example!,
-      title,
-      featured: true,
-      thumbnail: `${import.meta.env.BASE_URL}examples/${id}.png`,
-      create,
-    };
+    return lazyExample(id, () => finish(factory(), id, title, category, description));
   }),
   ...referenceExamplesAll,
 ];

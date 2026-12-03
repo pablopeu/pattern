@@ -89,6 +89,8 @@ for (const viewport of [
         exact: true,
       })
       .click();
+    await expect(reopened).toBeHidden();
+    await expect.poll(async () => (await project(page)).metadata.example?.id).toBe('v3-escher-square');
     const source = (await project(page)).patterns[0].sourceGeometry;
     expect(source).toHaveLength(1);
     const panel = await composition(page);
