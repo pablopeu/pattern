@@ -171,6 +171,10 @@ input[type='color']::-webkit-color-swatch {
   object-fit: contain;
   mix-blend-mode: multiply;
 }
+:root[data-theme='dark'] .brand > img {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
 .top-divider {
   height: 28px;
   width: 1px;

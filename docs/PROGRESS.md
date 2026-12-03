@@ -1641,3 +1641,21 @@ inicia otro incremento. Monitor conserva timer real, secundaria sólo avisa.
   Evidencia .runtime/qa/2026-12-03T21-06-36-034Z-e3a0eea6/report.json.
   Sin fallos del gate. Sin nuevas dependencias ni cambios de fixtures/PRD/logo.
   Servicios LAN conservados; cierre y push a main autorizados.
+
+
+## Feedback · Logo visible en tema oscuro
+
+- Header: invert(1) y screen sólo con data-theme=dark. Fondo del PNG integrado
+  al header; original src/assets/icono.png conservado, sin nuevas imágenes.
+- Comprobación visual real en1440/390px con claro/oscuro correcta. Capturas y
+  estilos computados en .runtime/header-logo-*.png / header-logo-check.json.
+- QA FAST/INTEGRATION pendientes de cierre. No se agregan pruebas que repliquen
+  esta regla CSS; se ejecutan las regresiones existentes de experiencia/UI.
+- Auto inicial claro/oscuro correcto. Una comprobación extra de cambio del tema
+  del SO en caliente detectó que la interfaz no escucha ese evento (preexistente,
+  fuera del ajuste de logo); se deja pendiente explícito. Evidencia acotada en
+  .runtime/header-logo-auto-check.json. No se presenta como seguimiento dinámico.
+- Cierre real: FAST PASS8 unitarias/68 E2E (148s); INTEGRATION PASS (41s)
+  reutiliza esos pasos y aprueba build,8 estáticas y8 aperturas diferidas.
+  Reporte .runtime/qa/2026-12-03T21-58-25-078Z-c00fae93/report.json.
+  Hash del PNG original idéntico a HEAD; servicios LAN conservados.

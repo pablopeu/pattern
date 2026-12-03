@@ -1,5 +1,16 @@
 # Continuidad de Pattern Studio
 
+## Feedback de header · 3 de diciembre
+
+Sobre9dfaf2c: logo invertido y mezcla screen al resolver tema oscuro, también
+con detección automática inicial del sistema. Tema claro conserva multiply y el PNG
+original. Comprobación visual real desktop1440/móvil390 en ambos temas, correcta.
+QA FAST PASS8 unitarias/68 E2E (148s). INTEGRATION PASS8 unitarias/68 E2E
+reutilizadas,8 estáticas y8 aperturas diferidas, build correcto (41s).
+Evidencia .runtime/qa/2026-12-03T21-58-25-078Z-c00fae93/report.json.
+Limitación preexistente observada: la interfaz no sigue cambios del tema del SO
+en caliente; no afecta la inversión al resolver/iniciar el tema oscuro.
+
 ## Prioridad vigente
 
 Saneamiento incremental autorizado por Pablo. Base publicada df762a2: diálogos
