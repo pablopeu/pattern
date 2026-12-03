@@ -178,3 +178,33 @@ constructores y crea sólo el estudio elegido; una selección cancelada no const
 su proyecto al finalizar la descarga. En esa ruta, los constructores históricos quedan en otro
 módulo, consultado sólo para identificadores antiguos. La API síncrona del catálogo
 se conserva para fixtures, regresiones y herramientas.
+
+## Archivos, cámara y reconciliación
+
+`app/useProjectFiles.ts` coordina guardar, abrir JSON, SVG, presets y biblioteca.
+Recibe un puerto tipado de16 campos/acciones del estudio y notifica el guardado
+normal a App; la sugerencia de compartir sigue siendo decisión de App. No posee
+historial, selección geométrica ni cámara. Conserva validación previa, bloqueo
+por error de IndexedDB y comprobación de identidad del documento antes de continuar
+una sustitución pendiente. Las mutaciones pasan por change/load y la protección
+existente de reemplazo.
+
+`ProjectFileDialogs.tsx` contiene inputs y vistas de esos flujos. Recibe estado y
+acciones de archivos; no recibe Studio ni geometrías. Guardado, protección e
+importación mantienen su orden respecto del resto de diálogos, sus portales,
+etiquetas y disponibilidad inmediata, incluso si un módulo diferido falla.
+
+`editor/useCanvasViewport.ts` posee vista, tamaño, refs del SVG/contenedor, reset
+centrado y ResizeObserver. Su única entrada es el contador de reset de vista;
+no recibe Studio ni documento. Conserva el flushSync que actualiza tamaño y
+viewBox juntos antes del paint. Zoom/fit, captura, inversas y gestos siguen en
+Canvas; no se extraen por obligación de bajar un conteo de líneas.
+
+`app/reconcile-project.ts` aplica invariantes sobre un borrador ya clonado: uniones
+de patrones/perímetros, vínculo Fill ante edición manual o derivada, estilos
+uniformes de selección y referencia de la visualización. No usa React, almacenamiento,
+reloj ni historial. useStudio conserva el orden recipe → preferencias de trabajo →
+reconciliación → timestamp → commit. Los anteriores documentos no se modifican.
+
+Esta separación organiza responsabilidades; no cambia la estrategia de snapshots,
+structuredClone o autosave. Sus optimizaciones requieren perfiles de gestos reales.

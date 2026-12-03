@@ -219,6 +219,8 @@ test('las funciones nuevas seleccionan sus regresiones específicas y el backend
       ['src/app/experience.ts', 'experience', ['experience', 'i18n']],
       ['src/app/ui-mode.ts', 'experience', ['experience']],
       ['src/ui/style.css', 'experience', ['experience', 'i18n']],
+      ['src/app/useProjectFiles.ts', 'work-protection', ['studio', 'work-protection', 'share']],
+      ['src/app/ProjectFileDialogs.tsx', 'work-protection', ['studio', 'work-protection']],
     ];
     const files = new Set(
       cases.flatMap(([source, unit, e2e]) => [
@@ -228,6 +230,8 @@ test('las funciones nuevas seleccionan sus regresiones específicas y el backend
       ]),
     );
     files.add('tests/unrelated.spec.ts');
+    files.add('src/app/reconcile-project.ts');
+    files.add('src/app/useStudio.ts');
     for (const file of files) {
       await mkdir(resolve(dir, file, '..'), { recursive: true });
       await writeFile(resolve(dir, file), '');
@@ -245,6 +249,11 @@ test('las funciones nuevas seleccionan sus regresiones específicas y el backend
         assert(fast.some((s) => s.id === 'share-php'));
         assert(integration.some((s) => s.id === 'share-browser-root'));
       }
+    }
+    for (const source of ['src/app/reconcile-project.ts', 'src/app/useStudio.ts']) {
+      const impact = await selectImpact(dir, [source]);
+      assert(impact.broad, source);
+      assert(impact.e2e.includes('tests/unrelated.spec.ts'), source);
     }
   }));
 test('reportes malformados o inconsistentes no pueden dar PASS', () => {

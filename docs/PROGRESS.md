@@ -1580,7 +1580,31 @@ inicia otro incremento. Monitor conserva timer real, secundaria sólo avisa.
   PHP37,12 enlaces y16 aperturas de funciones. No se reutiliza la E2E cancelada.
   Reporte .runtime/qa/2026-12-03T19-51-32-315Z-15e6cda8/report.json.
 - Carga inicial relativa1144710 bytes, gzip359436 frente a1285719/gzip405498 de
-  la base. Primeras aperturas finales90–138ms en local; mediciones firmadas en
+  la base. Primeras aperturas finales90–138ms en local; mediciones con hashes en
   la evidencia del gate. Sin porcentajes de mejora de latencia ni de hosting.
 - Siguiente: separación de responsabilidades de App/Canvas/estado; saneamiento
   global pendiente. Servicios LAN conservados, cierre/push autorizado.
+
+
+## Saneamiento · Responsabilidades de archivos, cámara y estado
+
+- Flujos de archivos separados en useProjectFiles (puerto de16 campos/acciones)
+  y ProjectFileDialogs (sin Studio/geometrías). Se conservan guardado protegido,
+  validación, fallo real de IndexedDB, identidad del documento y orden de diálogos.
+- useCanvasViewport recibe sólo el reset; conserva medición y viewBox sincronizados
+  por flushSync antes del paint. Captura/inversas/zoom/fit/gestos quedan en Canvas.
+- Reconciliador puro extraído de useStudio: uniones, Fill manual/derivado, estilos
+  de selección y referencia de visualización. Historial/autosave/fechas permanecen
+  en su propietario y con el mismo orden de ejecución.
+- App1407→1145 líneas, Canvas2425→2370, useStudio884→828. Sin reclamos de ahorro
+  de CPU/memoria; se mantiene la estrategia de clonado y snapshots.
+- FAST dirigida PASS4 unitarias/13 E2E (97s). FULL de cierre en curso; selección
+  QA actualizada para los nuevos límites. PRD/fixtures/logo intactos.
+- Próximo: perfiles reales de gestos, historial y autosave antes de optimizar.
+- Cierre real: FULL PASS36 pasos/557s,37 infraestructura,1194 unitarias,
+  233 E2E (220 ejecutadas+13 reutilizadas),16 estáticas,21 validadores,
+  PHP37,12 enlaces y16 aperturas de funciones. Evidencia en .runtime/qa/
+  2026-12-03T20-22-43-868Z-e1f8566a/report.json. Sin fallos del gate.
+- App contiene262 líneas menos; cámara/reconciliación tienen límites propios.
+  No se alteran estrategias de historial/autosave, gestos ni formatos.
+  Siguiente: perfiles antes de optimizar. Servicios LAN conservados.

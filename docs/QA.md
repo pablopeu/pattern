@@ -173,3 +173,16 @@ propia se verifica desde inventario, reporte, manifest y logs. Si declara archiv
 heredados, los hashes heredados siguen siendo obligatorios e íntegros. Regresiones
 con archivos reales comprueban que una evidencia vacía válida no relanza Playwright
 y que una cadena ausente o alterada nunca se acepta.
+
+## Límites de coordinación
+
+Cambios de useStudio o del reconciliador de documento son transversales y amplían
+la selección completa. El controlador/vistas de archivos se clasifican como
+persistencia: incluyen protección del trabajo, importación/exportación y compartir.
+La cámara sigue en editor; las regresiones de panel comprueban cuadros realmente
+pintados y no sólo estados finales del DOM.
+
+`project-change.test.ts` ejercita el reconciliador con uniones y Fill reales,
+verifica el documento anterior intacto, la diferencia entre edición manual y
+recálculo, estilos uniformes/mixtos y visualizaciones con/sin fuente. No sustituye
+las E2E de archivo, IndexedDB, zoom, gestos ni persistencia del gate.

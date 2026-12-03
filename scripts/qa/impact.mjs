@@ -23,7 +23,12 @@ export const categories = {
     'scripts/php-',
   ],
   experience: ['src/i18n/', 'src/app/experience', 'src/app/ui-mode', 'src/ui/style.css'],
-  persistence: ['src/persistence/', 'src/import/'],
+  persistence: [
+    'src/persistence/',
+    'src/import/',
+    'src/app/useProjectFiles',
+    'src/app/ProjectFileDialogs',
+  ],
   export: ['src/export/'],
   ui: ['src/ui/', 'src/app/App', 'src/app/styles', 'src/assets/', 'public/'],
   deploy: ['.github/', 'scripts/prepare-ftp'],
@@ -60,13 +65,24 @@ const associations = {
   animation: ['animation', 'v30'],
   sharing: ['share'],
   experience: ['experience', 'i18n'],
-  persistence: ['studio', 'v2', 'v21', 'v22', 'v23', 'v30', 'work-protection', 'feedback-study'],
+  persistence: [
+    'studio',
+    'v2',
+    'v21',
+    'v22',
+    'v23',
+    'v30',
+    'work-protection',
+    'feedback-study',
+    'share',
+  ],
   export: ['studio', 'v21', 'v22', 'v23', 'v30', 'poincare', 'artistic', 'chambers'],
   ui: ['navigation-feedback', 'v23', 'work-protection', 'composition-preserve', 'loading'],
   deploy: ['studio'],
   infra: ['studio'],
 };
 const unitAssociations = {
+  persistence: ['work-protection'],
   spherical: ['sphere'],
   animation: ['animation'],
   sharing: ['share'],
@@ -151,7 +167,7 @@ export async function selectImpact(root, changed, available) {
   );
   const relevant = changed.filter(qaInput);
   const shared = relevant.some((f) =>
-    /^src\/app\/(model|styles)\.|^src\/persistence\/schema\.|^src\/patterns\/engine\.|^(package(-lock)?\.json|tsconfig.*|vite\.config\..*|playwright\.config\..*)$/.test(
+    /^src\/app\/(model|styles|useStudio|reconcile-project)\.|^src\/persistence\/schema\.|^src\/patterns\/engine\.|^(package(-lock)?\.json|tsconfig.*|vite\.config\..*|playwright\.config\..*)$/.test(
       f,
     ),
   );

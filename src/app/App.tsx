@@ -1,3 +1,5 @@
+import { useProjectFiles } from './useProjectFiles';
+import { ProjectFileInputs, ProjectSaveDialogs, ProjectImportDialogs } from './ProjectFileDialogs';
 import {
   fetchShare,
   suggestionEnabled,
@@ -9,8 +11,6 @@ import { finiteGenerator } from '../aperiodic/model';
 import { newIsohedralTiling } from '../tiling/tiles';
 import { isohedralPreset } from '../isohedral/catalog';
 import { deferDialog } from '../ui/DeferredDialog';
-import { SaveDialog } from '../ui/SaveDialog';
-import { studyFileName } from './naming';
 import { Modal } from '../ui/Modal';
 import { SiteFooter } from '../ui/SiteFooter';
 import { CommandPalette, type Command } from '../ui/CommandPalette';
@@ -22,13 +22,10 @@ import { useState, useRef, useEffect } from 'react';
 import { railCategories, type Category } from '../ui/navigation';
 import { Activity, BookOpen, Bookmark, Check, ChevronDown, Circle, Columns2, Copy, Download, ExternalLink, FolderOpen, HelpCircle, Hexagon, LayoutGrid, Minus, MousePointer2, Move, PaintBucket, Palette, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, PenLine, PenTool, Pencil, Plus, Redo2, Save, Search, Settings2, Shapes, Share2, Square, SwatchBook, Trash2, Undo2, Upload, Waypoints, X } from 'lucide-react';
 import { useStudio, type Tool, type StylePage } from './useStudio';
-import { newStudy, geometry, uid, type Project } from './model';
-import { freezePattern } from '../symmetry/config';
+import { newStudy, geometry, uid } from './model';
 import { IDENTITY } from '../geometry/matrix';
-import { parseProject, serialize } from '../persistence/schema';
-import { download, autosave, savedProjects, loadSavedProject } from '../persistence/storage';
-import { parsePreset } from '../persistence/presets';
-import { importSVG } from '../persistence/svg-import';
+import { serialize } from '../persistence/schema';
+import { download } from '../persistence/storage';
 import { Canvas } from '../editor/Canvas';
 import { Panels } from '../ui/Panels';
 import { buildScene } from '../patterns/engine';
@@ -69,8 +66,6 @@ export default function App() {
     actions = useExperienceActions(),
     [allTools, setAllTools] = useState(false),
     [exportOpen, setExportOpen] = useState(false),
-    [saveOpen, setSaveOpen] = useState(false),
-    [saving, setSaving] = useState(false),
     [examplesOpen, setExamplesOpen] = useState(false),
     [commandOpen, setCommandOpen] = useState(false),
     [collapsed, setCollapsed] = useState(() => innerWidth <= 900),
@@ -82,10 +77,9 @@ export default function App() {
     [sharedLink, setSharedLink] = useState(''),
     [shareSuggestion, setShareSuggestion] = useState(false),
     [neverSuggest, setNeverSuggest] = useState(false),
-    [isohedralOpen, setIsohedralOpen] = useState(false),
-    [importText, setImportText] = useState<string | null>(null),
-    [importWidth, setImportWidth] = useState(100),
-    [library, setLibrary] = useState<Awaited<ReturnType<typeof savedProjects>> | null>(null);
+    [isohedralOpen, setIsohedralOpen] = useState(false);
+  const files = useProjectFiles(s, () => { if (suggestionEnabled()) setShareSuggestion(true); });
+  const { saveOpen, setSaveOpen, save, replaceProject, importText, library, openRef, svgRef, presetRef } = files;
   const openVisualization = () => {
     s.setStyleOpen(false);
     s.change((p) => {
@@ -106,9 +100,6 @@ export default function App() {
   useEffect(() => {
     deferredCategory.current = null;
   }, [s.project.metadata.id]);
-  const openRef = useRef<HTMLInputElement>(null),
-    svgRef = useRef<HTMLInputElement>(null),
-    presetRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (s.tool === 'nodes') {
       s.setStylePage('object');
@@ -235,60 +226,6 @@ export default function App() {
     s.setStylePage('object');
     s.setStyleTarget('selection');
     s.setStyleOpen(true);
-  };
-  const save = () => {
-    s.setStyleOpen(false);
-    setSaveOpen(true);
-  };
-  const saveNamed = async (name: string) => {
-    if (saving) return;
-    const pending = s.pendingAction;
-    let project = structuredClone(s.projectRef.current);
-    project.metadata.name = studyFileName(name);
-    setSaving(true);
-    try {
-      parseProject(serialize(project));
-      s.change((p) => {
-        p.metadata.name = project.metadata.name;
-      });
-      project = s.projectRef.current;
-      try {
-        await autosave(project);
-      } catch (error) {
-        if (pending)
-          throw Error(
-            'No se pudo guardar en este navegador. El trabajo se conserva; reintentá o cancelá. ' +
-              (error as Error).message,
-          );
-      }
-      download(serialize(project), project.metadata.name + '.pattern.json');
-      s.setFileSaved(s.projectRef.current === project);
-      if (pending && s.projectRef.current !== project) {
-        s.setMessage(
-          'El trabajo cambió durante el guardado. Guardalo nuevamente antes de continuar.',
-        );
-        return;
-      }
-      setSaveOpen(false);
-      s.setMessage('Proyecto guardado como archivo JSON editable.');
-      if (!pending && suggestionEnabled()) setShareSuggestion(true);
-      if (pending) s.continueDestructive(pending);
-    } catch (error) {
-      s.setMessage('No se puede guardar: ' + (error as Error).message);
-    } finally {
-      setSaving(false);
-    }
-  };
-  const replaceProject = (
-    project: Project,
-    label: string,
-    after: () => void = () => {},
-    options: { fresh?: boolean } = {},
-  ) => {
-    s.requestDestructive(label, () => {
-      s.load(project, options);
-      after();
-    });
   };
   // Apertura de un enlace público (PRD v3.1 §11): copia temporal, nunca sobrescribe en silencio.
   useEffect(() => {
@@ -439,47 +376,6 @@ export default function App() {
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, []);
-  const open = async (file: File | undefined) => {
-    if (!file) return;
-    try {
-      replaceProject(parseProject(await file.text()), 'abrir otro proyecto', () =>
-        s.setMessage('Proyecto recuperado.'),
-      );
-    } catch (e) {
-      s.setMessage((e as Error).message);
-    }
-  };
-  const importFile = async () => {
-    if (!importText) return;
-    try {
-      const imported = importSVG(importText, importWidth);
-      if (s.mode === 'apply') {
-        if (imported.geometry.some((g) => !g.closed))
-          throw Error(
-            'El SVG contiene paths abiertos. Cerrá esos trazados en el archivo o importalos en Diseño; no se cerrarán automáticamente.',
-          );
-        const id = uid();
-        s.change((p) =>
-          p.regions.push({
-            id,
-            name: `Perímetro importado ${p.regions.length + 1}`,
-            geometry: imported.geometry,
-          }),
-        );
-        s.setRegionId(id);
-        s.setSelected([]);
-        s.setInstance(IDENTITY);
-      } else {
-        s.editObjects((gs) => gs.push(...imported.geometry));
-        s.setSelected(imported.geometry.map((g) => g.id));
-        s.setInstance(IDENTITY);
-      }
-      setImportText(null);
-      s.setMessage(imported.warnings.join(' · ') || 'SVG importado conservando sus dimensiones.');
-    } catch (e) {
-      s.setMessage((e as Error).message);
-    }
-  };
   let status = 'UNVERIFIED',
     statusText = '';
   try {
@@ -655,14 +551,7 @@ export default function App() {
                 <Copy size={15} /> {message('menu.duplicate')}
               </button>
               <button
-                onClick={async () => {
-                  try {
-                    await autosave(s.projectRef.current);
-                    setLibrary(await savedProjects());
-                  } catch (e) {
-                    s.setMessage((e as Error).message);
-                  }
-                }}
+                onClick={() => void files.showLibrary()}
               >
                 <FolderOpen size={15} /> {message('menu.library')}
               </button>
@@ -672,19 +561,7 @@ export default function App() {
               </button>
               <hr />
               <button
-                onClick={() => {
-                  download(
-                    JSON.stringify(
-                      {
-                        presetVersion: 6,
-                        pattern: freezePattern(s.pattern, s.project.mainSymmetry),
-                      },
-                      null,
-                      2,
-                    ),
-                    s.pattern.name + '.preset.json',
-                  );
-                }}
+                onClick={() => files.savePreset(s.pattern, s.project.mainSymmetry)}
               >
                 {message('menu.exportPreset')}
               </button>
@@ -1058,48 +935,7 @@ export default function App() {
         </div>
       </main>
       <SiteFooter />
-      <input
-        hidden
-        ref={presetRef}
-        type="file"
-        accept=".json"
-        onChange={async (e) => {
-          const file = e.target.files?.[0];
-          if (file) {
-            try {
-              const pattern = parsePreset(await file.text());
-              s.change((p) => p.patterns.push(pattern));
-              s.setPatternId(pattern.id);
-              s.setSelected([]);
-              s.setMessage('Preset importado como patrón editable.');
-            } catch (e) {
-              s.setMessage((e as Error).message);
-            }
-          }
-          e.target.value = '';
-        }}
-      />
-      <input
-        hidden
-        ref={openRef}
-        type="file"
-        accept=".json,application/json"
-        onChange={(e) => {
-          void open(e.target.files?.[0]);
-          e.target.value = '';
-        }}
-      />
-      <input
-        hidden
-        ref={svgRef}
-        type="file"
-        accept=".svg,image/svg+xml"
-        onChange={async (e) => {
-          const file = e.target.files?.[0];
-          if (file) setImportText(await file.text());
-          e.target.value = '';
-        }}
-      />
+      <ProjectFileInputs files={files} />
       {s.message && (
         <div className="toast" role="status">
           {translateMessage(s.message)}
@@ -1203,107 +1039,9 @@ export default function App() {
           />
         )
       )}
-      {saveOpen && (
-        <SaveDialog
-          name={s.project.metadata.name}
-          onSave={saveNamed}
-          busy={saving}
-          onClose={() => {
-            setSaveOpen(false);
-            s.cancelDestructive();
-          }}
-        />
-      )}
-      {s.pendingAction && !saveOpen && (
-        <Modal label={tr('Conservar el trabajo')} className="simple-modal" onClose={s.cancelDestructive}>
-          <section className="small-dialog">
-            <h2>{tr('¿Qué querés hacer con el trabajo actual?')}</h2>
-            <p>Antes de {s.pendingAction.label}, podés guardar el proyecto editable.</p>
-            <div className="save-actions destructive-actions">
-              <button autoFocus onClick={s.cancelDestructive}>
-                Cancelar
-              </button>
-              <button onClick={() => setSaveOpen(true)}>{tr('Guardar trabajo y continuar')}</button>
-              <button className="danger-text" onClick={() => s.continueDestructive()}>
-                Descartar y continuar
-              </button>
-            </div>
-          </section>
-        </Modal>
-      )}
+      <ProjectSaveDialogs files={files} name={s.project.metadata.name} />
       {exportOpen && <ExportDialog studio={s} onClose={() => setExportOpen(false)} />}
-      {importText !== null && (
-        <Modal label={tr('Importar SVG')} className="simple-modal" onClose={() => setImportText(null)}>
-          <section className="small-dialog">
-            <header>
-              <h2>{tr('Importar geometría')}</h2>
-              <button aria-label={tr('Cerrar importación')} onClick={() => setImportText(null)}>
-                <X size={19} />
-              </button>
-            </header>
-            <p>
-              Si el SVG declara medidas físicas se conservan. Si sólo declara píxeles o viewBox,
-              definí su ancho en milímetros.
-            </p>
-            <label className="text-field">
-              <span>Ancho si no hay escala física (mm)</span>
-              <input
-                aria-label={tr('Ancho físico de importación')}
-                type="number"
-                min={0.1}
-                value={importWidth}
-                onChange={(e) => setImportWidth(Number(e.target.value))}
-              />
-            </label>
-            <p className="help-text">
-              Destino: {s.mode === 'apply' ? 'perímetro cerrado' : 'geometría fuente del patrón'}.
-              Scripts y recursos activos se eliminan.
-            </p>
-            <button className="primary-button" onClick={importFile}>
-              <Upload size={15} /> Importar SVG
-            </button>
-          </section>
-        </Modal>
-      )}
-      {library && (
-        <Modal
-          label={tr('Biblioteca de proyectos')}
-          className="simple-modal"
-          onClose={() => setLibrary(null)}
-        >
-          <section className="small-dialog">
-            <header>
-              <h2>{tr('Tu biblioteca local')}</h2>
-              <button aria-label={tr('Cerrar biblioteca')} onClick={() => setLibrary(null)}>
-                <X size={19} />
-              </button>
-            </header>
-            <p className="help-text">
-              Los ejemplos y los proyectos nuevos no borran tus proyectos anteriores. Exportá JSON
-              para llevarlos a otro navegador.
-            </p>
-            <div className="library-list">
-              {library.map((p) => (
-                <button
-                  key={p.id}
-                  onClick={async () => {
-                    try {
-                      const project = await loadSavedProject(p.id);
-                      setLibrary(null);
-                      replaceProject(project, 'abrir un proyecto de la biblioteca');
-                    } catch (e) {
-                      s.setMessage((e as Error).message);
-                    }
-                  }}
-                >
-                  <span>{p.name}</span>
-                  <small>{new Date(p.updatedAt).toLocaleString()}</small>
-                </button>
-              ))}
-            </div>
-          </section>
-        </Modal>
-      )}
+      <ProjectImportDialogs files={files} />
       {isohedralOpen && (
         <IsohedralGallery
           onClose={() => setIsohedralOpen(false)}

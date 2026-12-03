@@ -1,4 +1,4 @@
-import { flushSync } from 'react-dom';
+import { useCanvasViewport, PIXELS_PER_MM, centeredView } from './useCanvasViewport';
 import { finiteGenerator, isAperiodic } from '../aperiodic/model';
 import { generatedBounds } from '../composition/generated';
 import { geometryHit } from './hitGeometry';
@@ -100,13 +100,6 @@ function safeScene(
     return { scene: null, error: (e as Error).message };
   }
 }
-const PIXELS_PER_MM = 7.559055118;
-const centeredView = (width: number, height: number): Bounds => ({
-  x: -width / PIXELS_PER_MM / 2,
-  y: -height / PIXELS_PER_MM / 2,
-  width: width / PIXELS_PER_MM,
-  height: height / PIXELS_PER_MM,
-});
 const canvasTextColor = (background: string) => {
   const value = background.replace('#', '');
   if (value.length !== 6) return undefined;
@@ -123,24 +116,11 @@ export function Canvas({
 }: Props) {
   const experience = useI18n(); // re-render al cambiar tema/idioma
   const activePattern = s.effectivePattern;
-  const [view, setView] = useState<Bounds>({ x: -110, y: -100, width: 300, height: 240 }),
-    [size, setSize] = useState({ width: 1000, height: 800 }),
-    [cursor, setCursor] = useState<Point>({ x: 0, y: 0 }),
+  const { view, setView, size, setSize, freshView, measuredWidth, cellCenter, actualView, svgRef, container } = useCanvasViewport(s.viewReset);
+  const [cursor, setCursor] = useState<Point>({ x: 0, y: 0 }),
     [snapTarget, setSnapTarget] = useState<Point | null>(null),
     [marquee, setMarquee] = useState<{ start: Point; end: Point } | null>(null);
-  const freshView = useRef(false),
-    viewSize = useRef(size),
-    measuredWidth = useRef<number | undefined>(undefined),
-    cellCenter = useRef<Point | null>(null);
-  viewSize.current = size;
-  useEffect(() => {
-    if (!s.viewReset) return;
-    freshView.current = true;
-    setView(centeredView(viewSize.current.width, viewSize.current.height));
-  }, [s.viewReset]);
-  const svgRef = useRef<SVGSVGElement>(null),
-    container = useRef<HTMLDivElement>(null),
-    drag = useRef<Drag | null>(null),
+  const drag = useRef<Drag | null>(null),
     pathDraft = useRef<{
       id: string;
       anchors: Node[];
@@ -188,41 +168,6 @@ export function Canvas({
   });
   const prefix = useId().replace(/:/g, ''),
     scalePx = size.width / view.width;
-  const actualView = useMemo(
-    () => ({ ...view, height: (view.width * size.height) / size.width }),
-    [view, size],
-  );
-  useEffect(() => {
-    if (!container.current) return;
-    const observer = new ResizeObserver((entries) => {
-      const r = entries[0].contentRect;
-      const width = Math.max(1, r.width);
-      // ResizeObserver runs before paint. Commit the camera and its measured
-      // viewport together, so SVG never paints a new box with an old viewBox.
-      flushSync(() => {
-        if (freshView.current) setView(centeredView(width, Math.max(1, r.height)));
-        else if (measuredWidth.current !== undefined) {
-          const ratio = width / measuredWidth.current;
-          setView((v) => {
-            const width = v.width * ratio,
-              center = cellCenter.current;
-            return center
-              ? {
-                  x: center.x - width / 2,
-                  y: center.y - (width * r.height) / Math.max(1, r.width) / 2,
-                  width,
-                  height: (width * r.height) / Math.max(1, r.width),
-                }
-              : { ...v, width };
-          });
-        }
-        measuredWidth.current = width;
-        setSize({ width, height: Math.max(1, r.height) });
-      });
-    });
-    observer.observe(container.current);
-    return () => observer.disconnect();
-  }, []);
   const structure = useMemo(
     () =>
       s.project.preferences.structureVisible &&

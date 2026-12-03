@@ -6,44 +6,39 @@ saneamiento incremental posterior a la auditoría del sistema.
 
 ## Incremento de saneamiento
 
-El cierre anterior99b96f2 corrigió enlaces compartidos/CSP y límites concurrentes,
-incorporó PHP real al gate y sustituyó Paper completo por Paper core. Su FULL pasó
-1185 unitarias,230 E2E,37 comprobaciones PHP y12 aperturas reales de enlaces.
+La base9f42890 carga ocho diálogos bajo demanda y muestra la galería sin construir
+proyectos; redujo11% el JS inicial. Este incremento separa archivos, cámara y
+reconciliación con interfaces tipadas y conserva su comportamiento.
 
-Ahora ocho diálogos se cargan bajo demanda, con espera cancelable y salida ante
-fallos que permite guardar. La galería muestra23 descriptores generados y sus
-miniaturas reales sin construir proyectos; se crea sólo el elegido. La API
-síncrona y los constructores históricos siguen disponibles. Metadatos públicos,
-geometrías, fixtures, atribuciones y logo se conservan.
+- Archivos: controlador propio y vistas que reciben estado/acciones de archivos,
+  sin Studio ni geometrías. Continúan las protecciones de sustitución/guardado.
+- Cámara: estado, tamaño y reset propios, con actualización antes del paint.
+  Captura, matrices inversas y gestos permanecen en Canvas.
+- Cambios de documento: invariantes puras fuera de React; useStudio mantiene
+  preferencias, reloj, historial y autosave con el orden anterior.
+
+App pasa de1407 a1145 líneas, Canvas de2425 a2370 y useStudio de884 a828.
+Es una mejora de organización; no se atribuye a ella una reducción de CPU/memoria.
 
 ## Verificación de este incremento
 
-FULL PASS:36 pasos en170s,37 infraestructura,1190 unitarias,233 E2E y16 estáticas.
-También21 validadores independientes,37 comprobaciones PHP,12 aperturas reales de
-enlaces y16 primeras aperturas de funciones en ambos builds. E2E reúne32 archivos
-completos con entradas/inventario idénticos:194 casos íntegros de la primera FULL y
-39 de la FAST posterior a corregir esperas. La corrida cancelada no se reutiliza.
+FAST dirigida PASS4 unitarias/13 E2E (97s), incluidos fallo real de IndexedDB y
+estabilidad del panel en cuadros pintados. FULL PASS36 pasos/557s:37 infraestructura,1194 unitarias,233 E2E y16 estáticas. Los4 casos
+nuevos del reconciliador verifican uniones, Fill manual/derivado, estilos uniformes
+y mixtos, referencia de visualización y el documento anterior intacto.
 
-Las regresiones ahora esperan el ID realmente persistido y distinguen cancelar
-apertura de cancelar cálculo; conservan todas sus comparaciones. La caché acepta
-una corrida fresca sin pruebas heredadas y sigue rechazando cadenas heredadas
-sin hashes o alteradas;2 pruebas nuevas lo verifican con archivos reales.
+Geometrías, fixtures, metadatos y logo se conservan. La comprobación completa corresponde al gate de este cierre.
 
-JS inicial1285719→1144710 bytes (11,0% menos); gzip local405498→359436 bytes.
-Se contabilizan entrada y preloads del HTML. Muestra local final de primeras
-aperturas90–138ms, sin emulación de red/CPU. No describe la compresión o latencia
-del hosting; los módulos y workers diferidos se descargan al usarlos.
-
-Evidencia: .runtime/qa/2026-12-03T19-51-32-315Z-15e6cda8/report.json;
-mediciones en sus static-root-artifacts/loading.json y static-sub-artifacts/
-loading.json, incluidas en los hashes del gate.
+Evidencia: .runtime/qa/2026-12-03T20-22-43-868Z-e1f8566a/report.json.
+También21 validadores independientes, PHP37,12 enlaces reales y16 primeras
+aperturas compiladas. Ambos builds correctos.
 
 ## Siguiente trabajo
 
-Separar responsabilidades de App/Canvas/estado y perfilar historial/autosave.
-Siguen explícitos el recálculo de Fill linkeado en ciertos ejemplos, la galería
-restante y la telemetría de cupo no disponible. El saneamiento global continúa;
-los PRD locales futuros permanecen intactos.
+Perfilar gestos, historial y autosave antes de optimizar. El resto de extracciones
+se decide por límites de responsabilidad y evidencia. Siguen pendientes Fill
+linkeado en ciertos ejemplos, galería restante y telemetría de cupo no disponible.
+El saneamiento global no se declara completo.
 
 ## Operación y aceptación
 
