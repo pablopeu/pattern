@@ -207,4 +207,19 @@ reloj ni historial. useStudio conserva el orden recipe → preferencias de traba
 reconciliación → timestamp → commit. Los anteriores documentos no se modifican.
 
 Esta separación organiza responsabilidades; no cambia la estrategia de snapshots,
-structuredClone o autosave. Sus optimizaciones requieren perfiles de gestos reales.
+structuredClone o historial.
+
+## Instantánea del autoguardado
+
+`persistence/storage.ts` serializa una vez, valida ese texto y captura su ID antes
+de esperar la apertura de IndexedDB. La misma cadena se escribe en `last` y en
+`project:<id>` dentro de la transacción existente. Una mutación posterior del
+objeto del llamador no altera el contenido validado ni la clave de biblioteca.
+Se conservan formato JSON7, validación completa, espera de600ms y recuperación.
+
+`scripts/profile-editing.mjs` mide por separado clonado, reconciliación, commit,
+serialización, validación y transacción real en un navegador aislado. También
+arrastra un nodo de100 fuentes, verifica un commit por gesto y comprueba
+undo/redo/recarga. El historial conserva100 estados; los datos medidos no justifican
+reescribirlo todavía. Los tiempos de desarrollo incluyen React dev y viajes
+Playwright; no son latencias garantizadas de producción ni mediciones de memoria.

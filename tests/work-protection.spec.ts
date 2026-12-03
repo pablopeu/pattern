@@ -153,3 +153,63 @@ test('un error real de IndexedDB impide continuar y conserva el trabajo', async 
   await dialog.getByRole('button', { name: 'Cancelar', exact: true }).click();
   expect((await model(page))!.patterns[0].sourceGeometry).toHaveLength(1);
 });
+
+test('autosave persiste la instantánea validada aunque el llamador cambie el objeto durante la apertura', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await model(page);
+  const result = await page.evaluate(async () => {
+    const { newProject, geometry, node } = await import('/src/app/model.ts');
+    const { autosave, recover, loadSavedProject } = await import('/src/persistence/storage.ts');
+    const { serialize, parseProject } = await import('/src/persistence/schema.ts');
+    const p = newProject();
+    p.metadata.name = 'Instantánea validada';
+    p.patterns[0].sourceGeometry = [geometry('path', [node(0, 0), node(10, 0)])];
+    const expected = parseProject(serialize(p)),
+      id = p.metadata.id;
+    const saving = autosave(p);
+    // autosave has validated synchronously but is awaiting the real IDB open.
+    p.metadata.id = 'id-alterado-tras-validar';
+    p.metadata.name = 'Mutado';
+    p.patterns[0].sourceGeometry[0].nodes[0].x = Number.NaN;
+    await saving;
+    return {
+      expected,
+      last: await recover(),
+      archived: await loadSavedProject(id),
+    };
+  });
+  expect(result.last).toEqual(result.expected);
+  expect(result.archived).toEqual(result.expected);
+});
+
+test('autosave inválido rechaza sin reemplazar last ni la copia del proyecto', async ({ page }) => {
+  await page.goto('/');
+  await model(page);
+  const result = await page.evaluate(async () => {
+    const { newProject, geometry, node } = await import('/src/app/model.ts');
+    const { autosave, recover, loadSavedProject } = await import('/src/persistence/storage.ts');
+    const { serialize, parseProject } = await import('/src/persistence/schema.ts');
+    const p = newProject();
+    p.patterns[0].sourceGeometry = [geometry('path', [node(0, 0), node(10, 0)])];
+    await autosave(p);
+    const expected = parseProject(serialize(p));
+    p.patterns[0].sourceGeometry[0].transform = [0, 0, 0, 0, 0, 0];
+    let error = '';
+    try {
+      await autosave(p);
+    } catch (e) {
+      error = (e as Error).message;
+    }
+    return {
+      error,
+      expected,
+      last: await recover(),
+      archived: await loadSavedProject(p.metadata.id),
+    };
+  });
+  expect(result.error).toMatch(/no invertible/);
+  expect(result.last).toEqual(result.expected);
+  expect(result.archived).toEqual(result.expected);
+});

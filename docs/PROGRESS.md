@@ -1608,3 +1608,36 @@ inicia otro incremento. Monitor conserva timer real, secundaria sólo avisa.
 - App contiene262 líneas menos; cámara/reconciliación tienen límites propios.
   No se alteran estrategias de historial/autosave, gestos ni formatos.
   Siguiente: perfiles antes de optimizar. Servicios LAN conservados.
+
+
+## Saneamiento · Perfil de edición y snapshot de autoguardado
+
+- Herramienta profile-editing mide clonado, reconciliación, commit, serialización,
+  validación y autosave real con entradas/hashes,16 muestras tras3 calentamientos.
+  Estudio real test1-corregido (269199 bytes),100 fuentes (156009) y1000 (1533789).
+- Comparación aislada con sólo autosave histórico de df762a2:3→1 serializaciones.
+  Medianas locales4,4→3,5ms;2,4→2,0ms;24,8→19,5ms, respectivamente.
+  Artefactos .runtime/editing-baseline-isolated.json / editing-after-isolated.json
+  y perfiles CPU adjuntos. Sin otros gates activos durante esa comparación.
+- Arrastre real25 movimientos con100 fuentes:1 commit/0,2ms antes y después,
+  undo/redo/recarga correctos. React dev y viajes Playwright forman parte de la
+  observación de interacción; no extrapolar a producción ni a memoria retenida.
+- Fallo reproducido: mutar ID/nombre/geometría después de llamar a autosave
+  permitía escribir contenido distinto del validado. Se conserva un único texto
+  validado y su ID antes del primer await para las dos claves de la transacción.
+-2 regresiones reales nuevas: instantánea bajo mutación durante apertura y
+  rechazo de documento inválido conservando ambas copias. FAST dirigida PASS8/8
+  E2E (29s), .runtime/qa/2026-12-03T21-03-39-340Z-9e5ccdce/report.json.
+- Primera FAST STALE por cambios durante ejecución; además falló la nueva
+  regresión y una comparación textual sensible al orden de propiedades.
+  La comparación se corrigió para usar documentos validados equivalentes; una
+  dirigida separada confirmó1/2 y el fallo real antes de corregir autosave.
+  No reutilizar la corrida STALE. FULL final pendiente.
+- Historial, clonado,600ms de espera y formatos intactos. Próximo: medir render
+  compilado/memoria retenida antes de ampliar optimizaciones de interacción.
+- Cierre real FULL PASS36 pasos/594s:37 infraestructura,1194 unitarias,
+  235 E2E (227 ejecutadas+8 reutilizadas de FAST),16 estáticas,21 validadores,
+  PHP37,12 enlaces reales y16 aperturas diferidas. Ambos builds correctos.
+  Evidencia .runtime/qa/2026-12-03T21-06-36-034Z-e3a0eea6/report.json.
+  Sin fallos del gate. Sin nuevas dependencias ni cambios de fixtures/PRD/logo.
+  Servicios LAN conservados; cierre y push a main autorizados.

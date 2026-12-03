@@ -8,12 +8,15 @@ const database = () =>
     },
   });
 export async function autosave(project: Project): Promise<void> {
-  parseProject(serialize(project));
+  // Capture and validate once, before yielding to IndexedDB. Both keys must
+  // receive that same snapshot even if the caller later changes its object.
+  const text = serialize(project),
+    id = parseProject(text).metadata.id;
   const db = await database();
   try {
     const tx = db.transaction('projects', 'readwrite');
-    await tx.store.put(serialize(project), 'last');
-    await tx.store.put(serialize(project), 'project:' + project.metadata.id);
+    await tx.store.put(text, 'last');
+    await tx.store.put(text, 'project:' + id);
     await tx.done;
   } finally {
     db.close();

@@ -2,41 +2,45 @@
 
 ## Prioridad vigente
 
-Saneamiento incremental autorizado por Pablo. Base publicada9f42890: diálogos y
-catálogo bajo demanda,11% menos de JS inicial, caché QA corregida. Este incremento
-separa responsabilidades de archivos, cámara y reconciliación. Conservar motor,
-fuente canónica, regresiones, atribuciones y logo; el saneamiento global continúa.
+Saneamiento incremental autorizado por Pablo. Base publicada df762a2: diálogos
+bajo demanda, archivos/cámara/reconciliación separados y QA ampliada. Este
+incremento perfila historial y autosave y elimina serializaciones duplicadas.
+Conservar fuente canónica, regresiones, atribuciones, logo y ambos servicios LAN.
 
-## Incremento verificado
+## Incremento actual
 
-- useProjectFiles coordina archivos mediante16 campos/acciones del estudio;
-  ProjectFileDialogs recibe sólo estado/acciones de archivos. App conserva
-  navegación, comandos y decisión de sugerir compartir tras guardar.
-- useCanvasViewport posee cámara/medición/reset y conserva flushSync antes del
-  paint. Canvas conserva captura, inversas, zoom/fit y gestos.
-- reconcileProjectChange aplica invariantes al borrador sin React, reloj,
-  almacenamiento o historial. useStudio conserva orden de cambios y commits.
-- Coordinadores: App1407→1145 líneas, Canvas2425→2370, useStudio884→828.
-  Es separación de responsabilidades; no una promesa de menor CPU o memoria.
-- FAST dirigida PASS4 unitarias/13 E2E (97s), incluyendo IndexedDB real, sustitución
-  protegida y estabilidad entre cuadros pintados. FULL PASS36 pasos/557s:37 infraestructura,1194 unitarias,233 E2E y16 estáticas.
+- autosave captura texto validado e ID antes de esperar IndexedDB; ambas claves
+  reciben la misma instantánea. Corrige cambios del objeto entre validación y
+  escritura y reduce3→1 serializaciones por guardado, conservando la transacción.
+- Perfil reproducible en navegador aislado: estudio real test1-corregido y cargas
+  de100/1000 fuentes,16 muestras tras3 calentamientos por etapa. Comparación con
+  sólo autosave de df762a2, sin alterar el árbol ni el servicio LAN.
+- Medianas locales autosave:4,4→3,5ms (estudio real),2,4→2,0ms (100 fuentes),
+  24,8→19,5ms (1000). No son promesas de producción ni mediciones de memoria.
+- Arrastre real de25 movimientos:1 commit,0,2ms de commit; undo/redo/recarga
+  conservan la geometría. Historial100 estados y clonado quedan intactos.
+- FAST dirigida PASS8/8 E2E, incluidas2 regresiones nuevas con IndexedDB real.
+  FULL PASS36 pasos/594s:37 infraestructura,1194 unitarias,235 E2E y16 estáticas.
+  No incorporar PRD locales ni regenerar fixtures.
 
 ## Siguiente
 
-- Perfilar gestos, historial y autosave antes de optimizarlos. Evaluar las siguientes
-  extracciones de Canvas/estado según esos perfiles, sin trasladar Studio completo.
+- Si hacen falta más mejoras de interacción, medir render compilado y memoria
+  retenida con estudios complejos antes de rediseñar snapshots o reconciliación.
+  El perfil dev incluye React de desarrollo y viajes Playwright.
 - Siguen pendientes Fill linkeado en ciertos ejemplos, galería restante y
-  telemetría del monitor. No tocar PRD locales ni regenerar fixtures para pasar.
+  telemetría del monitor. El saneamiento global no se declara terminado.
 
 ## Operación y evidencia
 
 LAN4173/4174 conservados. Monitor con primaria/secundaria null y observación vieja;
 no inferir cupo. Push a main autorizado; no inspeccionar Actions/FTP después.
-Reporte .runtime/qa/2026-12-03T20-22-43-868Z-e1f8566a/report.json.
-De233 E2E,220 se ejecutaron al cerrar y13 reutilizan la FAST dirigida. También
-21 validadores, PHP37,12 enlaces reales y16 aperturas compiladas correctas.
-Métricas de estructura y estado Git en .runtime/lean-boundaries-metrics.json y
-.runtime/work-close.json. Datos de ejecución privados.
+FAST .runtime/qa/2026-12-03T21-03-39-340Z-9e5ccdce/report.json.
+Perfiles y CPU en .runtime/editing-{baseline,after}-isolated.json/.cpuprofile.
+FULL .runtime/qa/2026-12-03T21-06-36-034Z-e3a0eea6/report.json:
+227 E2E ejecutadas+8 reutilizadas de FAST,21 validadores independientes,PHP37,
+12 enlaces reales y16 aperturas diferidas. Ambos builds correctos.
+Datos de ejecución privados.
 
 [Historial](history/CONTINUITY_through_2026-11-24.md) · [Progreso](PROGRESS.md) ·
 [Estado](STATUS.md). URLs públicas con <IP_LOCAL>.

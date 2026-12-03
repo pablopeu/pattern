@@ -186,3 +186,26 @@ pintados y no sólo estados finales del DOM.
 verifica el documento anterior intacto, la diferencia entre edición manual y
 recálculo, estilos uniformes/mixtos y visualizaciones con/sin fuente. No sustituye
 las E2E de archivo, IndexedDB, zoom, gestos ni persistencia del gate.
+
+## Perfiles de edición y autoguardado
+
+`node scripts/profile-editing.mjs .runtime/editing-profile.json` usa un contexto
+Chromium con IndexedDB/localStorage aislados, sin iniciar otro servicio LAN.
+Mide16 muestras tras3 calentamientos para el estudio real test1-corregido y
+cargas sintéticas de100/1000 fuentes. Registra hashes de entradas, bytes,
+serializaciones y medianas/p95 por etapa. Un arrastre real de25 movimientos
+verifica un commit y undo/redo/recarga; el perfil CPU queda junto al JSON.
+
+Un tercer argumento opcional con un hash local, por ejemplo `df762a2`, sustituye
+sólo la función autosave histórica en las respuestas al navegador aislado.
+El resto de la app y sus dependencias siguen siendo actuales. Sirve para comparar
+esa función sin modificar el árbol, reiniciar LAN ni atribuir diferencias a una
+versión completa. Las corridas se hacen sin otros gates activos para reducir
+interferencia. Es una herramienta de observación, sin umbrales universales ni
+afirmaciones sobre memoria o rendimiento del hosting.
+
+Las dos regresiones nuevas de `tests/work-protection.spec.ts` usan IndexedDB real:
+modificar ID/nombre/geometría inmediatamente tras llamar a autosave debe conservar
+la instantánea validada en ambas claves; un documento inválido debe rechazar y
+conservar las dos copias previas. Se mantienen las E2E de error de almacenamiento
+y guardado antes de reemplazar trabajo. El perfil no sustituye esos gates.
