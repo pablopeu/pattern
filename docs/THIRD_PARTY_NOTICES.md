@@ -7,7 +7,7 @@ Los avisos completos de las dependencias distribuidas se generan desde los paque
 | Paquete | Uso | Licencia declarada |
 |---|---|---|
 | React / React DOM / scheduler | Interfaz | MIT |
-| Paper.js | Paths, Bézier, booleanas, recorte y flattening | MIT |
+| Paper.js (paper-core) | Paths, Bézier, booleanas, recorte y flattening; sin compilador PaperScript | MIT |
 | clipper-lib | Construcción robusta de contornos de trazo | BSL-1.0 |
 | idb | IndexedDB transaccional | ISC |
 | Zod | Validación y contratos de persistencia | MIT |

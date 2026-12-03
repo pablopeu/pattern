@@ -88,6 +88,21 @@ el archivo se ejecuta. No se convierte una batería fallida en PASS por ocultar 
 Los generadores independientes no se reutilizan:
 sus artefactos temporales se regeneran y se validan secuencialmente.
 
+## Compartición y selección de funciones
+
+La selección reconoce explícitamente esfera, animación, compartición e idioma y
+experiencia. Sus pruebas específicas complementan los imports transitivos; las
+regresiones del selector comprueban estos contratos sin ampliar siempre a todo.
+FAST incluye integración PHP cuando corresponde. INTEGRATION y FULL abren el
+HTML de publicaciones servido por PHP con los recursos compilados, sin mocks.
+FULL también valida el build con base `/pattern/`.
+
+Las pruebas PHP usan varios workers reales y almacenamiento temporal. Una barrera
+de lock comprueba límites, cuota global e idempotencia concurrentes; los procesos
+privados se cierran al finalizar o cancelar sin tocar los servicios LAN. Las
+huellas incluyen versión/extensiones PHP y variables PHP/SHARE relevantes.
+PHP ausente produce FAIL; no se acepta como prueba omitida.
+
 ## Agente administrativo
 
 `.codex/agents/qa-admin.toml` configura `qa_admin` con `gpt-6-luna`, esfuerzo `low`.

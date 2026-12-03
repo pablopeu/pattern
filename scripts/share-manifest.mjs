@@ -3,7 +3,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 const html = await readFile('dist/index.html', 'utf8');
 const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
 const styles = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
-const clean = (url) => url.replace(/^\.?\//, '').replace(/^\/+/, '');
+// Compatibility command: Vite also emits this manifest during every normal build.
+// Absolute public bases still refer to the same site-local assets directory.
+const clean = (url) => {
+  const path = new URL(url, 'https://build.invalid/').pathname;
+  const offset = path.lastIndexOf('/assets/');
+  if (offset < 0) throw Error(`Recurso de build fuera de assets/: ${url}`);
+  return path.slice(offset + 1);
+};
 if (!scripts.length) throw Error('No se encontró el script de entrada en dist/index.html');
 await writeFile(
   'dist/assets-manifest.json',

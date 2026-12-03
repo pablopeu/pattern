@@ -98,6 +98,8 @@ export async function documentHash(document: string): Promise<string> {
 }
 
 export function sharedIdFromLocation(): string | undefined {
+  const pageId = document.documentElement.dataset.shareId;
+  if (pageId && /^[0-9A-Za-z]{16}$/.test(pageId)) return pageId;
   const injected = (window as unknown as { __SHARE_ID__?: string }).__SHARE_ID__;
   if (typeof injected === 'string' && /^[0-9A-Za-z]{16}$/.test(injected)) return injected;
   const path = /\/s\/([0-9A-Za-z]{16})(?:\/|$)/.exec(location.pathname);

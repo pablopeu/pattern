@@ -1,4 +1,4 @@
-import paper from 'paper';
+import paper from 'paper/dist/paper-core';
 import { geometry, node, type Geometry, type Node } from '../app/model';
 import { IDENTITY, type Matrix } from './matrix';
 import { pathData } from './paths';

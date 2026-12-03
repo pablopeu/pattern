@@ -345,12 +345,44 @@ function share_remember_idempotent(string $key, string $id): void
     );
 }
 
+/** Serialize short filesystem mutations, including their quota and idempotency
+ * checks. Expensive compression and preview decoding happen before this lock.
+ * Closing the request also releases flock when an HTTP error exits the callback.
+ */
+function share_with_mutation_lock(callable $mutate): mixed
+{
+    $handle = fopen(share_storage() . '/_limits/mutation.lock', 'c+');
+    if ($handle === false) {
+        share_fail(503, 'storage_unavailable', 'Almacenamiento no disponible.');
+    }
+    $deadline = microtime(true) + 2;
+    while (!flock($handle, LOCK_EX | LOCK_NB)) {
+        if (microtime(true) > $deadline) {
+            fclose($handle);
+            share_fail(429, 'busy', 'Servidor ocupado; reintentá en un momento.');
+        }
+        usleep(10000);
+    }
+    try {
+        return $mutate();
+    } finally {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+    }
+}
+
 function share_delete_files(string $id): bool
+{
+    return share_with_mutation_lock(static fn () => share_delete_files_locked($id));
+}
+
+function share_delete_files_locked(string $id): bool
 {
     $meta = share_read_meta($id);
     $doc = share_path('document', $id);
     $preview = share_path('preview', $id);
     $metaPath = share_path('meta', $id);
+    $removed = is_file($doc) || is_file($metaPath);
     $freed = 0;
     foreach ([$doc, $preview] as $file) {
         if (is_file($file)) {
@@ -358,7 +390,6 @@ function share_delete_files(string $id): bool
             @unlink($file);
         }
     }
-    $removed = is_file($doc) || is_file($metaPath);
     @unlink($metaPath);
     if ($meta !== null) {
         share_counter_update(share_global_file(), static function (array $state) use ($meta, $freed) {

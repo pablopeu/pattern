@@ -52,11 +52,11 @@ $scripts = is_array($manifest['scripts'] ?? null) ? $manifest['scripts'] : [];
 $styles = is_array($manifest['styles'] ?? null) ? $manifest['styles'] : [];
 ?>
 <!doctype html>
-<html lang="es">
+<html lang="es" data-share-id="<?= share_escape($id) ?>">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="../" />
+    <base href="<?= share_escape($base) ?>" />
     <title><?= share_escape($title) ?> · Patterns</title>
     <meta name="description" content="<?= share_escape($description) ?>" />
     <link rel="canonical" href="<?= share_escape($link) ?>" />
@@ -77,14 +77,13 @@ $styles = is_array($manifest['styles'] ?? null) ? $manifest['styles'] : [];
     <link rel="icon" href="icons/favicon.ico" sizes="any" />
     <link rel="manifest" href="site.webmanifest" />
     <?php foreach ($styles as $href): ?>
-    <link rel="stylesheet" href="<?= share_escape('../' . ltrim((string) $href, './')) ?>" />
+    <link rel="stylesheet" href="<?= share_escape((string) $href) ?>" />
     <?php endforeach; ?>
   </head>
   <body>
     <div id="root"></div>
-    <script>window.__SHARE_ID__ = <?= json_encode($id) ?>;</script>
     <?php foreach ($scripts as $src): ?>
-    <script type="module" src="<?= share_escape('../' . ltrim((string) $src, './')) ?>"></script>
+    <script type="module" src="<?= share_escape((string) $src) ?>"></script>
     <?php endforeach; ?>
   </body>
 </html>

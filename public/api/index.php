@@ -53,14 +53,6 @@ if ($method === 'POST' && $id === '') {
     share_validate_document($document);
 
     $idemKey = (string) ($_SERVER['HTTP_X_IDEMPOTENCY_KEY'] ?? '');
-    $existing = $idemKey !== '' ? share_idempotent($idemKey) : null;
-    if ($existing !== null && share_read_meta($existing) !== null) {
-        share_json_response(200, [
-            'id' => $existing,
-            'link' => share_link($existing),
-            'idempotent' => true,
-        ]);
-    }
 
     $preview = share_process_preview(is_string($payload['preview'] ?? null) ? $payload['preview'] : null);
     $compressed = gzencode($document, 9);
@@ -69,92 +61,104 @@ if ($method === 'POST' && $id === '') {
     }
     $bytes = strlen($compressed);
 
-    // Controles de abuso bajo locks breves e independientes por archivo.
-    $rateFile = share_rate_file();
-    share_counter_update($rateFile, static function (array $state) use ($config) {
-        if ((int) $state['count'] >= $config['rate']['per_id_window']) {
-            share_fail(429, 'rate_limited', 'Alcanzaste el límite de publicaciones de esta ventana.');
+    $response = share_with_mutation_lock(static function () use ($config, $document, $idemKey, $preview, $compressed, $bytes, $payload): array {
+        $existing = $idemKey !== '' ? share_idempotent($idemKey) : null;
+        if ($existing !== null && share_read_meta($existing) !== null) {
+            return ['status' => 200, 'body' => [
+                'id' => $existing,
+                'link' => share_link($existing),
+                'idempotent' => true,
+            ]];
         }
-        return $state;
-    });
-    share_counter_update(share_global_file(), static function (array $state) use ($config, $bytes) {
-        if (
-            (int) $state['bytes'] + $bytes > $config['rate']['global_bytes'] ||
-            (int) $state['files'] + 1 > $config['rate']['global_files']
-        ) {
-            share_fail(429, 'quota', 'La cuota global de publicaciones está completa.');
-        }
-        return $state;
-    });
 
-    // Identificador con verificación de colisión y creación atómica sin sobrescribir.
-    $id = '';
-    for ($attempt = 0; $attempt < 5; $attempt++) {
-        $candidate = share_random_id();
-        if (share_read_meta($candidate) === null && !is_file(share_path('document', $candidate))) {
-            $id = $candidate;
-            break;
-        }
-    }
-    if ($id === '') {
-        share_fail(503, 'collision', 'No se pudo reservar un identificador.');
-    }
+        // Checks and increments share the same mutation lock, also used by deletion.
+        $rateFile = share_rate_file();
+        share_counter_update($rateFile, static function (array $state) use ($config) {
+            if ((int) $state['count'] >= $config['rate']['per_id_window']) {
+                share_fail(429, 'rate_limited', 'Alcanzaste el límite de publicaciones de esta ventana.');
+            }
+            return $state;
+        });
+        share_counter_update(share_global_file(), static function (array $state) use ($config, $bytes) {
+            if (
+                (int) $state['bytes'] + $bytes > $config['rate']['global_bytes'] ||
+                (int) $state['files'] + 1 > $config['rate']['global_files']
+            ) {
+                share_fail(429, 'quota', 'La cuota global de publicaciones está completa.');
+            }
+            return $state;
+        });
 
-    $secret = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
-    $meta = [
-        'id' => $id,
-        'createdAt' => gmdate('c'),
-        'projectSchema' => 7,
-        'compressedBytes' => $bytes,
-        'documentBytes' => strlen($document),
-        'contentHash' => hash('sha256', $document),
-        'preview' => $preview !== null ? 'jpeg' : 'none',
-        'previewVersion' => 1,
-        'previewWidth' => 1200,
-        'previewHeight' => 630,
-        'title' => share_truncate((string) ($payload['title'] ?? 'Creación'), 120),
-        'description' => share_truncate((string) ($payload['description'] ?? ''), 300),
-        'secretHash' => hash('sha256', $secret),
-    ];
-    if ($preview !== null) {
-        $dims = @getimagesizefromstring($preview);
-        if (is_array($dims) && $dims[0] > 0 && $dims[1] > 0) {
-            $meta['previewWidth'] = (int) $dims[0];
-            $meta['previewHeight'] = (int) $dims[1];
+        // Identificador con verificación de colisión y creación atómica sin sobrescribir.
+        $id = '';
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $candidate = share_random_id();
+            if (share_read_meta($candidate) === null && !is_file(share_path('document', $candidate))) {
+                $id = $candidate;
+                break;
+            }
         }
-    }
-    try {
+        if ($id === '') {
+            share_fail(503, 'collision', 'No se pudo reservar un identificador.');
+        }
+
+        $secret = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+        $meta = [
+            'id' => $id,
+            'createdAt' => gmdate('c'),
+            'projectSchema' => 7,
+            'compressedBytes' => $bytes,
+            'documentBytes' => strlen($document),
+            'contentHash' => hash('sha256', $document),
+            'preview' => $preview !== null ? 'jpeg' : 'none',
+            'previewVersion' => 1,
+            'previewWidth' => 1200,
+            'previewHeight' => 630,
+            'title' => share_truncate((string) ($payload['title'] ?? 'Creación'), 120),
+            'description' => share_truncate((string) ($payload['description'] ?? ''), 300),
+            'secretHash' => hash('sha256', $secret),
+        ];
         if ($preview !== null) {
-            share_atomic_write(share_path('preview', $id), $preview);
+            $dims = @getimagesizefromstring($preview);
+            if (is_array($dims) && $dims[0] > 0 && $dims[1] > 0) {
+                $meta['previewWidth'] = (int) $dims[0];
+                $meta['previewHeight'] = (int) $dims[1];
+            }
         }
-        share_write_meta($id, $meta);
-        share_atomic_write(share_path('document', $id), $compressed);
-    } catch (Throwable $e) {
-        @unlink(share_path('preview', $id));
-        @unlink(share_path('meta', $id));
-        share_fail(503, 'storage_unavailable', 'No se pudo guardar la publicación.');
-    }
+        try {
+            if ($preview !== null) {
+                share_atomic_write(share_path('preview', $id), $preview);
+            }
+            share_write_meta($id, $meta);
+            share_atomic_write(share_path('document', $id), $compressed);
+        } catch (Throwable $e) {
+            @unlink(share_path('preview', $id));
+            @unlink(share_path('meta', $id));
+            share_fail(503, 'storage_unavailable', 'No se pudo guardar la publicación.');
+        }
 
-    share_counter_update($rateFile, static function (array $state) {
-        $state['count'] = (int) $state['count'] + 1;
-        $state['bytes'] = (int) ($state['bytes'] ?? 0) + 1;
-        return $state;
-    });
-    share_counter_update(share_global_file(), static function (array $state) use ($bytes) {
-        $state['files'] = (int) $state['files'] + 1;
-        $state['bytes'] = (int) $state['bytes'] + $bytes;
-        return $state;
-    });
-    if ($idemKey !== '') {
-        share_remember_idempotent($idemKey, $id);
-    }
+        share_counter_update($rateFile, static function (array $state) {
+            $state['count'] = (int) $state['count'] + 1;
+            $state['bytes'] = (int) ($state['bytes'] ?? 0) + 1;
+            return $state;
+        });
+        share_counter_update(share_global_file(), static function (array $state) use ($bytes) {
+            $state['files'] = (int) $state['files'] + 1;
+            $state['bytes'] = (int) $state['bytes'] + $bytes;
+            return $state;
+        });
+        if ($idemKey !== '') {
+            share_remember_idempotent($idemKey, $id);
+        }
 
-    share_json_response(201, [
-        'id' => $id,
-        'link' => share_link($id),
-        'secret' => $secret,
-        'preview' => $preview !== null,
-    ], ['Location' => share_link($id)]);
+        return ['status' => 201, 'body' => [
+            'id' => $id,
+            'link' => share_link($id),
+            'secret' => $secret,
+            'preview' => $preview !== null,
+        ], 'headers' => ['Location' => share_link($id)]];
+    });
+    share_json_response($response['status'], $response['body'], $response['headers'] ?? []);
 }
 
 if ($method === 'GET' && $id !== '') {

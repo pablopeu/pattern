@@ -447,7 +447,7 @@ Transactional autosave uses IndexedDB and stores each project under its ID. Symm
 
 Explicit saving downloads a complete file and also tries to finish the local write. If the browser rejects IndexedDB, the application reports the error and the JSON is still available. A half-drawn perimeter does not replace the last valid autosave.
 
-If there is already work, creating or opening another project, loading an example or recovering one from the library offers **Cancel**, **Save work and continue** or **Discard and continue**. Deleting a selection, application or instance is also confirmed. Cancel and Escape keep the work; cancelling the save dialog also cancels the pending operation. If local saving fails, the operation is blocked and you can retry.
+If there is already work, creating or opening another project, loading an example or recovering one from the library offers **Cancel**, **Save work and continue** or **Discard and continue**. Deleting selected objects is immediate, supports undo and respects locks. Cancel and Escape keep the work; cancelling the save dialog also cancels the pending operation. If local saving fails, the operation is blocked and you can retry.
 
 ![Confirmation before replacing the current work](docs/images/work-protection.png)
 
@@ -502,7 +502,7 @@ npm run build
 npm run serve:dist
 ```
 
-Open `http://localhost:4180`. `dist/` contains only static files and licence notices. Copy its contents by FTP or to a conventional HTTP server. Do not upload `node_modules/`, `.runtime/`, `.git/` or Codex sessions.
+Open `http://localhost:4180`. `dist/` contains the frontend, its asset manifest, licence notices and the optional PHP publication backend. Copy its contents by FTP or to a conventional HTTP server. Do not upload `node_modules/`, `.runtime/`, `.git/` or Codex sessions.
 
 The default relative path supports root and subdirectories. To pin a specific base:
 
@@ -513,6 +513,8 @@ BASE_PATH=/pattern/ npm run build
 Copy `dist/` into the `/pattern/` subdirectory. No rewrite rules are needed: the application uses a single HTML document. HTTP over LAN works; it does not depend on service workers, HTTPS context, CDN, external fonts or an Internet connection. Files must be served over HTTP; opening the worker via `file://` is not promised.
 
 ### Publish and share creations (optional)
+
+Full QA also requires PHP 8.1+ to exercise the real publication backend.
 
 The editor works offline; publishing is a voluntary action from the **Share**
 button in the header. It generates a permanent link with an Open Graph
@@ -574,7 +576,7 @@ npm run test:e2e
 npm run benchmark
 ```
 
-v3.0 progress: **1136 unit/TypeScript tests**, **200 E2E flows** and **16 static tests** verified. Phases 0–3 include 93 IH, composition, Hat/Spectre and Girih. Phase 4 already has the Poincaré geometric view and artistic disk, finite source, JSON7 and SVG/PNG/JPEG export; adaptation with shared edges is already available; colour by class and other criteria remain pending. Detailed state: [current report](docs/STATUS.md) and [v3.0 acceptance](docs/ACCEPTANCE_V30.md).
+v3.0 includes 93 IH, composition, Hat/Spectre, Girih, Poincaré and artistic disks, colour by class, sphere and animation. v3.1 adds shared publications; v4.0 adds ES/EN, light/dark themes and simple/advanced modes. Acceptance and current verification: [current report](docs/STATUS.md), [v3.0](docs/ACCEPTANCE_V30.md), [v3.1](docs/ACCEPTANCE_V31.md) and [v4.0](docs/ACCEPTANCE_V40.md).
 
 Historical v2.3 baseline: **203 unit tests, 94 E2E flows, 9 monitor tests and 6 static tests**. The 75 earlier journeys are kept. Root/subdirectory builds and independent export validation are correct.
 
@@ -1198,7 +1200,7 @@ npm run test:e2e
 npm run benchmark
 ```
 
-Avance v3.0: **1136 pruebas unitarias/TypeScript**, **200 flujos E2E** y **16 pruebas estáticas** verificadas. Las fases0–3 incluyen93 IH, composición, Hat/Spectre y Girih. La fase4 ya tiene vista geométrica de Poincaré y disco artístico, fuente finita, JSON7 y exportación SVG/PNG/JPEG; adaptación con bordes compartidos ya está disponible; color por clase y otros criterios siguen pendientes. Estado detallado: [informe actual](docs/STATUS.md) y [aceptación v3.0](docs/ACCEPTANCE_V30.md).
+v3.0 incluye93 IH, composición, Hat/Spectre, Girih, Poincaré y disco artístico, coloración por clase, esfera y animación. v3.1 incorpora publicaciones compartidas; v4.0 agrega ES/EN, temas claro/oscuro y modos simple/avanzado. Aceptación y verificación vigente: [informe actual](docs/STATUS.md), [v3.0](docs/ACCEPTANCE_V30.md), [v3.1](docs/ACCEPTANCE_V31.md) y [v4.0](docs/ACCEPTANCE_V40.md).
 
 Baseline histórico v2.3: **203 pruebas unitarias, 94 flujos E2E, 9 pruebas del monitor y 6 pruebas estáticas**. Se conservan los 75 recorridos anteriores. Builds raíz/subdirectorio y validación independiente de exportaciones correctos.
 

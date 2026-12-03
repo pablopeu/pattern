@@ -24,6 +24,7 @@ export async function makePlan(profile, impact, root, dir) {
     steps = [];
   const add = (id, args, extra = {}) => steps.push({ id, command: args, ...extra });
   add('typescript', [node, 'node_modules/typescript/bin/tsc', '-b']);
+  if (profile === 'full' || impact.sharing) add('share-php', [node, 'scripts/share-php-test.mjs']);
   if (profile === 'full' || impact.infrastructure) {
     const names = (await readdir(resolve(root, 'scripts')))
       .filter((f) => f.endsWith('.test.mjs'))
@@ -126,6 +127,8 @@ export async function makePlan(profile, impact, root, dir) {
       ],
       { parser: 'playwright', data: `${dir}/static-root.json` },
     );
+    if (profile === 'full' || impact.sharing)
+      add('share-browser-root', [node, 'scripts/share-browser-test.mjs', `${dir}/dist-root`]);
     if (profile === 'full') {
       add('build-sub', ['npm', 'run', 'build', '--', `--outDir=${dir}/dist-sub`], {
         env: { BASE_PATH: '/pattern/' },
@@ -142,6 +145,12 @@ export async function makePlan(profile, impact, root, dir) {
         ],
         { parser: 'playwright', data: `${dir}/static-sub.json` },
       );
+      add('share-browser-sub', [
+        node,
+        'scripts/share-browser-test.mjs',
+        `${dir}/dist-sub`,
+        '/pattern/',
+      ]);
     }
   }
   return steps;

@@ -1,7 +1,25 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'share-assets-manifest',
+      generateBundle(_options, bundle) {
+        // Paths are relative to the site root, independent of Vite's public base.
+        this.emitFile({
+          type: 'asset',
+          fileName: 'assets-manifest.json',
+          source: JSON.stringify({
+            scripts: Object.values(bundle)
+              .filter((entry) => entry.type === 'chunk' && entry.isEntry)
+              .map((entry) => entry.fileName),
+            styles: Object.keys(bundle).filter((file) => file.endsWith('.css')),
+          }),
+        });
+      },
+    },
+  ],
   base: process.env.BASE_PATH || './',
   server: {
     // Backend PHP de publicaciones (desarrollo y E2E). En producción sirve Apache/PHP.

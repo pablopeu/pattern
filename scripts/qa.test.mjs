@@ -180,6 +180,9 @@ test('FULL exige todas las baterías, doble build/estáticas, persistencia y par
   );
   for (const id of [
     'typescript',
+    'share-php',
+    'share-browser-root',
+    'share-browser-sub',
     'infrastructure',
     'monitor',
     'unit',
@@ -199,6 +202,49 @@ test('FULL exige todas las baterías, doble build/estáticas, persistencia y par
   assert(!p.find((s) => s.id === 'e2e').command.some((s) => s === '--grep'));
   assert.equal(p.find((s) => s.id === 'build-sub').env.BASE_PATH, '/pattern/');
 });
+test('las funciones nuevas seleccionan sus regresiones específicas y el backend real', () =>
+  temporary(async (dir) => {
+    const cases = [
+      ['src/animation/frames.ts', 'animation', ['animation']],
+      ['src/ui/AnimationDialog.tsx', 'animation', ['animation']],
+      ['src/sphere/render.ts', 'sphere', ['sphere', 'animation']],
+      ['src/ui/SphereDialog.tsx', 'sphere', ['sphere']],
+      ['src/share/api.ts', 'share', ['share']],
+      ['src/ui/ShareDialog.tsx', 'share', ['share']],
+      ['public/api/lib.php', 'share', ['share']],
+      ['public/s/index.php', 'share', ['share']],
+      ['src/i18n/en-phrases.ts', 'i18n-coverage', ['i18n', 'experience']],
+      ['src/app/experience.ts', 'experience', ['experience', 'i18n']],
+      ['src/app/ui-mode.ts', 'experience', ['experience']],
+      ['src/ui/style.css', 'experience', ['experience', 'i18n']],
+    ];
+    const files = new Set(
+      cases.flatMap(([source, unit, e2e]) => [
+        source,
+        `src/tests/${unit}.test.ts`,
+        ...e2e.map((n) => `tests/${n}.spec.ts`),
+      ]),
+    );
+    files.add('tests/unrelated.spec.ts');
+    for (const file of files) {
+      await mkdir(resolve(dir, file, '..'), { recursive: true });
+      await writeFile(resolve(dir, file), '');
+    }
+    for (const [source, unit, e2e] of cases) {
+      const impact = await selectImpact(dir, [source]);
+      assert.equal(impact.broad, false, source);
+      assert(impact.units.includes(`src/tests/${unit}.test.ts`), source);
+      for (const name of e2e) assert(impact.e2e.includes(`tests/${name}.spec.ts`), source);
+      assert(!impact.e2e.includes('tests/unrelated.spec.ts'), source);
+      if (unit === 'share') {
+        assert(impact.sharing, source);
+        const fast = await makePlan('fast', impact, process.cwd(), '/tmp/qa-share');
+        const integration = await makePlan('integration', impact, process.cwd(), '/tmp/qa-share');
+        assert(fast.some((s) => s.id === 'share-php'));
+        assert(integration.some((s) => s.id === 'share-browser-root'));
+      }
+    }
+  }));
 test('reportes malformados o inconsistentes no pueden dar PASS', () => {
   assert.throws(() => parseCounts({}, 'vitest'));
   assert.throws(() =>

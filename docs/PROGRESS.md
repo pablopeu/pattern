@@ -1526,3 +1526,25 @@ inicia otro incremento. Monitor conserva timer real, secundaria sólo avisa.
   convierte en estudios con redes p1 o receta de semejanza del motor.
 - Miniaturas y JSON de ejemplo por el pipeline real (capture-gallery).
 - README con inglés primero y español después, enlace en el subtítulo.
+
+
+## Saneamiento · Compartición, concurrencia y QA
+
+- Manifest del build y base de página compartida unificados; ID en atributo HTML.
+  Paper core elimina la dependencia del compilador PaperScript y reduce su bundle
+  241115→211728 bytes conservando atribuciones/API geométrica.
+- Lock de mutación para publicar/retirar: límites, idempotencia y contadores
+  se coordinan con la escritura. PHP de pruebas usa varios workers reales.
+- QA selecciona las regresiones específicas nuevas e incluye PHP y la apertura
+  compilada de enlaces; huellas incluyen versión/extensiones/entorno PHP.
+- Dirigidas:37 comprobaciones PHP,9 aperturas compiladas y3 pruebas de selector.
+  Primera prueba compilada detectó PaperScript/CSP; FAST cancelada antes de la
+  corrección, no aprobada. FAST posterior PASS:35 infraestructura,859 unitarias,216 E2E (431s). FULL PASS:35 infraestructura,1185 unitarias,230 E2E,16 estáticas;34 pasos en179s.
+- Continuidad de1816 líneas archivada sin perder contenido; punto vigente breve.
+  Formato JSON7 y estado operativo/documentación actualizados; PRD locales intactos.
+- Próximo: catálogo/diálogos bajo demanda y
+  separación de responsabilidades de UI. Saneamiento global todavía pendiente.
+- Cierre real: FULL PASS34 pasos/179s;35 infraestructura,1185 unitarias,
+  230 E2E (216 reutilizadas+14 nuevas ejecuciones),16 estáticas,21 validadores,
+  PHP37 y12 aperturas compiladas. Evidencia: .runtime/qa/
+  2026-12-03T19-04-19-147Z-a62920cb/report.json. Servicios LAN conservados.

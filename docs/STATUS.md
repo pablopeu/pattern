@@ -1,106 +1,56 @@
 # Estado actual de Patterns
 
-Actualizado:24 de noviembre de2026 (UTC). **v4.0 verificada y publicada; galería
-de referencia con 4 estudios nuevos** (Night and Day, peces GDJ, espiral y
-lagarto torturado), catálogo de 23 obras. Criterios en
-[ACCEPTANCE_V40.md](ACCEPTANCE_V40.md) y [ACCEPTANCE_GALLERY.md](ACCEPTANCE_GALLERY.md).
+Actualizado: 3 de diciembre de2026. v3.0, v3.1 y v4.0 tienen sus documentos de
+aceptación; la galería reúne23 estudios. La prioridad vigente de Pablo es el
+saneamiento incremental posterior a la auditoría del sistema.
 
-## QA y siguiente prioridad
+## Incremento de saneamiento
 
-QA eficiente implementado y verificado: FAST/INTEGRATION/FULL, selección por
-impacto, evidencia completa, caché con inventario E2E, cierre Git explícito y
-quality→deploy del mismo SHA. FULL:34 infraestructura,1152 unitarias,210 E2E
-verificadas y16 estáticas, builds y validadores independientes correctos.
-El gate idéntico se reutilizó en290ms. [Operación](QA.md) ·
-[criterios y mediciones](QA_ACCEPTANCE.md).
+- Enlaces compartidos: manifest generado por Vite, base única del sitio, ID en
+  atributo HTML y CSP sin scripts inline/eval. Funcionan las rutas normales,
+  con barra final y por query en raíz y subcarpetas.
+- Paper core conserva la geometría sin el compilador PaperScript: el bundle
+  correspondiente pasa de241115 a211728 bytes sin comprimir.
+- Publicación y retiro coordinan límites, idempotencia y contadores con un
+  lock de mutación breve. Compresión y miniaturas quedan fuera del lock.
+- QA selecciona las regresiones específicas de compartir, animación, esfera
+  e idioma/experiencia. PHP real y apertura del frontend compilado son pasos
+  obligatorios del gate correspondiente; las huellas incluyen PHP/extensiones.
+- Continuidad abreviada y documentación de formato/operación puesta al día.
 
-Siguiente: retomar `docs/prd/prd_galeria_ejemplos.txt` (aplazado por Pablo hasta
-cerrar v3.0/v3.1/v4.0, ya elegible). Fuentes ya descargadas en
-.runtime/original-assets/escher-sources; ampliar el modal de Referencias al
-consultar nuevas.
+## Verificación de este incremento
 
-## Entrega actual
+Dirigidas correctas:37 comprobaciones PHP con varios workers,9 aperturas
+compiladas en Chromium (tres formas de URL en tres ubicaciones),3 pruebas del
+selector de QA. FAST PASS:35 infraestructura,859 unitarias y216 E2E (431s). FULL PASS:35 infraestructura,1185 unitarias,230 E2E,16 estáticas;34 pasos en179s.
+PHP37/37 y apertura compilada12/12 (9 relativas+3 base fija), validadores21/21.
+De230 E2E,216 reutilizan evidencia íntegra de la FAST y14 se ejecutaron al cerrar.
+Reporte: .runtime/qa/2026-12-03T19-04-19-147Z-a62920cb/report.json.
+La validación vigente corresponde al gate de este cierre.
 
-- **Estudio de Pablo:** se conserva el original y se entrega
-  [test1-corregido.json](../tests/estudios/test1-corregido.json). Se reparó una
-  unión antigua y se recalcularon sus dos rellenos. Cambiar ancho60→61 conserva
-  las uniones; volver a60 recupera la construcción.
-- **Edición:** Shift permite seleccionar varios objetos; Delete/Backspace los
-  borra directamente, con Deshacer y respetando candados. La edición de nodos
-  distingue un trazado de una selección de objetos completos.
-- **Panel derecho:** eliminado el parpadeo de apertura/cierre. Pruebas con cuadros
-  pintados reales y confirmación de Pablo en su PC LAN.
-- **Galería:**15 estudios renovados, sin la lista antigua de accesos rápidos.
-  Se priorizan encastres figurativos y bordes compartidos. Espirales y deformación
-  radial se identifican como composiciones artísticas. El modal se adapta y pagina
-  para entrar sin scroll, también en pantallas pequeñas y apaisadas.
-- **Geometría funcional:** curvas del pez de referencia, fuente editable y412
-  instancias en el límite cuadrado. Profundidad0–5, datos GPL3 íntegros y créditos
-  en Referencias, JSON y SVG. Miniaturas y archivos se generan con el motor real.
-- **Exploración reversible:** familias y recetas recuerdan marco, paleta y
-  parámetros, incluso al reabrir el archivo. Se conserva la fuente y el relleno
-  canónico de las teselas. Las simetrías recuperan su colocación al volver de
-  otro grupo que se haya redimensionado.
+La primera prueba compilada detectó el compilador PaperScript incompatible con
+CSP; se sustituyó por Paper core. Una FAST se canceló para aplicar esa corrección:
+no se consideró PASS ni se reutilizó su E2E incompleta. Las pruebas comparan la
+fuente íntegra del estudio de corte; los fixtures históricos se conservan intactos.
 
-## Verificación
+## Siguiente trabajo
 
-Cierre del22 de noviembre:1152 pruebas unitarias/TypeScript correctas,
-regresión E2E completa **210/210** (`.runtime/curated-full-confirmed-2.log`),
-build de producción correcto y16 estáticas sin Internet(8 raíz+8 subcarpeta
-`/pattern/`, incluido build con `BASE_PATH`). La primera corrida completa quedó
-209/210 porque arrancó mientras se regeneraban las paletas de los15 ejemplos;
-el único fallo(pez IH43) se explicó y no se reprodujo: pasa aislado y en la
-repetición completa. Corridas previas:202/210 con fixtures históricos, paleta
-base de presets, selector de color y apertura de panel corregidos;25 históricas
-dirigidas correctas después.
+1. Separar metadatos del catálogo y construir sólo el estudio elegido; cargar
+   diálogos opcionales bajo demanda y medir carga inicial/primera apertura.
+2. Extraer responsabilidades de App/Canvas/estado; perfilar historial/autosave
+   antes de sustituir sus estrategias.
+3. Mantener explícitos el recálculo de Fill linkeado en ciertos ejemplos, la
+   galería restante y la telemetría de cupo no disponible del monitor.
 
-Un build anterior REAL rechaza la receta nueva sin interpretarla como otra.
-Los datos y la licencia del pez coinciden con sus hashes originales. No se
-incorpora una imagen del grabado; se reutilizan las curvas acreditadas.
+No se declara completo el saneamiento ni se implementan PRD locales nuevos.
 
-## Lo que falta del PRD
+## Operación y aceptación
 
-| Fase | Estado |
-| --- | --- |
-|0–3 · base, IH, figuras, composición, aperiódicas y Girih|Verificadas; regresiones conservadas|
-|4 · Poincaré y disco artístico|**Verificada**: modelos geométricos, fuente finita, cámaras con bordes C0, UI, JSON y SVG/PNG/JPEG; coloración por tesela y por clase de orientación (UI, JSON, unitarias y E2E). Auditoría §10/§10.1–10.6 cubierta por hyperbolic*.test, poincare.spec y artistic-disk.test|
-|5 · esfera|**Verificada**: 5 sólidos platónicos con caras por planos de soporte, subdivisión geodésica 0–4 sin huecos (prueba de cobertura esférica), textura artística por proyección inversa, orientación/zoom/giro/iluminación/fondo/bordes, PNG 1400px real y persistencia JSON. sphere.test + sphere.spec|
-|6 · animación|**Verificada**: 5 presets (giro/oscilación de esfera, rotación de disco, disco artístico, revelado recursivo), frames deterministas, presets cíclicos cerrados, GIF y WebM reales con progreso/cancelación y persistencia JSON. animation.test + animation.spec|
-|7 · cierre|**Verificada**: FULL 34/1168/215/16, auditoría AC-01–AC-25 en ACCEPTANCE_V30.md, comandos de paleta, UX 1440/390 sin scroll y ejemplo esférico en galería|
+Aplicación: `http://<IP_LOCAL>:4173`. Monitor: `http://<IP_LOCAL>:4174`.
+Ambos servicios LAN se conservan. Push a main autorizado; los fallos de Actions/FTP
+llegan a Pablo por email y no se inspeccionan después del push.
 
-**V3.1 queda después de v3.0.** Su PRD exige esa dependencia y no se implementó
-PHP ni publicación de creaciones. El documento nuevo se conserva localmente sin
-incluirlo accidentalmente en esta entrega.
-
-## Para revisar
-
-1. Abrir el estudio corregido y cambiar el ancho60→61→60.
-2. Explorar la galería, especialmente Geometría funcional, Figurativas y Poincaré.
-3. Cambiar colores/parámetros de una composición, alternar familias/recetas y volver.
-
-Aplicación: `http://<IP_LOCAL>:4173`. Monitor y feedback:
-`http://<IP_LOCAL>:4174`. Ambos servicios originales siguen activos. El monitor
-pausa automáticamente sólo por la ventana primaria de cinco horas; el secundario
-avisa y Pablo decide si usa un banked reset. El feedback recibido durante la pausa
-queda encolado para la reanudación.
-
-## Git
-
-Publicados previamente:6b71fca (borrado),c3f8bfa (uniones/estudio corregido),
-c0d4e40 (parpadeo). El commit que contiene este informe reúne galería, geometría
-funcional y exploración reversible; su hash se informa a Pablo al terminar el push.
-
-## v3.1 · Publicaciones (22/11)
-
-Usuario publica voluntariamente y obtiene enlace permanente con OG. Frontend:
-botón Compartir, diálogo con miniatura real 1200×630, tamaños, copiar enlace,
-WhatsApp/Telegram/Facebook/X, Instagram honesto, Web Share, retiro desde el
-dispositivo y sugerencia tras guardado con preferencia persistente. Backend PHP
-sin base de datos: ID Base62 con random_bytes, GZIP, escritura atómica, hash
-SHA-256, rate limit y cuotas con flock, idempotencia, borrado con secreto,
-página pública con OG y CSP, miniatura re-codificada con GD o fallback seguro.
-Pruebas: integración PHP real (28 comprobaciones) + 3 E2E de compartición.
-Documentación operativa en docs/SHARE.md.
-
-V3.0 y V3.1 completados. Quedan diferidos por pedido de Pablo los ejemplos
-pendientes del PRD de galería.
+[Continuidad](CONTINUITY.md) · [Progreso](PROGRESS.md) · [QA](QA.md) ·
+[Compartición](SHARE.md) · [Formato](PROJECT_FORMAT.md) ·
+[Aceptación v3.0](ACCEPTANCE_V30.md) · [v3.1](ACCEPTANCE_V31.md) ·
+[v4.0](ACCEPTANCE_V40.md) · [Galería](ACCEPTANCE_GALLERY.md).

@@ -47,6 +47,20 @@ el backend crea un `.htaccess` de denegación en ese directorio; verificá que
 Sin mod_rewrite, el frontend usa `api/index.php` y la página `s/?id=`; los enlaces
 bonitos funcionan con Apache.
 
+## Build y consistencia
+
+`npm run build` genera `assets-manifest.json` con rutas relativas a la raíz del
+sitio. La página PHP declara esa raíz como base, también al abrir enlaces con
+barra final o `s/?id=`. El ID se transmite como atributo HTML; la CSP conserva
+`script-src 'self'`, sin habilitar scripts inline ni eval. Paper core conserva la
+geometría sin cargar el compilador PaperScript.
+
+Publicar y retirar se coordinan con `_limits/mutation.lock`, con espera acotada
+a2s y respuesta429 si continúa ocupado. Compresión y decodificación de miniatura
+ocurren antes del lock; comprobación de límites, idempotencia, escritura y ajuste
+de contadores quedan dentro. Una solicitud rechazada por límite no consume cuota.
+Este lock serializa las mutaciones cortas; las lecturas no lo necesitan.
+
 ## Operación
 
 - **Retirar una publicación**: en el dispositivo que publicó, botón «Retirar
@@ -84,5 +98,10 @@ bonitos funcionan con Apache.
   idempotencia, rate limit, cuotas, retiro, path traversal, mantenimiento, OG).
 - `tests/share.spec.ts` — E2E de la UX con un stub del contrato (el backend real
   se cubre con la integración anterior).
-- `npm run share:benchmark` — tamaños y compresión de los 19 estudios
+- `npm run test:share:browser -- <dist>` — abre el HTML compilado servido por PHP
+  real en raíz, subcarpeta y subcarpeta anidada, con/sin barra final y por query;
+  compara la fuente transportada y rechaza errores JS, CSP y404.
+- FAST de cambios de compartir incluye PHP; INTEGRATION añade el recorrido
+  compilado; FULL exige ambos y repite el recorrido con el build de base fija.
+- `npm run share:benchmark` — tamaños y compresión de los estudios
   (`.runtime/share-benchmark.json`).

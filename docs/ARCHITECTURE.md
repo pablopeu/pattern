@@ -44,7 +44,7 @@ La vista dividida monta dos vistas del mismo estado. Los borradores de dibujo en
 
 ## Estado e historial
 
-`useStudio` mantiene el proyecto actual y un historial acotado a 100 estados inmutables. Los borradores no agregan cientos de acciones. Undo/redo sustituye el documento canónico; la escena se deriva nuevamente. Las preferencias y parámetros se guardan junto al proyecto.
+`useStudio` mantiene el proyecto actual y un historial acotado a 100 estados inmutables. Los borradores no agregan cientos de acciones. Undo/redo sustituye el documento canónico; la escena se deriva nuevamente. Los parámetros del estudio se guardan con el proyecto; los perfiles de trabajo y experiencia viven en almacenamiento local separado.
 
 La edición desde una instancia aplica la inversa de la colocación/simetría para mover la fuente; los nodos añaden la inversa de la matriz del objeto. No se materializan clones independientes al mover una copia.
 
@@ -56,7 +56,7 @@ Paper.js calcula intersecciones de regiones y curvas abiertas. Clipper construye
 
 ## Operación
 
-`dist/` funciona por sí solo, sin Node ni Python en producción. Vite y el monitor Python sirven únicamente al desarrollo/revisión LAN. El monitor permite tres rutas HTTP explícitas; no sirve el repo ni los logs de sesiones. Los proyectos permanecen en IndexedDB del cliente o JSON descargado.
+`dist/` sirve el editor estático sin Node ni Python en producción; las publicaciones opcionales requieren PHP8.1+. Vite y el monitor Python sirven únicamente al desarrollo/revisión LAN. El monitor permite tres rutas HTTP explícitas; no sirve el repo ni los logs de sesiones. Los proyectos permanecen en IndexedDB del cliente o JSON descargado.
 
 ## Evolución v2
 

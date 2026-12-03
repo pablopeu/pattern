@@ -11,8 +11,18 @@ export const categories = {
   aperiodic: ['src/aperiodic/'],
   girih: ['src/girih/'],
   hyperbolic: ['src/hyperbolic/', 'src/visualization/'],
-  spherical: ['src/spherical/', 'src/sphere/'],
-  animation: ['src/animation/', 'src/timeline/'],
+  spherical: ['src/spherical/', 'src/sphere/', 'src/ui/SphereDialog'],
+  animation: ['src/animation/', 'src/timeline/', 'src/ui/AnimationDialog'],
+  sharing: [
+    'src/share/',
+    'src/ui/ShareDialog',
+    'public/api/',
+    'public/s/',
+    'public/.htaccess',
+    'scripts/share-',
+    'scripts/php-',
+  ],
+  experience: ['src/i18n/', 'src/app/experience', 'src/app/ui-mode', 'src/ui/style.css'],
   persistence: ['src/persistence/', 'src/import/'],
   export: ['src/export/'],
   ui: ['src/ui/', 'src/app/App', 'src/app/styles', 'src/assets/', 'public/'],
@@ -46,13 +56,21 @@ const associations = {
   aperiodic: ['aperiodic'],
   girih: ['girih'],
   hyperbolic: ['poincare', 'artistic', 'chambers'],
-  spherical: ['poincare', 'artistic', 'chambers'],
-  animation: ['v30'],
+  spherical: ['sphere', 'animation', 'poincare', 'artistic', 'chambers'],
+  animation: ['animation', 'v30'],
+  sharing: ['share'],
+  experience: ['experience', 'i18n'],
   persistence: ['studio', 'v2', 'v21', 'v22', 'v23', 'v30', 'work-protection', 'feedback-study'],
   export: ['studio', 'v21', 'v22', 'v23', 'v30', 'poincare', 'artistic', 'chambers'],
   ui: ['navigation-feedback', 'v23', 'work-protection', 'composition-preserve'],
   deploy: ['studio'],
   infra: ['studio'],
+};
+const unitAssociations = {
+  spherical: ['sphere'],
+  animation: ['animation'],
+  sharing: ['share'],
+  experience: ['experience', 'i18n-coverage'],
 };
 export async function filesIn(root, directory = '') {
   const result = [];
@@ -158,7 +176,13 @@ export async function selectImpact(root, changed, available) {
     units: broad
       ? units
       : units.filter(
-          (f) => affected.has(f) || names.some((k) => categories[k].some((p) => f.startsWith(p))),
+          (f) =>
+            affected.has(f) ||
+            names.some(
+              (k) =>
+                categories[k].some((p) => f.startsWith(p)) ||
+                (unitAssociations[k] ?? []).some((n) => f === `src/tests/${n}.test.ts`),
+            ),
         ),
     e2e: broad
       ? e2e
@@ -169,5 +193,6 @@ export async function selectImpact(root, changed, available) {
         ),
     infrastructure: names.includes('infra') || names.includes('deploy'),
     exports: names.includes('export'),
+    sharing: broad || names.includes('sharing'),
   };
 }

@@ -60,6 +60,18 @@ export async function fingerprint(root, profile, env = process.env) {
   versions.python = execFileSync(pythonCommand(root, env), ['--version'], {
     encoding: 'utf8',
   }).trim();
+  try {
+    versions.php = execFileSync(
+      'php',
+      ['-r', '$e=get_loaded_extensions();sort($e);echo PHP_VERSION," ",json_encode($e);'],
+      {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      },
+    ).trim();
+  } catch {
+    versions.php = 'UNAVAILABLE';
+  }
   versions.pythonDependencies = sha(
     execFileSync(
       pythonCommand(root, env),
@@ -73,7 +85,7 @@ export async function fingerprint(root, profile, env = process.env) {
   const environment = Object.fromEntries(
     Object.entries(env)
       .filter(([k]) =>
-        /^(CI|BASE_PATH|NODE_ENV|TZ|LANG|QA_WORKERS|QA_PYTHON|NODE_OPTIONS|NODE_PATH|PYTHONPATH|PYTHONHASHSEED|PYTHONOPTIMIZE|TEST_.*|VITE_.*)$/.test(
+        /^(CI|BASE_PATH|NODE_ENV|TZ|LANG|QA_WORKERS|QA_PYTHON|NODE_OPTIONS|NODE_PATH|PYTHONPATH|PYTHONHASHSEED|PYTHONOPTIMIZE|TEST_.*|VITE_.*|SHARE_.*|PHP_.*)$/.test(
           k,
         ),
       )
