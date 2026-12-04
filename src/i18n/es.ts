@@ -79,7 +79,7 @@ export const es = {
   'mode.apply.title': 'Recortar el patrón dentro de un perímetro cerrado',
   'tool.more': 'Más herramientas',
   'tool.more.title': 'Mostrar todas las herramientas de dibujo',
-  'experience.quick': 'Experiencia',
+  'experience.quick': 'Ajustes',
   'style.stroke': 'Trazo',
   'style.profile': 'Perfil',
   'style.fill': 'Fill',

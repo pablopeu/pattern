@@ -65,6 +65,58 @@ test('cambios manuales inmediatos, independientes y persistentes', async ({ page
   expect((await model(page))!.patterns).toEqual(before);
 });
 
+for (const language of ['es', 'en'] as const)
+  test(`ajustes del header accesibles al redimensionar y preferencias persistentes: ${language}`, async ({
+    page,
+  }) => {
+    await page.goto(base);
+    await ready(page);
+    const menu = page.locator('.experience-menu');
+    const trigger = menu.locator('summary');
+    await trigger.click();
+    await menu.getByLabel('Idioma / Language').selectOption(language);
+    await trigger.click();
+    const before = await model(page);
+    const widths = [320, 390, 650, 700, 701, 768, 900, 1024, 1366, 1440];
+    for (const [index, width] of widths.entries()) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(trigger).toHaveText(language === 'es' ? 'Ajustes' : 'Settings');
+      const controls = page.locator('.topbar .mode-switch button, .topbar .experience-menu > summary, .topbar .command-trigger, .topbar .main-menu > summary, .topbar .share-trigger, .topbar .export-trigger');
+      for (const control of await controls.all()) {
+        await expect(control).toBeInViewport({ ratio: 1 });
+        expect(await control.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          return hit === el || el.contains(hit);
+        }), `control del header tapado a ${width}px`).toBe(true);
+      }
+      await trigger.click();
+      for (const select of await menu.getByRole('combobox').all()) {
+        await expect(select).toBeInViewport({ ratio: 1 });
+        expect(await select.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return [r.left + 4, r.left + r.width / 2, r.right - 4].every((x) => {
+            const hit = document.elementFromPoint(x, r.top + r.height / 2);
+            return hit === el || el.contains(hit);
+          });
+        }), `selector tapado a ${width}px`).toBe(true);
+      }
+      await expect(menu.getByRole('combobox')).toHaveCount(3);
+      const theme = index % 2 ? 'dark' : 'light';
+      await menu.getByLabel('Apariencia / Appearance').selectOption(theme);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await menu.getByLabel(language === 'es' ? 'Interfaz' : 'Interface', { exact: true }).selectOption('simple');
+      await expect(page.locator('html')).toHaveAttribute('data-ui-mode', 'simple');
+      await trigger.click();
+    }
+    await page.reload();
+    await ready(page);
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('data-ui-mode', 'simple');
+    expect((await model(page))!.patterns).toEqual(before!.patterns);
+  });
+
 test('modo simple: por defecto, menos herramientas y salto a avanzado sin tocar el documento', async ({
   browser,
 }) => {

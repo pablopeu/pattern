@@ -430,6 +430,7 @@ export default function App() {
           <details className="experience-menu">
             <summary title={message('experience.quick')} aria-label={message('experience.quick')}>
               <Settings2 size={17} />
+              <span>{message('experience.quick')}</span>
             </summary>
             <div className="menu-popover experience-popover">
               <label>

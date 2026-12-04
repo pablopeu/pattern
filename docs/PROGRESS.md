@@ -1659,3 +1659,31 @@ inicia otro incremento. Monitor conserva timer real, secundaria sólo avisa.
   reutiliza esos pasos y aprueba build,8 estáticas y8 aperturas diferidas.
   Reporte .runtime/qa/2026-12-03T21-58-25-078Z-c00fae93/report.json.
   Hash del PNG original idéntico a HEAD; servicios LAN conservados.
+
+
+## Feedback · Recuperar ajustes en el header
+
+- Causa reproducida: experience-menu oculto hasta700px. En escritorio sólo
+  mostraba el icono; ahora se identifica como Ajustes/Settings en ambos idiomas.
+- Menú siempre disponible; en móvil ocupa la segunda fila junto a los contextos.
+  Popover anclado al disparador, dentro del viewport. Modos en flujo para evitar
+  solaparse con Ajustes; título oculto hasta900px para conservar otras acciones.
+-2 regresiones nuevas reales:10 anchos320–1440px en español/inglés; apertura,
+  3 selectores accesibles, tema/modo persistentes tras recarga, documento intacto,
+  acciones del header dentro de pantalla y sin elementos tapados.
+- FAST dirigida PASS8 E2E/44s. Reporte
+  .runtime/qa/2026-12-03T22-30-18-167Z-8c639236/report.json. INTEGRATION en curso.
+  Originales/PRD/logo intactos; servicios LAN conservados.
+- Revisión visual detectó el rail derecho sobre el borde del desplegable móvil.
+  INTEGRATION inicial CANCELLED a68s antes de modificar código; no se reutiliza
+  su E2E parcial. Header elevado sólo con Ajustes abierto, sobre panel/rail y
+  debajo de modales. Regresión ampliada con hit-test en centro y ambos bordes de
+  los3 selectores. FAST final en curso; aprobación anterior no cubre esta revisión.
+- FAST final PASS8 E2E/44s con hit-test en bordes/centro y preferencias tras
+  recarga. Reporte .runtime/qa/2026-12-04T02-16-50-585Z-a64470a7/report.json.
+  Verificación visual final móvil320px: selectores completos, sobre el rail.
+  INTEGRATION final en curso.
+- Cierre real INTEGRATION PASS (366s):51 unitarias,174 E2E,8 estáticas,
+  PHP/build/enlaces compilados/aperturas diferidas aprobados. Evidencia
+  .runtime/qa/2026-12-04T02-18-06-836Z-92580c56/report.json. Sin fallos del gate.
+  Mantener aplicación4173 y monitor4174. Commit/push a main autorizados.

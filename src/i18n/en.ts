@@ -77,7 +77,7 @@ export const en: Record<MessageKey, string> = {
   'mode.apply.title': 'Clip the pattern inside a closed boundary',
   'tool.more': 'More tools',
   'tool.more.title': 'Show all drawing tools',
-  'experience.quick': 'Experience',
+  'experience.quick': 'Settings',
   'style.stroke': 'Stroke',
   'style.profile': 'Profile',
   'style.fill': 'Fill',

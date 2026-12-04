@@ -1,5 +1,18 @@
 # Continuidad de Pattern Studio
 
+## Feedback de ajustes del header · 3 de diciembre
+
+Menú recuperado como Ajustes/Settings, siempre visible. En móvil usa la segunda
+fila junto a los contextos. Popover anclado al disparador y sobre el panel/rail
+al abrir; modos en flujo y título oculto hasta900px para conservar las acciones.
+2 regresiones nuevas recorren10 anchos320–1440px en español/inglés:3 selectores
+visibles y con bordes/centro accesibles, preferencias persistentes y documento
+intacto. FAST final PASS8 E2E/44s. INTEGRATION PASS51 unitarias,174 E2E y8 estáticas,
+build correcto (366s). Evidencia
+.runtime/qa/2026-12-04T02-18-06-836Z-92580c56/report.json.
+Primera INTEGRATION cancelada para corregir la superposición móvil; no se usa su
+E2E parcial. Detalles en PROGRESS. Logo/originales y servicios LAN conservados.
+
 ## Feedback de header · 3 de diciembre
 
 Sobre9dfaf2c: logo invertido y mezcla screen al resolver tema oscuro, también
