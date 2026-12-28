@@ -1,5 +1,12 @@
 /** Frases de interfaz (clave = texto en español). Ampliar al traducir componentes. */
 export const englishPhrases: Record<string, string> = {
+  'Estampas': 'Prints',
+  'El ojo de la marea': 'Eye of the Tide',
+  'Dos bancos de carpas se enroscan en ocho brazos hasta perderse en el centro.': 'Two schools of carp spiral inward along eight arms.',
+  'Proyección exponencial de Contracorriente sobre una roseta de 14 niveles.': 'Exponential mapping of Countercurrent onto a 14-level rosette.',
+  'Contracorriente': 'Countercurrent',
+  'Carpas de índigo y ámbar. El hocico de cada pez recorta la cola del siguiente.': 'Indigo and amber carp. Each snout shapes the tail of the next fish.',
+  'Dos carpas enfrentadas sobre una red de 100 × 64 mm.': 'Two opposing carp on a 100 × 64 mm lattice.',
   'Abriendo…': 'Opening…',
   'No se pudo abrir esta función': 'This feature could not be opened',
   'Guardá el estudio y recargá la página para volver a intentarlo.': 'Save your study and reload the page to try again.',

@@ -1,3 +1,5 @@
+import { maelstrom } from './maelstrom';
+import { countercurrent } from './countercurrent';
 import { geometry, node, type Project } from '../app/model';
 import { scale, multiply, rotate } from '../geometry/matrix';
 import { functionalFish, functionalGeometryProject, escherReferences } from './functional-geometry';
@@ -290,9 +292,13 @@ const definitions: [string, string, string, string, () => Project][] = [
     cutting,
   ],
 ];
+const [squareLimit, ...studies] = definitions.map(([id, title, category, description, factory]) =>
+  lazyExample(id, () => finish(factory(), id, title, category, description)),
+);
 export const curatedCatalog: CatalogExample[] = [
-  ...definitions.map(([id, title, category, description, factory]) => {
-    return lazyExample(id, () => finish(factory(), id, title, category, description));
-  }),
+  lazyExample('gallery-maelstrom', maelstrom),
+  squareLimit,
+  lazyExample('gallery-countercurrent', countercurrent),
+  ...studies,
   ...referenceExamplesAll,
 ];

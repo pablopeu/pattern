@@ -13,7 +13,7 @@ describe('catálogo bajo demanda', () => {
       ({ create: _create, thumbnail: _thumbnail, ...metadata }) => metadata,
     );
     expect(actual).toEqual(snapshot);
-    expect(exampleCards).toHaveLength(23);
+    expect(exampleCards).toHaveLength(25);
     for (const card of exampleCards) {
       expect(existsSync(`public/examples/${card.id}.png`)).toBe(true);
       expect(card.thumbnail).toContain(`examples/${card.id}.png`);

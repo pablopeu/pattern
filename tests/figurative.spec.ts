@@ -103,3 +103,22 @@ test('pez: borde enlazado actualiza silueta en vivo, conserva detalles y pasa a 
   expect(p.patterns[0].composition?.enabled).toBe(true);
   expect(p.patterns[0].sourceGeometry).toHaveLength(8);
 });
+
+for (const [name, id] of [
+  ['El ojo de la marea', 'gallery-maelstrom'],
+  ['Contracorriente', 'gallery-countercurrent'],
+]) {
+  test(`Estampas · guarda y recupera ${name}`, async ({ page }) => {
+    await page.goto('/');
+    await project(page);
+    const dialog = await gallery(page);
+    await dialog.getByLabel('Categoría de ejemplos').selectOption('Estampas');
+    await dialog.getByRole('button', { name: 'Abrir ejemplo ' + name, exact: true }).click();
+    await expect.poll(async () => (await project(page))?.metadata.example?.id).toBe(id);
+    const before = (await project(page))!.patterns[0];
+    expect(before.sourceGeometry).toHaveLength(10);
+    await page.reload();
+    expect((await project(page))!.patterns[0]).toEqual(before);
+    await expect(page.locator('.studio-canvas use').first()).toBeAttached();
+  });
+}

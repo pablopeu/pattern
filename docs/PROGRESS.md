@@ -1687,3 +1687,25 @@ inicia otro incremento. Monitor conserva timer real, secundaria sólo avisa.
   PHP/build/enlaces compilados/aperturas diferidas aprobados. Evidencia
   .runtime/qa/2026-12-04T02-18-06-836Z-92580c56/report.json. Sin fallos del gate.
   Mantener aplicación4173 y monitor4174. Commit/push a main autorizados.
+
+## 2026-12-28 · El ojo de la marea y Contracorriente
+
+- Pareja original de carpas sobre red p1 de 100 × 64 mm, girada −23°. Cada
+  silueta cubre 3200 mm². Las diez piezas editables incluyen máscaras, aletas,
+  escamas, ojos y líneas interiores. El dibujo se repite sin bitmaps.
+- La proyección exponencial transforma posición y tangentes de cada curva.
+  Ocho brazos por catorce niveles dan 112 parejas. La roseta es finita.
+  El test de costuras compara los cuatro puntos de cada cúbica entre vecinos
+  interiores en ambas composiciones. Se verifican los JSON publicados.
+- Catálogo bilingüe de 25 estudios. Generación de metadatos con exclusión
+  de .runtime para evitar agotar observadores. Capturas con capture-gallery
+  y SVG del exportador, abiertos en Chromium por LAN con HTTP 200.
+- La revisión visual detectó un grupo p1 residual al pasar a simetría libre.
+  Corregido y probada la recuperación de ambas obras tras recargar.
+  FAST inicial cancelado durante cambios. Corregidas las traducciones y
+  aprobados los cinco casos dirigidos de navegador más dos nuevos de recarga.
+  Primera integración interrumpida, proceso Playwright residual detenido.
+  INTEGRATION final PASS en 664 s, TypeScript, PHP, infraestructura 37,
+  unitarias 1196, E2E 239, build, estáticas 8, compartir y carga diferida.
+  Evidencia en .runtime/qa/2026-12-28T03-10-32-671Z-d7b8488c/report.json.
+- Se conservan los estudios históricos. Queda abierta la valoración artística.

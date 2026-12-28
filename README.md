@@ -140,11 +140,19 @@ links to the repositories consulted and the studio's libraries.
 
 ### Fish, birds, recursion and spirals
 
-Open **File → Example gallery**: there are **23 studies**, with
-search, categories and thumbnails of the real result. Cards are paginated
-according to screen size; the dialog fits completely with no scrollbars.
+Open **File → Example gallery** to browse 25 editable studies. Select **Prints** to see how the same pair of carp can fill a plane or spiral towards a point.
 
-![Renewed gallery with representative examples](docs/images/gallery-studio.png)
+[![Eye of the Tide, eight spirals of indigo and amber carp](public/examples/gallery-maelstrom.png)](docs/images/gallery-maelstrom.svg)
+
+**Eye of the Tide** wraps the pair around a centre. Each of the eight arms shrinks and turns through 14 levels. Follow a dark fish inward, then follow the neighbouring amber fish back out. Change the number of levels under **Symmetries → Composition** to open up the centre.
+
+[Download the editable rosette](docs/examples/gallery-maelstrom.pattern.json) · [View the SVG](docs/images/gallery-maelstrom.svg)
+
+[![Countercurrent, two schools of carp swimming in opposite directions](public/examples/gallery-countercurrent.png)](docs/images/gallery-countercurrent.svg)
+
+**Countercurrent** shows the flat pattern. Each snout cuts into the next tail. The dorsal fins share a curve with the bellies in the next row. Hide the details to see the fit of the two silhouettes.
+
+[Download the editable pattern](docs/examples/gallery-countercurrent.pattern.json) · [View the SVG](docs/images/gallery-countercurrent.svg)
 
 **Fish · Square limit of functional geometry** uses the credited vector data
 from *Programming with Escher*. One source and 412 instances form the classic
@@ -451,7 +459,7 @@ If there is already work, creating or opening another project, loading an exampl
 
 ![Confirmation before replacing the current work](docs/images/work-protection.png)
 
-The File gallery gathers twenty-three editable examples and keeps eight quick accesses. Opening examples or creating projects keeps the previous ones in **This browser's library**. The visible logo uses the local `src/assets/icono.png` file supplied by the user.
+The File gallery gathers twenty-five editable examples and keeps eight quick accesses. Opening examples or creating projects keeps the previous ones in **This browser's library**. The visible logo uses the local `src/assets/icono.png` file supplied by the user.
 
 ## Scope and limits
 
@@ -759,11 +767,19 @@ enlaces a los repositorios consultados y las bibliotecas del estudio.
 
 ### Peces, aves, recursión y espirales
 
-Abrí **Archivo → Galería de ejemplos**: hay **23 estudios**, con
-búsqueda, categorías y miniaturas del resultado real. Las tarjetas se paginan
-según el tamaño de pantalla; el diálogo entra completo sin barras de scroll.
+En **Archivo → Galería de ejemplos** hay 25 estudios editables. Elegí **Estampas** para ver cómo la misma pareja de carpas puede cubrir el plano o formar un remolino.
 
-![Galería renovada con ejemplos representativos](docs/images/gallery-studio.png)
+[![El ojo de la marea, ocho espirales de carpas de índigo y ámbar](public/examples/gallery-maelstrom.png)](docs/images/gallery-maelstrom.svg)
+
+**El ojo de la marea** curva la pareja alrededor de un centro. Cada uno de los ocho brazos gira y se achica a lo largo de 14 niveles. Seguí un pez oscuro hacia adentro y volvé por la hilera de color ámbar. En **Simetrías → Composición**, bajá la cantidad de repeticiones para abrir el centro.
+
+[Descargar la roseta editable](docs/examples/gallery-maelstrom.pattern.json) · [Ver el SVG](docs/images/gallery-maelstrom.svg)
+
+[![Contracorriente, dos bancos de carpas nadando en direcciones opuestas](public/examples/gallery-countercurrent.png)](docs/images/gallery-countercurrent.svg)
+
+En **Contracorriente** se ve el patrón plano. Cada hocico recorta la cola del pez siguiente. El lomo de una carpa comparte su curva con el vientre de la fila vecina. Ocultá los detalles para ver el encastre de las dos siluetas.
+
+[Descargar el patrón editable](docs/examples/gallery-countercurrent.pattern.json) · [Ver el SVG](docs/images/gallery-countercurrent.svg)
 
 **Peces · Límite cuadrado de geometría funcional** usa los datos vectoriales
 acreditados de *Programming with Escher*. Una fuente y412 instancias forman la
@@ -1078,7 +1094,7 @@ Si ya hay trabajo, crear o abrir otro proyecto, cargar un ejemplo o recuperar un
 
 ![Confirmación antes de reemplazar el trabajo actual](docs/images/work-protection.png)
 
-La galería de Archivo reúne veintitrés ejemplos editables y conserva ocho accesos rápidos. Abrir ejemplos o crear proyectos conserva los anteriores en **Biblioteca de este navegador**. El logo visible usa el archivo local `src/assets/icono.png` aportado por el usuario.
+La galería de Archivo reúne veinticinco ejemplos editables y conserva ocho accesos rápidos. Abrir ejemplos o crear proyectos conserva los anteriores en **Biblioteca de este navegador**. El logo visible usa el archivo local `src/assets/icono.png` aportado por el usuario.
 
 ## Alcances y límites
 

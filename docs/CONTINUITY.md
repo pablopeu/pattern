@@ -1,5 +1,15 @@
 # Continuidad de Pattern Studio
 
+## Estampas · 28 de diciembre
+
+El ojo de la marea abre la galería. Contracorriente muestra la pareja plana.
+Filtro Estampas, dos JSON nativos y dos SVG en README. Se conservan los 23
+estudios anteriores. INTEGRATION PASS en 664 s, 1196 unitarias, 239 E2E,
+8 estáticas y 37 de infraestructura. Evidencia en
+`.runtime/qa/2026-12-28T03-10-32-671Z-d7b8488c/report.json`.
+Próximo paso de curaduría pendiente de revisión visual de Pablo. Servicios LAN
+4173 y 4174 activos. El monitor devuelve primaria sin datos.
+
 ## Feedback de ajustes del header · 3 de diciembre
 
 Menú recuperado como Ajustes/Settings, siempre visible. En móvil usa la segunda

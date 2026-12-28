@@ -1,5 +1,17 @@
 [
   {
+    "id": "gallery-maelstrom",
+    "featured": true,
+    "title": "El ojo de la marea",
+    "category": "Estampas",
+    "description": "Dos bancos de carpas se enroscan en ocho brazos hasta perderse en el centro.",
+    "construction": "Proyección exponencial de Contracorriente sobre una roseta de 14 niveles.",
+    "validity": "ARTISTIC",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": []
+  },
+  {
     "id": "v3-escher-square",
     "featured": true,
     "title": "Peces · Límite cuadrado de geometría funcional",
@@ -23,6 +35,18 @@
         "url": "https://github.com/mapio/programming-with-escher/blob/master/LICENSE.txt"
       }
     ]
+  },
+  {
+    "id": "gallery-countercurrent",
+    "featured": true,
+    "title": "Contracorriente",
+    "category": "Estampas",
+    "description": "Carpas de índigo y ámbar. El hocico de cada pez recorta la cola del siguiente.",
+    "construction": "Dos carpas enfrentadas sobre una red de 100 × 64 mm.",
+    "validity": "EXACT",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": []
   },
   {
     "id": "gallery-fish",

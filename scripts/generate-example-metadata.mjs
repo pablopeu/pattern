@@ -1,7 +1,9 @@
 /** Refresh the presentation snapshot without starting another LAN service. */
 import { createServer } from 'vite';
 import { writeFile } from 'node:fs/promises';
-const server = await createServer({ server: { middlewareMode: true, hmr: false } });
+const server = await createServer({
+  server: { middlewareMode: true, hmr: false, watch: { ignored: ['**/.runtime/**'] } },
+});
 try {
   const { curatedCatalog } = await server.ssrLoadModule('/src/examples/curated.ts');
   const entries = curatedCatalog.map(
