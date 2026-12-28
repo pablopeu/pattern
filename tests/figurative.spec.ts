@@ -186,7 +186,7 @@ for (const [query, id, count] of [
   ['búhos', 'print-watch', 10],
   ['El cielo entre las alas', 'print-flockflight', 7],
   ['Antenas de seda', 'print-papilio', 7],
-  ['Del aire a la seda', 'print-migration', 11],
+  ['Del aire a la seda', 'print-migration', 7],
 ] as const) {
   test(`la galería abre, guarda y recupera ${id}`, async ({ page }) => {
     await page.goto('/');

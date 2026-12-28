@@ -11,12 +11,11 @@ export const period = 68,
 const wings = {
   swift:
     'M0 -27C3 -41 20 -40 31 -49C29 -44 25 -41 18 -38C22 -38 27 -40 31 -43C30 -39 25 -36 21 -35C26 -35 30 -37 33 -39C32 -35 28 -33 25 -32C30 -32 32 -33 35 -35C34 -32 31 -30 29 -30C31 -30 33 -29 34 -27',
-  moth: 'M0 -27C-1 -39 -8 -50 5 -45C18 -40 21 -25 23 -17C24 -26 30 -30 34 -27',
+  moth: 'M0 -27C-10 -38 -14 -51 5 -45C18 -40 21 -26 23 -14C25 -25 27 -30 34 -27',
 };
 const faces = {
-  swift: 'M0 -27C-2 -17 1 -1 -12 -4C-17 -9 -23 -7 -25 -3C-28 -2 -32 -1 -35 0',
-  moth: 'M0 -27C13 -12 10 -4 4 -4C-4 -4 -12 -13 -21 -14C-25 -15 -24 -11 -20 -12C-10 -10 -9 -5 -4 -3C-8 -4 -10 -2 -10 0',
-  hybrid: 'M0 -27C7 -15 8 -5 -5 -4C-13 -8 -15 -5 -17 -3C-20 -2 -23 -1 -27 0',
+  swift: 'M0 -27C-2.8 -10 -9 -3 -14 -6C-19 -9 -24 -7 -26 -3C-29 -2 -32 -1 -35 0',
+  moth: 'M0 -27C12 -16 14 -6 4 -5C-4 -5 -11 -13 -21 -12C-25 -12 -24 -9 -21 -10C-12 -11 -9 -6 -5 -4C-8 -5 -11 -3 -11 0',
 };
 const reverse = (nodes: Node[]) =>
   nodes
@@ -25,26 +24,29 @@ const reverse = (nodes: Node[]) =>
     .map((p) => ({ ...p, in: p.out, out: p.in }));
 const mirror: Matrix = [1, 0, 0, -1, 0, 0];
 const read = (d: string) => editablePaths({ ...geometry('compound'), pathData: d })[0].nodes;
-function span(wing: Wing) {
-  const first = read(wings[wing]);
-  return [first, reverse(transformedNodes(first, [-1, 0, 0, -1, period, -pitch]))];
+// In the duet the swallow's trailing feathers define the butterfly's leading edge.
+// A half-turn of the entire seam gives its neighbour the complementary outline.
+const duet =
+  'M0 -27C4 -38 15 -34 31 -46C30 -43 25 -39 20 -37C25 -37 29 -39 32 -41C31 -37 27 -35 24 -33C29 -33 32 -35 35 -37C35 -33 31 -30 28 -29C36 -29 40 -33 44 -36C40 -28 40 -13 54 -10C60 -8 63 -13 68 -27';
+const turn: Matrix = [-1, 0, 0, -1, period, -pitch];
+function span(type: Wing, paired: boolean) {
+  if (paired) {
+    const edge = read(duet);
+    return [type === 'swift' ? edge : reverse(transformedNodes(edge, turn))];
+  }
+  const first = read(wings[type]);
+  return [first, reverse(transformedNodes(first, turn))];
 }
-export function contour(top: Wing, bottom: Wing) {
-  const half = (type: Wing) =>
-    read(
-      top === bottom
-        ? faces[type]
-        : type === 'swift'
-          ? 'M0 -27C-2 -17 1 -1 -10 -4C-14 -7 -16 -5 -18 -3C-20 -2 -23 -1 -27 0'
-          : faces.hybrid,
-    );
-  const head = half(top);
-  const chin = reverse(transformedNodes(half(bottom), mirror));
+export function contour(type: Wing, paired = false) {
+  const head = read(faces[type]);
+  const shoulder = span(type, paired);
+  const chin = reverse(transformedNodes(head, mirror));
   // The beak (or pair of antennae) is precisely the fork in the next tail.
   const edges = [
-    ...span(top),
+    ...shoulder,
     ...[head, chin].map((e) => transformedNodes(e, [1, 0, 0, 1, period, 0])),
-    ...span(bottom)
+    ...shoulder
+      .slice()
       .reverse()
       .map((e) => reverse(transformedNodes(e, mirror))),
     reverse(chin),

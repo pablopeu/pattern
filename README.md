@@ -140,7 +140,7 @@ links to the repositories consulted and the studio's libraries.
 
 ### Interlocking shapes
 
-Open **File → Example gallery → Interlocking shapes**. Look at the bottom row first. Each swallow’s beak cuts the fork in the next tail. The butterflies share even the curves of their antennae. In the third print a single figure has one wing of each species. The top row adds the engraving to those same outlines.
+Open **File → Example gallery → Interlocking shapes**. Look at the bottom row first. Each swallow’s beak cuts the fork in the next tail. The butterflies share even the curves of their antennae. In the third print, the trailing edges of the blue swallows shape the wings of the golden butterflies. The top row adds the engraving to those same outlines.
 
 [![Three engravings and their undecorated silhouettes](docs/images/encastres.svg)](docs/images/encastres.svg)
 
@@ -786,7 +786,7 @@ enlaces a los repositorios consultados y las bibliotecas del estudio.
 
 ### Encastres
 
-Abrí **Archivo → Galería de ejemplos → Encastres**. Mirá primero la fila de abajo. El pico de cada golondrina abre la cola de la siguiente. Las mariposas comparten hasta las curvas de las antenas. En la tercera obra aparece una figura con un ala de cada especie. Arriba se ve el grabado sobre esos mismos contornos.
+Abrí **Archivo → Galería de ejemplos → Encastres**. Mirá primero la fila de abajo. El pico de cada golondrina abre la cola de la siguiente. Las mariposas comparten hasta las curvas de las antenas. En la tercera obra, las plumas de las golondrinas azules recortan las alas de las mariposas doradas. Arriba se ve el grabado sobre esos mismos contornos.
 
 [![Tres grabados y sus siluetas sin dibujo interior](docs/images/encastres.svg)](docs/images/encastres.svg)
 

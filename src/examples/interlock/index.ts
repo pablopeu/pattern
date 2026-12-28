@@ -1,28 +1,19 @@
 import { geometry, newProject, type Geometry } from '../../app/model';
 import { multiply, rotate, scale, type Matrix } from '../../geometry/matrix';
-import { move, dot } from '../prints/blocks';
+import { move } from '../prints/blocks';
 import { lazyExample } from '../lazy-entry';
 import { contour, period, pitch, type Wing } from './profiles';
 import { drawing } from './engraving';
 
 const fleet = ['#196375', '#aa3c27', '#f9eac1', '#e7ad50'];
-const garden = ['#52416f', '#177175', '#ee8966', '#ffe6ac'];
-const crossover = [
-  '#204467',
-  '#146974',
-  '#dba24b',
-  '#f2dba0',
-  '#743358',
-  '#35204c',
-  '#ed8864',
-  '#f5bc78',
-];
+const garden = ['#f78761', '#ffe2a1', '#563470', '#185970'];
+const crossover = ['#226080', '#185562', '#ed873c', '#ffd274'];
 const designs = [
   {
     id: 'print-flockflight',
     title: 'El cielo entre las alas',
     description: 'Cada pico de golondrina abre la cola de otra y cada pluma recorta otra ala.',
-    seams: ['swift', 'swift'],
+    species: ['swift', 'swift'],
     colors: fleet,
     angle: 21,
     size: 0.91,
@@ -32,45 +23,38 @@ const designs = [
     title: 'Antenas de seda',
     description:
       'Las alas de las mariposas se enganchan por las puntas. Las antenas entran en la cola vecina.',
-    seams: ['moth', 'moth'],
+    species: ['moth', 'moth'],
     colors: garden,
-    angle: 98,
-    size: 0.84,
+    angle: 90,
+    size: 0.74,
   },
   {
     id: 'print-migration',
     title: 'Del aire a la seda',
-    description: 'Las plumas se transforman en alas de mariposa y vuelven a ser plumas.',
-    seams: ['swift', 'swift', 'moth', 'moth'],
+    description: 'Las golondrinas azules y las mariposas doradas comparten el borde de sus alas.',
+    species: ['swift', 'moth'],
     colors: crossover,
-    angle: 90,
-    size: 0.56,
+    angle: -19,
+    size: 0.74,
   },
 ] as const;
 
-function pupil(side: Wing) {
-  return side === 'swift' ? dot(-19, -1, 1.13) : dot(6, -34, 3, 3.5) + dot(34, -18, 2.9);
-}
 function flock(design: (typeof designs)[number]) {
   const project = newProject(),
     pattern = project.patterns[0];
-  const { id, title, description, angle, size, colors, seams } = design;
+  const { id, title, description, angle, size, colors, species } = design;
   const width = 2 * period,
-    height = pitch * seams.length;
+    height = pitch * species.length;
   const bodies: Geometry[] = [],
     wash: string[] = [],
     ink: string[] = [],
     gold: string[] = [],
     eyes: string[] = [];
-  for (let row = 0; row < seams.length; row++) {
-    const top: Wing = seams[row],
-      bottom: Wing = seams[(row + 1) % seams.length];
-    const plate = drawing(top, bottom),
-      mixed = top !== bottom;
-    const cuts =
-      (top === 'moth' ? pupil('moth') : '') +
-      (bottom === 'moth' ? move(pupil('moth'), [1, 0, 0, -1, 0, 0]) : '') +
-      (mixed ? dot(-11, 0, 1.2) : top === 'swift' ? pupil('swift') : '');
+  const paired = species[0] !== species[1];
+  const centerButterfly = !paired && species[0] === 'moth';
+  for (let row = 0; row < species.length; row++) {
+    const type: Wing = species[row];
+    const plate = drawing(type, paired);
     for (let col = 0; col < 2; col++) {
       const i = 2 * row + col;
       const transform: Matrix = [
@@ -78,12 +62,12 @@ function flock(design: (typeof designs)[number]) {
         0,
         0,
         1,
-        (col - 1 + (row % 2)) * period,
-        (row + 0.5) * pitch - height / 2,
+        (col - 1 + (row % 2)) * period + (centerButterfly ? period / 2 : 0),
+        (row + 0.5) * pitch - height / 2 + (centerButterfly ? pitch / 2 : 0),
       ];
-      const name = mixed ? 'Transición' : top === 'swift' ? 'Golondrina' : 'Mariposa';
+      const name = type === 'swift' ? 'Golondrina' : 'Mariposa';
       bodies.push({
-        ...geometry('path', contour(top, bottom), true),
+        ...geometry('path', contour(type, paired), true),
         name: `${name} ${i + 1} · Silueta`,
         transform,
         fill: colors[i],
@@ -93,7 +77,7 @@ function flock(design: (typeof designs)[number]) {
       wash.push(move(plate.wash, transform));
       ink.push(move(plate.ink, transform));
       gold.push(move(plate.gold, transform));
-      eyes.push(move(cuts, transform));
+      eyes.push(move(plate.cuts, transform));
     }
   }
   const layer = (name: string, d: string[], fill: string): Geometry => ({

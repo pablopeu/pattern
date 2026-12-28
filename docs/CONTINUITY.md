@@ -1,5 +1,17 @@
 # Continuidad de Pattern Studio
 
+## Revisión de Encastres · 28 de diciembre
+
+Cola ahorquillada más fina y plumas de cola en las golondrinas. Mariposas
+con antenas, tórax, abdomen segmentado y nervaduras nuevas. En Del aire a la
+seda dos especies completas comparten una curva asimétrica. La nueva pieza
+sustituye a la versión híbrida en el catálogo. Se conservan los 28 estudios.
+Referencias visuales de Pablo consultadas localmente, sin incorporarlas.
+Lámina verificada en LAN (124 instancias) y galería a 390 y 1440 px.
+FAST e INTEGRATION PASS, 1223 unitarias, 245 E2E y 8 estáticas en raíz.
+Evidencia en `.runtime/qa/2026-12-28T16-04-18-283Z-c19921ad/report.json`.
+Pendiente la valoración visual de Pablo sobre la lectura de ambas especies.
+
 ## Encastres · 28 de diciembre
 
 Tres estudios editables al inicio de la galería (28 obras en total). Las

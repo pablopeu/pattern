@@ -30,7 +30,7 @@ for (const { create, name, area } of [
     );
     const silhouettes = shapes.filter((g) => g.name.endsWith('Silueta'));
     const interlocked = project.metadata.example!.category === 'Encastres';
-    expect(silhouettes).toHaveLength(interlocked ? (id === 'print-migration' ? 8 : 4) : 2);
+    expect(silhouettes).toHaveLength(interlocked ? 4 : 2);
     if (interlocked) {
       expect(shapes.filter((g) => g.kind === 'path')).toEqual(silhouettes);
       expect(shapes.slice(silhouettes.length).map((g) => g.name)).toEqual([
@@ -38,28 +38,23 @@ for (const { create, name, area } of [
         'Talla',
         'Luces',
       ]);
+      if (id === 'print-migration')
+        expect(silhouettes.map((g) => g.name.split(' ')[0])).toEqual([
+          'Golondrina',
+          'Golondrina',
+          'Mariposa',
+          'Mariposa',
+        ]);
       for (const g of silhouettes) {
         expect(g.closed).toBe(true);
         const path = paperPath(g);
         expect(path.getIntersections(path)).toHaveLength(0);
         path.remove();
         const points = g.nodes.map((n) => [n.x, n.y]);
+        const paired = id === 'print-migration';
         const landmarks = g.name.startsWith('Golondrina')
-          ? [
-              [-35, 0],
-              [33, 0],
-              [31, -49],
-            ]
-          : g.name.startsWith('Mariposa')
-            ? [
-                [-21, -14],
-                [-21, 14],
-                [5, -45],
-              ]
-            : [
-                [-27, 0],
-                [41, 0],
-              ];
+          ? [[-35, 0], [33, 0], [68, -27], [68, 27], paired ? [31, -46] : [31, -49]]
+          : [[-21, -12], [-21, 12], [-11, 0], paired ? [14, -44] : [5, -45]];
         expect(points).toEqual(expect.arrayContaining(landmarks));
       }
     }
@@ -73,7 +68,10 @@ for (const { create, name, area } of [
     } else
       for (const shape of silhouettes) {
         const path = paperPath(shape);
-        expect(Math.abs((path as paper.CompoundPath).area)).toBeCloseTo(area, 6);
+        // The asymmetric seam transfers 32.1 square units from each butterfly to its swallow.
+        const delta =
+          id === 'print-migration' ? (shape.name.startsWith('Golondrina') ? 32.1 : -32.1) : 0;
+        expect(Math.abs((path as paper.CompoundPath).area)).toBeCloseTo(area + delta, 6);
         path.remove();
       }
     // Compare all four control points in either direction, ignoring roundoff.
@@ -123,11 +121,11 @@ for (const { create, name, area } of [
   });
 }
 
-it('cada talla queda dentro del animal, incluso en las alas de transición', () => {
-  for (const top of ['swift', 'moth'] as const)
-    for (const bottom of ['swift', 'moth'] as const) {
-      const border = paperPath(geometry('path', contour(top, bottom), true));
-      for (const pathData of Object.values(drawing(top, bottom))) {
+it('cada talla queda dentro del animal, también cuando conviven las dos especies', () => {
+  for (const type of ['swift', 'moth'] as const)
+    for (const paired of [true, false]) {
+      const border = paperPath(geometry('path', contour(type, paired), true));
+      for (const pathData of Object.values(drawing(type, paired))) {
         const marks = paperPath({ ...geometry('compound'), pathData }) as paper.CompoundPath;
         expect(marks.getCrossings(border)).toHaveLength(0);
         for (const mark of marks.children as paper.Path[])
