@@ -36,8 +36,8 @@ function fixture() {
 const viewport = { x: -100, y: -100, width: 200, height: 200 };
 describe('composición integrada con fuente/archivos/Scene', () => {
   it('los ejemplos originales son portables y reproducen la misma disposición', () => {
-    expect(exampleCatalog).toHaveLength(25);
-    expect(new Set(exampleCatalog.map((e) => e.id)).size).toBe(25);
+    expect(exampleCatalog).toHaveLength(28);
+    expect(new Set(exampleCatalog.map((e) => e.id)).size).toBe(28);
     for (const entry of [...exampleCatalog, ...learningArchive].filter(
       (e) => e.featured && e.artwork === 'original',
     )) {

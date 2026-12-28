@@ -23,7 +23,7 @@ describe('catálogo bajo demanda', () => {
       expect(existsSync(`public/examples/${id}.png`)).toBe(true);
       expect(exampleCards.some((card) => card.id === id)).toBe(false);
     }
-    expect(exampleCards).toHaveLength(25);
+    expect(exampleCards).toHaveLength(28);
     for (const card of exampleCards) {
       expect(existsSync(`public/examples/${card.id}.png`)).toBe(true);
       expect(card.thumbnail).toContain(`examples/${card.id}.png`);

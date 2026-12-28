@@ -125,7 +125,7 @@ for (const [name, id] of [
   });
 }
 
-test('la colección pública presenta 25 obras y permite explorar sin abrir un estudio', async ({
+test('la colección pública presenta 28 obras y permite explorar sin abrir un estudio', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -136,7 +136,7 @@ test('la colección pública presenta 25 obras y permite explorar sin abrir un e
   const next = dialog.getByRole('button', { name: 'Más ejemplos' });
   for (let i = 0; i < 7; i++) {
     const images = dialog.locator('.example-card img');
-    await expect(images).toHaveCount(i === 6 ? 1 : 4);
+    await expect(images).toHaveCount(4);
     const urls = await images.evaluateAll(async (nodes) =>
       Promise.all(
         nodes.map(async (item) => {
@@ -160,7 +160,7 @@ test('la colección pública presenta 25 obras y permite explorar sin abrir un e
     }
     if (i < 6) await next.click();
   }
-  expect(titles.size).toBe(25);
+  expect(titles.size).toBe(28);
   await expect(next).toBeDisabled();
   const input = dialog.getByLabel('Buscar ejemplos');
   for (const [query, name] of [
@@ -181,10 +181,13 @@ test('la colección pública presenta 25 obras y permite explorar sin abrir un e
   expect(await project(page)).toEqual(before);
 });
 
-for (const [query, id] of [
-  ['reloj', 'print-time'],
-  ['búhos', 'print-watch'],
-]) {
+for (const [query, id, count] of [
+  ['reloj', 'print-time', 10],
+  ['búhos', 'print-watch', 10],
+  ['El cielo entre las alas', 'print-flockflight', 7],
+  ['Antenas de seda', 'print-papilio', 7],
+  ['Del aire a la seda', 'print-migration', 11],
+] as const) {
   test(`la galería abre, guarda y recupera ${id}`, async ({ page }) => {
     await page.goto('/');
     await project(page);
@@ -193,7 +196,7 @@ for (const [query, id] of [
     await dialog.locator('.example-card').first().click();
     await expect.poll(async () => (await project(page))?.metadata.example?.id).toBe(id);
     const initial = (await project(page))!.patterns[0];
-    expect(initial.sourceGeometry).toHaveLength(10);
+    expect(initial.sourceGeometry).toHaveLength(count);
     await page.reload();
     expect((await project(page))!.patterns[0]).toEqual(initial);
     await expect(page.locator('.studio-canvas use').first()).toBeAttached();

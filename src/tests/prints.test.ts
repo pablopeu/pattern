@@ -1,7 +1,11 @@
+import { geometry } from '../app/model';
+import { drawing } from '../examples/interlock/engraving';
+import { contour } from '../examples/interlock/profiles';
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { countercurrent } from '../examples/countercurrent';
 import { maelstrom } from '../examples/maelstrom';
+import { interlocks } from '../examples/interlock';
 import { newPrints } from '../examples/prints/collection';
 import { editablePaths, paperPath } from '../geometry/paper';
 import { transformedNodes } from '../geometry/paths';
@@ -12,6 +16,7 @@ import { parseProject, serialize } from '../persistence/schema';
 for (const { create, name, area } of [
   { create: countercurrent, name: 'countercurrent', area: 3200 },
   { create: maelstrom, name: 'maelstrom', area: 3200 },
+  ...interlocks.map((entry) => ({ create: entry.create, name: entry.id, area: 3672 })),
   ...newPrints.map((entry) => ({ create: entry.create, name: entry.id, area: 6400 })),
 ]) {
   it(`${name} conserva todas las costuras interiores, incluidos los controles Bézier`, () => {
@@ -24,7 +29,40 @@ for (const { create, name, area } of [
       shapes.map((g) => g.pathData),
     );
     const silhouettes = shapes.filter((g) => g.name.endsWith('Silueta'));
-    expect(silhouettes).toHaveLength(2);
+    const interlocked = project.metadata.example!.category === 'Encastres';
+    expect(silhouettes).toHaveLength(interlocked ? (id === 'print-migration' ? 8 : 4) : 2);
+    if (interlocked) {
+      expect(shapes.filter((g) => g.kind === 'path')).toEqual(silhouettes);
+      expect(shapes.slice(silhouettes.length).map((g) => g.name)).toEqual([
+        'Medias tintas',
+        'Talla',
+        'Luces',
+      ]);
+      for (const g of silhouettes) {
+        expect(g.closed).toBe(true);
+        const path = paperPath(g);
+        expect(path.getIntersections(path)).toHaveLength(0);
+        path.remove();
+        const points = g.nodes.map((n) => [n.x, n.y]);
+        const landmarks = g.name.startsWith('Golondrina')
+          ? [
+              [-35, 0],
+              [33, 0],
+              [31, -49],
+            ]
+          : g.name.startsWith('Mariposa')
+            ? [
+                [-21, -14],
+                [-21, 14],
+                [5, -45],
+              ]
+            : [
+                [-27, 0],
+                [41, 0],
+              ];
+        expect(points).toEqual(expect.arrayContaining(landmarks));
+      }
+    }
     const outlines = silhouettes.map((g) => editablePaths(g)[0].nodes);
     const placements = expandedTransforms(
       buildScene(pattern, { x: -160, y: -160, width: 320, height: 320 }),
@@ -59,7 +97,7 @@ for (const { create, name, area } of [
     const interior = placements.filter((m) => {
       const r = Math.hypot(m[4], m[5]),
         recipe = pattern.composition;
-      if (recipe?.kind !== 'spiral') return r < 80;
+      if (recipe?.kind !== 'spiral') return r < (interlocked ? 1e-6 : 80);
       if (name === 'maelstrom') return r > 9 && r < 35;
       // Finite rosettes have an exposed inner and outer rim. A diagonal
       // spanning two rows needs two neighbours on each side.
@@ -84,3 +122,18 @@ for (const { create, name, area } of [
     }
   });
 }
+
+it('cada talla queda dentro del animal, incluso en las alas de transición', () => {
+  for (const top of ['swift', 'moth'] as const)
+    for (const bottom of ['swift', 'moth'] as const) {
+      const border = paperPath(geometry('path', contour(top, bottom), true));
+      for (const pathData of Object.values(drawing(top, bottom))) {
+        const marks = paperPath({ ...geometry('compound'), pathData }) as paper.CompoundPath;
+        expect(marks.getCrossings(border)).toHaveLength(0);
+        for (const mark of marks.children as paper.Path[])
+          expect(border.contains(mark.firstSegment.point)).toBe(true);
+        marks.remove();
+      }
+      border.remove();
+    }
+});

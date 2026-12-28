@@ -1,5 +1,18 @@
 # Continuidad de Pattern Studio
 
+## Encastres · 28 de diciembre
+
+Tres estudios editables al inicio de la galería (28 obras en total). Las
+golondrinas y las mariposas teselan por separado. Del aire a la seda enlaza
+las dos tramas con alas mixtas. Se conservan las 25 estampas previas.
+`node scripts/capture-gallery.mjs --proof` produce `docs/images/encastres.svg`
+con los mismos contornos sin talla en la segunda fila. Verificados en LAN
+los seis paneles, las 98 instancias y la categoría a 390 y 1440 px.
+Pruebas de costuras Bézier, área, cruces, persistencia y recarga. FAST e
+INTEGRATION PASS, 1223 unitarias, 245 E2E y 8 estáticas en raíz.
+Evidencia en `.runtime/qa/2026-12-28T15-40-20-673Z-def55c91/report.json`.
+Pendiente la revisión artística de Pablo antes de reorganizar las obras previas.
+
 ## Galería de 25 estampas · 28 de diciembre
 
 23 obras nuevas (16 grabados y 7 remolinos) más las dos carpas. Archivo de

@@ -1,5 +1,13 @@
 /** Frases de interfaz (clave = texto en español). Ampliar al traducir componentes. */
 export const englishPhrases: Record<string, string> = {
+  'Encastres': 'Interlocking shapes',
+  'El cielo entre las alas': 'Sky Between Wings',
+  'Antenas de seda': 'Silken Antennae',
+  'Del aire a la seda': 'From Air to Silk',
+  'Cada pico de golondrina abre la cola de otra y cada pluma recorta otra ala.': 'Each swallow’s beak splits the next tail, and each feather carves out another wing.',
+  'Las alas de las mariposas se enganchan por las puntas. Las antenas entran en la cola vecina.': 'Butterfly wings lock at the tips. The antennae fit into the next tail.',
+  'Las plumas se transforman en alas de mariposa y vuelven a ser plumas.': 'Feathers turn into butterfly wings and back again.',
+  'Contornos compartidos por traslación y media vuelta.': 'Outlines shared by translation and half-turn.',
   'Remolinos': 'Whirlpools',
   'Grabados': 'Engravings',
   'Proyección exponencial con giros y escalas enlazados.': 'Exponential projection with linked rotations and scales.',

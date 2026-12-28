@@ -1,5 +1,41 @@
 [
   {
+    "id": "print-flockflight",
+    "featured": true,
+    "title": "El cielo entre las alas",
+    "category": "Encastres",
+    "description": "Cada pico de golondrina abre la cola de otra y cada pluma recorta otra ala.",
+    "construction": "Contornos compartidos por traslación y media vuelta.",
+    "validity": "EXACT",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": []
+  },
+  {
+    "id": "print-papilio",
+    "featured": true,
+    "title": "Antenas de seda",
+    "category": "Encastres",
+    "description": "Las alas de las mariposas se enganchan por las puntas. Las antenas entran en la cola vecina.",
+    "construction": "Contornos compartidos por traslación y media vuelta.",
+    "validity": "EXACT",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": []
+  },
+  {
+    "id": "print-migration",
+    "featured": true,
+    "title": "Del aire a la seda",
+    "category": "Encastres",
+    "description": "Las plumas se transforman en alas de mariposa y vuelven a ser plumas.",
+    "construction": "Contornos compartidos por traslación y media vuelta.",
+    "validity": "EXACT",
+    "artwork": "original",
+    "author": "Pattern Studio",
+    "references": []
+  },
+  {
     "id": "gallery-maelstrom",
     "featured": true,
     "title": "El ojo de la marea",

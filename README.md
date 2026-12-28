@@ -138,6 +138,14 @@ links to the repositories consulted and the studio's libraries.
 
 ## Usage examples
 
+### Interlocking shapes
+
+Open **File → Example gallery → Interlocking shapes**. Look at the bottom row first. Each swallow’s beak cuts the fork in the next tail. The butterflies share even the curves of their antennae. In the third print a single figure has one wing of each species. The top row adds the engraving to those same outlines.
+
+[![Three engravings and their undecorated silhouettes](docs/images/encastres.svg)](docs/images/encastres.svg)
+
+Editable studies · [Sky Between Wings](docs/examples/print-flockflight.pattern.json) · [Silken Antennae](docs/examples/print-papilio.pattern.json) · [From Air to Silk](docs/examples/print-migration.pattern.json)
+
 ### Twenty-five original prints
 
 Open **File → Example gallery**. Search for a subject, or choose **Engravings** for repeating patterns, **Whirlpools** for circular compositions and **Prints** for the two original carp studies.
@@ -470,7 +478,7 @@ If there is already work, creating or opening another project, loading an exampl
 
 ![Confirmation before replacing the current work](docs/images/work-protection.png)
 
-The File gallery gathers twenty-five editable examples. Opening examples or creating projects keeps the previous ones in **This browser's library**. The visible logo uses the local `src/assets/icono.png` file supplied by the user.
+The File gallery gathers twenty-eight editable examples. Opening examples or creating projects keeps the previous ones in **This browser's library**. The visible logo uses the local `src/assets/icono.png` file supplied by the user.
 
 ## Scope and limits
 
@@ -775,6 +783,14 @@ Escape cierra el buscador. La búsqueda usa las mismas acciones del editor.
 enlaces a los repositorios consultados y las bibliotecas del estudio.
 
 ## Ejemplos de uso
+
+### Encastres
+
+Abrí **Archivo → Galería de ejemplos → Encastres**. Mirá primero la fila de abajo. El pico de cada golondrina abre la cola de la siguiente. Las mariposas comparten hasta las curvas de las antenas. En la tercera obra aparece una figura con un ala de cada especie. Arriba se ve el grabado sobre esos mismos contornos.
+
+[![Tres grabados y sus siluetas sin dibujo interior](docs/images/encastres.svg)](docs/images/encastres.svg)
+
+Estudios editables · [El cielo entre las alas](docs/examples/print-flockflight.pattern.json) · [Antenas de seda](docs/examples/print-papilio.pattern.json) · [Del aire a la seda](docs/examples/print-migration.pattern.json)
 
 ### Veinticinco estampas originales
 
@@ -1116,7 +1132,7 @@ Si ya hay trabajo, crear o abrir otro proyecto, cargar un ejemplo o recuperar un
 
 ![Confirmación antes de reemplazar el trabajo actual](docs/images/work-protection.png)
 
-La galería de Archivo reúne veinticinco ejemplos editables. Abrir ejemplos o crear proyectos conserva los anteriores en **Biblioteca de este navegador**. El logo visible usa el archivo local `src/assets/icono.png` aportado por el usuario.
+La galería de Archivo reúne veintiocho ejemplos editables. Abrir ejemplos o crear proyectos conserva los anteriores en **Biblioteca de este navegador**. El logo visible usa el archivo local `src/assets/icono.png` aportado por el usuario.
 
 ## Alcances y límites
 
