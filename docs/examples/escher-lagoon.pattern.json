@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 7,
+  "drawingStyle": {
+    "stroke": "#233b2d",
+    "fill": "#3b82f6",
+    "strokeWidth": 0.65,
+    "strokeCap": "round",
+    "strokeJoin": "round",
+    "miterLimit": 10,
+    "opacity": 1,
+    "fillOpacity": 1,
+    "strokeOpacity": 1,
+    "fillRule": "evenodd",
+    "strokeDash": [],
+    "strokeDashOffset": 0,
+    "strokeProfile": {
+      "version": 1,
+      "kind": "uniform",
+      "points": [
+        {
+          "at": 0,
+          "width": 1
+        },
+        {
+          "at": 1,
+          "width": 1
+        }
+      ]
+    }
+  },
+  "stylePresets": [],
+  "palette": {
+    "colors": [
+      "#f5ead3",
+      "#c9361c",
+      "#807321",
+      "#9bc5d1",
+      "#fff4d7",
+      "#2f211b"
+    ],
+    "recent": [],
+    "favorites": []
+  },
+  "mainSymmetry": {
+    "family": "none",
+    "group": "none",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "orientation": 0,
+    "width": 60,
+    "height": 60,
+    "angle": 90,
+    "sectors": 8,
+    "center": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "mainSymmetryProfiles": {},
+  "metadata": {
+    "id": "48994ea8-d02f-48b7-8728-5909929ac0e0",
+    "name": "Cuatro peces de laguna",
+    "createdAt": "2026-12-28T18:51:17.440Z",
+    "updatedAt": "2026-12-28T18:51:17.440Z",
+    "example": {
+      "id": "escher-lagoon",
+      "category": "M. C. Escher",
+      "description": "M. C. Escher · 07",
+      "validity": "APPROXIMATED",
+      "artwork": "licensed",
+      "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+      "construction": "Contornos compartidos trazados a mano.",
+      "references": [
+        {
+          "title": "M. C. Escher · 07",
+          "url": "https://mcescher.com/licensing/"
+        }
+      ]
+    }
+  },
+  "documentUnits": "mm",
+  "patterns": [
+    {
+      "id": "8b83a0aa-d116-46b6-a813-d935341bbae9",
+      "name": "Cuatro peces de laguna",
+      "sourceGeometry": [
+        {
+          "id": "731fab04-79f2-4ca9-b33f-b46b47ffa00f",
+          "name": "Tinta 1 · #c9361c",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            0.3075,
+            0,
+            0,
+            0.3075,
+            -61.5,
+            -61.5
+          ],
+          "stroke": "none",
+          "fill": "#c9361c",
+          "strokeWidth": 0.15,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "evenodd",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M190 190C240 177 255 131 310 151C314 143 322 135 330 130C320 121 320 118 308 111C321 54 273 23 270 -10C240 -9 230 65 190 70C198 106 200 137 183 170C174 151 154 135 130 130C130 150 113 175 90 182C123 198 163 198 190 190ZM390 390C440 377 455 331 510 351C514 343 522 335 530 330C520 321 520 318 508 311C521 254 473 223 470 190C440 191 430 265 390 270C398 306 400 337 383 370C374 351 354 335 330 330C330 350 313 375 290 382C323 398 363 398 390 390Z"
+        },
+        {
+          "id": "dc55a8f9-dc8c-43ca-a42f-391a23916849",
+          "name": "Tinta 2 · #807321",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            0.3075,
+            0,
+            0,
+            0.3075,
+            -61.5,
+            -61.5
+          ],
+          "stroke": "none",
+          "fill": "#807321",
+          "strokeWidth": 0.15,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "evenodd",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M190 190C210 239 267 237 270 270C215 277 199 328 149 311C144 318 139 326 130 330C120 321 120 318 108 311C121 254 73 223 70 190C63 156 57 114 78 86C84 112 106 127 130 130C130 150 113 175 90 182C123 198 163 198 190 190ZM390 390C410 439 467 437 470 470C415 477 399 528 349 511C344 518 339 526 330 530C320 521 320 518 308 511C321 454 273 423 270 390C263 356 257 314 278 286C284 312 306 327 330 330C330 350 313 375 290 382C323 398 363 398 390 390Z"
+        },
+        {
+          "id": "9d1aacb4-1967-4f4b-9ccd-a0bb497d33b9",
+          "name": "Tinta 3 · #9bc5d1",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            0.3075,
+            0,
+            0,
+            0.3075,
+            -61.5,
+            -61.5
+          ],
+          "stroke": "none",
+          "fill": "#9bc5d1",
+          "strokeWidth": 0.15,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "evenodd",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M190 190C240 177 255 131 310 151C314 143 322 135 330 130C336 139 343 144 354 149C340 198 383 229 390 270C398 306 400 337 383 370C374 351 354 335 330 330C335 307 354 292 370 283C340 261 304 274 270 270C267 237 210 239 190 190ZM390 390C440 377 455 331 510 351C514 343 522 335 530 330C536 339 543 344 554 349C540 398 583 429 590 470C598 506 600 537 583 570C574 551 554 535 530 530C535 507 554 492 570 483C540 461 504 474 470 470C467 437 410 439 390 390Z"
+        },
+        {
+          "id": "ec26a0f1-9556-42db-b59c-212b5e6f347e",
+          "name": "Tinta 4 · #fff4d7",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            0.3075,
+            0,
+            0,
+            0.3075,
+            -61.5,
+            -61.5
+          ],
+          "stroke": "none",
+          "fill": "#fff4d7",
+          "strokeWidth": 0.15,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "evenodd",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M270 390C240 391 230 465 190 470C183 429 140 398 154 349C143 344 136 339 130 330C139 326 144 318 149 311C199 328 215 277 270 270C304 274 340 261 370 283C354 292 335 307 330 330C306 327 284 312 278 286C257 314 263 356 270 390ZM470 590C440 591 430 665 390 670C383 629 340 598 354 549C343 544 336 539 330 530C339 526 344 518 349 511C399 528 415 477 470 470C504 474 540 461 570 483C554 492 535 507 530 530C506 527 484 512 478 486C457 514 463 556 470 590Z"
+        },
+        {
+          "id": "ae611d15-dd8c-42e7-af9d-805d12754bb2",
+          "name": "Línea 5 · #2f211b",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            0.3075,
+            0,
+            0,
+            0.3075,
+            -61.5,
+            -61.5
+          ],
+          "stroke": "#2f211b",
+          "fill": "none",
+          "strokeWidth": 3.5,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "evenodd",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M190 190C240 177 255 131 310 151C314 143 322 135 330 130C336 139 343 144 354 149C340 198 383 229 390 270C398 306 400 337 383 370C374 351 354 335 330 330C335 307 354 292 370 283C340 261 304 274 270 270C267 237 210 239 190 190ZM190 190C240 177 255 131 310 151C314 143 322 135 330 130C320 121 320 118 308 111C321 54 273 23 270 -10C240 -9 230 65 190 70C198 106 200 137 183 170C174 151 154 135 130 130C130 150 113 175 90 182C123 198 163 198 190 190ZM270 390C240 391 230 465 190 470C183 429 140 398 154 349C143 344 136 339 130 330C139 326 144 318 149 311C199 328 215 277 270 270C304 274 340 261 370 283C354 292 335 307 330 330C306 327 284 312 278 286C257 314 263 356 270 390ZM190 190C210 239 267 237 270 270C215 277 199 328 149 311C144 318 139 326 130 330C120 321 120 318 108 311C121 254 73 223 70 190C63 156 57 114 78 86C84 112 106 127 130 130C130 150 113 175 90 182C123 198 163 198 190 190ZM390 390C440 377 455 331 510 351C514 343 522 335 530 330C536 339 543 344 554 349C540 398 583 429 590 470C598 506 600 537 583 570C574 551 554 535 530 530C535 507 554 492 570 483C540 461 504 474 470 470C467 437 410 439 390 390ZM390 390C440 377 455 331 510 351C514 343 522 335 530 330C520 321 520 318 508 311C521 254 473 223 470 190C440 191 430 265 390 270C398 306 400 337 383 370C374 351 354 335 330 330C330 350 313 375 290 382C323 398 363 398 390 390ZM470 590C440 591 430 665 390 670C383 629 340 598 354 549C343 544 336 539 330 530C339 526 344 518 349 511C399 528 415 477 470 470C504 474 540 461 570 483C554 492 535 507 530 530C506 527 484 512 478 486C457 514 463 556 470 590ZM390 390C410 439 467 437 470 470C415 477 399 528 349 511C344 518 339 526 330 530C320 521 320 518 308 511C321 454 273 423 270 390C263 356 257 314 278 286C284 312 306 327 330 330C330 350 313 375 290 382C323 398 363 398 390 390Z"
+        },
+        {
+          "id": "c292ff58-1bee-46e8-ad32-5c7d12282bc8",
+          "name": "Línea 6 · #2f211b",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            0.3075,
+            0,
+            0,
+            0.3075,
+            -61.5,
+            -61.5
+          ],
+          "stroke": "#2f211b",
+          "fill": "none",
+          "strokeWidth": 2.2,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "evenodd",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M247 156Q304 197 240 235M266 207Q353 195 294 230L261 218M201 202Q213 220 231 219M214 183Q239 158 247 191\nM150 312Q196 323 205 283M155 245Q175 197 210 247L204 264Q181 242 155 245M221 275Q218 250 241 252\nM153 397Q213 374 239 422M204 394Q197 325 233 368L222 400M172 429Q178 405 199 416M194 457Q208 443 221 445\nM220 448Q264 478 304 449M248 460Q210 505 250 520Q262 515 264 463M289 422Q262 431 281 445M234 435Q248 421 253 399M447 356Q504 397 440 435M466 407Q553 395 494 430L461 418M401 402Q413 420 431 419M414 383Q439 358 447 391\nM350 512Q396 523 405 483M355 445Q375 397 410 447L404 464Q381 442 355 445M421 475Q418 450 441 452\nM353 597Q413 574 439 622M404 594Q397 525 433 568L422 600M372 629Q378 605 399 616M394 657Q408 643 421 645\nM420 648Q464 678 504 649M448 660Q410 705 450 720Q462 715 464 663M489 622Q462 631 481 645M434 635Q448 621 453 599"
+        },
+        {
+          "id": "80cb08d4-5c15-41a8-9db5-0faf680ba930",
+          "name": "Tinta 7 · #2f211b",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            0.3075,
+            0,
+            0,
+            0.3075,
+            -61.5,
+            -61.5
+          ],
+          "stroke": "none",
+          "fill": "#2f211b",
+          "strokeWidth": 0.15,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "evenodd",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M222 182a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM229 262a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM187 433a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM274 436a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM422 382a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM429 462a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM387 633a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM474 636a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z"
+        }
+      ],
+      "generator": {
+        "kind": "motif",
+        "version": 1,
+        "seed": 42,
+        "count": 12,
+        "rows": 4,
+        "columns": 4,
+        "spacing": 22,
+        "offset": 0.5,
+        "aspectRatio": 1,
+        "staggerAxis": "rows",
+        "rotation": 0,
+        "scale": 1,
+        "scaleRatio": 0.9,
+        "amplitude": 6,
+        "frequency": 3,
+        "phase": 0,
+        "radius": 28,
+        "ratio": 0.35,
+        "distribution": "rectangular",
+        "periodicWarp": true,
+        "placements": [
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "visible": true,
+      "symmetryMode": "own",
+      "symmetryProfiles": {},
+      "placementTransform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "symmetry": {
+        "family": "wallpaper",
+        "group": "p1",
+        "origin": {
+          "x": 0,
+          "y": 0
+        },
+        "orientation": 0,
+        "width": 123,
+        "height": 123,
+        "angle": 90,
+        "sectors": 8,
+        "center": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "regions": [],
+  "applications": [],
+  "preferences": {
+    "styleDefaultsFollowSelection": true,
+    "stylePanelPinned": false,
+    "fillCloseTolerance": 0,
+    "fillLinkedDefault": true,
+    "structureVisible": false,
+    "structureOpacity": 0.22,
+    "grid": false,
+    "snap": false,
+    "snapRadiusPx": 8,
+    "snapNodes": true,
+    "guides": false,
+    "split": false,
+    "background": "#f5ead3",
+    "fundamental": false,
+    "axes": false,
+    "centers": false,
+    "continuity": false,
+    "outside": false,
+    "sourceView": false,
+    "repetitionView": "extended"
+  }
+}

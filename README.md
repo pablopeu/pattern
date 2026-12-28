@@ -146,6 +146,12 @@ Open **File → Example gallery → Interlocking shapes**. Look at the bottom ro
 
 Editable studies · [Sky Between Wings](docs/examples/print-flockflight.pattern.json) · [Silken Antennae](docs/examples/print-papilio.pattern.json) · [From Air to Silk](docs/examples/print-migration.pattern.json)
 
+### M. C. Escher · 14 vector studies
+
+Choose **M. C. Escher** in the example gallery. The number identifies the source image. Separate studies cover the left and right drawings of pages 8 and 9 and all three drawings of page 10. Twelve patterns repeat by translation. Images 2 and 3 preserve their finite compositions. The shapes are editable by ink. The studies are approximations, and fine lines and colours differ from the printed works.
+
+[![Fourteen vector adaptations from ten references](docs/images/escher.svg)](docs/images/escher.svg)
+
 **References** includes ten visual studies of M. C. Escher’s work. Open a thumbnail to view it at its original size. These images are outside the code licence. See [rights and licensing](https://mcescher.com/licensing/).
 
 ### Twenty-five original prints
@@ -480,7 +486,7 @@ If there is already work, creating or opening another project, loading an exampl
 
 ![Confirmation before replacing the current work](docs/images/work-protection.png)
 
-The File gallery gathers twenty-eight editable examples. Opening examples or creating projects keeps the previous ones in **This browser's library**. The visible logo uses the local `src/assets/icono.png` file supplied by the user.
+The File gallery gathers forty-two editable examples. Opening examples or creating projects keeps the previous ones in **This browser's library**. The visible logo uses the local `src/assets/icono.png` file supplied by the user.
 
 ## Scope and limits
 
@@ -793,6 +799,12 @@ Abrí **Archivo → Galería de ejemplos → Encastres**. Mirá primero la fila 
 [![Tres grabados y sus siluetas sin dibujo interior](docs/images/encastres.svg)](docs/images/encastres.svg)
 
 Estudios editables · [El cielo entre las alas](docs/examples/print-flockflight.pattern.json) · [Antenas de seda](docs/examples/print-papilio.pattern.json) · [Del aire a la seda](docs/examples/print-migration.pattern.json)
+
+### M. C. Escher · 14 estudios vectoriales
+
+Elegí **M. C. Escher** en la galería de ejemplos. Cada ficha indica el número de la imagen de origen. Las páginas 8 y 9 aportan dos estudios cada una y la 10 aporta tres. Doce patrones se repiten por traslación. Las imágenes 2 y 3 conservan la composición finita. Podés editar los trazados por tinta. Son aproximaciones, con diferencias de color y de detalle respecto de las estampas.
+
+[![Catorce adaptaciones vectoriales de diez referencias](docs/images/escher.svg)](docs/images/escher.svg)
 
 En **Referencias** podés ver diez imágenes de la obra de M. C. Escher. Abrí cada miniatura para verla en su tamaño original. Estas imágenes quedan fuera de la licencia del código. Consultá los [derechos y licencias](https://mcescher.com/licensing/).
 
@@ -1136,7 +1148,7 @@ Si ya hay trabajo, crear o abrir otro proyecto, cargar un ejemplo o recuperar un
 
 ![Confirmación antes de reemplazar el trabajo actual](docs/images/work-protection.png)
 
-La galería de Archivo reúne veintiocho ejemplos editables. Abrir ejemplos o crear proyectos conserva los anteriores en **Biblioteca de este navegador**. El logo visible usa el archivo local `src/assets/icono.png` aportado por el usuario.
+La galería de Archivo reúne 42 ejemplos editables. Abrir ejemplos o crear proyectos conserva los anteriores en **Biblioteca de este navegador**. El logo visible usa el archivo local `src/assets/icono.png` aportado por el usuario.
 
 ## Alcances y límites
 

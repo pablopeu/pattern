@@ -10,13 +10,18 @@ try {
   await mkdir('docs/examples', { recursive: true });
   const proof = process.argv.includes('--proof');
   const sheet = proof || process.argv.includes('--sheet');
-  const ids = await page.evaluate(
-    async ({ sheet, proof }) =>
-      (await import('/src/examples/catalog.ts')).exampleCatalog
-        .filter((e) => !sheet || (e.category === 'Encastres') === proof)
-        .map((e) => e.id),
-    { sheet, proof },
-  );
+  const studies = process.argv.includes('--escher');
+  const ids = studies
+    ? await page.evaluate(async () =>
+        (await import('/src/examples/metadata.ts')).escherCards.map((e) => e.id),
+      )
+    : await page.evaluate(
+        async ({ sheet, proof }) =>
+          (await import('/src/examples/catalog.ts')).exampleCatalog
+            .filter((e) => !sheet || (e.category === 'Encastres') === proof)
+            .map((e) => e.id),
+        { sheet, proof },
+      );
   const only = process.env.CAPTURE_ONLY ? new Set(process.env.CAPTURE_ONLY.split(',')) : null;
 
   const prints = [];
@@ -24,14 +29,14 @@ try {
     if (only && !only.has(id)) continue;
     const result = await page.evaluate(
       async ({ id, bare }) => {
-        const { compositionExample } = await import('/src/examples/catalog.ts'),
+        const { loadExample } = await import('/src/examples/load.ts'),
           { serialize } = await import('/src/persistence/schema.ts'),
           { deriveVisualizationInWorker } = await import('/src/visualization/worker-client.ts'),
           { prepareExport } = await import('/src/export/svg.ts'),
           { resolvePattern } = await import('/src/symmetry/config.ts'),
           { buildScene } = await import('/src/patterns/engine.ts'),
           { generatedBounds } = await import('/src/composition/generated.ts');
-        const p = compositionExample(id),
+        const p = await loadExample(id),
           pat = p.patterns[0];
         if (bare) pat.sourceGeometry = pat.sourceGeometry.filter((g) => g.kind === 'path');
         let svg, report;
@@ -134,7 +139,7 @@ try {
       continue;
     }
     await writeFile(`public/examples/${id}.png`, Buffer.from(result.png, 'base64'));
-    await writeFile(`docs/examples/${id}.pattern.json`, result.json + '\n');
+    if (!studies) await writeFile(`docs/examples/${id}.pattern.json`, result.json + '\n');
     console.log(JSON.stringify({ id, report: result.report ?? 'scene' }));
   }
   if (sheet) {
@@ -189,7 +194,14 @@ try {
       },
       { items: prints.map(({ svg, title }) => ({ svg, title })), columns: proof ? 3 : 5 },
     );
-    await writeFile(proof ? 'docs/images/encastres.svg' : 'docs/images/estampas.svg', svg + '\n');
+    await writeFile(
+      studies
+        ? 'docs/images/escher.svg'
+        : proof
+          ? 'docs/images/encastres.svg'
+          : 'docs/images/estampas.svg',
+      svg + '\n',
+    );
   }
 } finally {
   await browser.close();

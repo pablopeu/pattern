@@ -1,0 +1,242 @@
+[
+  {
+    "id": "escher-harbour",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 01",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Repetición por traslación de curvas vectorizadas.",
+    "references": [
+      {
+        "title": "M. C. Escher · 01",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Pez y velero",
+    "featured": true
+  },
+  {
+    "id": "escher-skywater",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 02",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Composición finita por tintas.",
+    "references": [
+      {
+        "title": "M. C. Escher · 02",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Del agua al cielo",
+    "featured": true,
+    "paper": "#fff8e6"
+  },
+  {
+    "id": "escher-smaller",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 03",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Composición finita por tintas.",
+    "references": [
+      {
+        "title": "M. C. Escher · 03",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Lagartos hacia el centro",
+    "featured": true,
+    "paper": "#fff8e8"
+  },
+  {
+    "id": "escher-compass",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 04",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Repetición por traslación de curvas vectorizadas.",
+    "references": [
+      {
+        "title": "M. C. Escher · 04",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Peces en seis direcciones",
+    "featured": true
+  },
+  {
+    "id": "escher-cranes",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 05",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Repetición por traslación de curvas vectorizadas.",
+    "references": [
+      {
+        "title": "M. C. Escher · 05",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Bandada naranja y marfil",
+    "featured": true
+  },
+  {
+    "id": "escher-skimming",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 06",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Contornos compartidos trazados a mano.",
+    "references": [
+      {
+        "title": "M. C. Escher · 06",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Aves y peces en bermellón",
+    "featured": true
+  },
+  {
+    "id": "escher-lagoon",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 07",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Contornos compartidos trazados a mano.",
+    "references": [
+      {
+        "title": "M. C. Escher · 07",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Cuatro peces de laguna",
+    "featured": true
+  },
+  {
+    "id": "escher-shoal",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 08 · izquierda",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Contornos compartidos trazados a mano.",
+    "references": [
+      {
+        "title": "M. C. Escher · 08 · izquierda",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Cuatro peces en tonos pastel",
+    "featured": true
+  },
+  {
+    "id": "escher-whorl",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 08 · derecha",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Repetición por traslación de curvas vectorizadas.",
+    "references": [
+      {
+        "title": "M. C. Escher · 08 · derecha",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Remolino de tres colores",
+    "featured": true
+  },
+  {
+    "id": "escher-rays",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 09 · izquierda",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Contornos compartidos trazados a mano.",
+    "references": [
+      {
+        "title": "M. C. Escher · 09 · izquierda",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Rayas, peces y calamares",
+    "featured": true
+  },
+  {
+    "id": "escher-crossing",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 09 · derecha",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Contornos compartidos trazados a mano.",
+    "references": [
+      {
+        "title": "M. C. Escher · 09 · derecha",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Aves y peces en terracota",
+    "featured": true
+  },
+  {
+    "id": "escher-pinwheel",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 10 · izquierda",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Repetición por traslación de curvas vectorizadas.",
+    "references": [
+      {
+        "title": "M. C. Escher · 10 · izquierda",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Aves de cuatro en cuatro",
+    "featured": true
+  },
+  {
+    "id": "escher-pincers",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 10 · centro",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Repetición por traslación de curvas vectorizadas.",
+    "references": [
+      {
+        "title": "M. C. Escher · 10 · centro",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Cangrejos entrelazados",
+    "featured": true
+  },
+  {
+    "id": "escher-reef",
+    "category": "M. C. Escher",
+    "description": "M. C. Escher · 10 · derecha",
+    "validity": "APPROXIMATED",
+    "artwork": "licensed",
+    "author": "M. C. Escher · adaptación vectorial de Pattern Studio",
+    "construction": "Repetición por traslación de curvas vectorizadas.",
+    "references": [
+      {
+        "title": "M. C. Escher · 10 · derecha",
+        "url": "https://mcescher.com/licensing/"
+      }
+    ],
+    "title": "Fauna marina en verde y cobre",
+    "featured": true
+  }
+]

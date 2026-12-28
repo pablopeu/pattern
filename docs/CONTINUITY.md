@@ -1,5 +1,15 @@
 # Continuidad de Pattern Studio
 
+## 14 estudios de Escher · 28 de diciembre
+
+42 fichas públicas. Las 14 nuevas cargan por separado su archivo nativo
+de docs/examples. Doce p1 y dos composiciones finitas. Lámina reproducible
+con `node scripts/capture-gallery.mjs --escher --sheet`. Para las miniaturas
+usar el mismo comando sin --sheet. Verificados los 14 guardados y la lámina
+en LAN. FAST, INTEGRATION y FULL PASS. 1224 unitarias, 246 E2E y 8 estáticas
+por instalación. Evidencia en `.runtime/qa/2026-12-28T19-02-55-797Z-8d2572b9/report.json`.
+Pablo pidió mejorar el pez de Aves y peces y algunas aves de Bandada naranja.
+
 ## Paletas y Referencias · 28 de diciembre
 
 Tres pares complementarios y trazos interiores reducidos en Encastres.

@@ -84,7 +84,7 @@ function ExampleGallery({
   const filtered = entries.filter(
     (entry) =>
       (category === 'Todas' || entry.category === category) &&
-      searchKey(`${entry.title} ${entry.description} ${entry.construction}`).includes(needle),
+      searchKey(`${entry.category} ${entry.title} ${entry.description} ${entry.construction}`).includes(needle),
   );
   const pageSize = viewport.height < 700 ? (narrow ? 1 : 2) : narrow ? 2 : 4,
     pages = Math.max(1, Math.ceil(filtered.length / pageSize)),

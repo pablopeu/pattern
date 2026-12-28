@@ -1,3 +1,4 @@
+import escher from './escher-metadata.json';
 import entries from './catalog-metadata.json';
 import type { ExampleProvenance } from './model';
 
@@ -24,4 +25,5 @@ export const cardsFor = (
     thumbnail: `${import.meta.env.BASE_URL}examples/${entry.id}.png`,
   }));
 
-export const exampleCards = cardsFor(entries);
+export const escherCards = cardsFor(escher);
+export const exampleCards: readonly ExampleCard[] = [...cardsFor(entries), ...escherCards];

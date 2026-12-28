@@ -125,7 +125,7 @@ for (const [name, id] of [
   });
 }
 
-test('la colección pública presenta 28 obras y permite explorar sin abrir un estudio', async ({
+test('la colección pública presenta 42 obras y permite explorar sin abrir un estudio', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -134,9 +134,9 @@ test('la colección pública presenta 28 obras y permite explorar sin abrir un e
   const dialog = await gallery(page);
   const titles = new Set<string>();
   const next = dialog.getByRole('button', { name: 'Más ejemplos' });
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 11; i++) {
     const images = dialog.locator('.example-card img');
-    await expect(images).toHaveCount(4);
+    await expect(images).toHaveCount(i === 10 ? 2 : 4);
     const urls = await images.evaluateAll(async (nodes) =>
       Promise.all(
         nodes.map(async (item) => {
@@ -152,15 +152,15 @@ test('la colección pública presenta 28 obras y permite explorar sin abrir un e
     );
     for (const { url, width, height } of urls) {
       expect(url).toMatch(
-        /\/examples\/(print-[a-z]+|gallery-maelstrom|gallery-countercurrent)\.png$/,
+        /\/examples\/(print-[a-z]+|escher-[a-z]+|gallery-maelstrom|gallery-countercurrent)\.png$/,
       );
       expect(width).toBeGreaterThanOrEqual(640);
       expect(height).toBeGreaterThan(170);
       titles.add(url);
     }
-    if (i < 6) await next.click();
+    if (i < 10) await next.click();
   }
-  expect(titles.size).toBe(28);
+  expect(titles.size).toBe(42);
   await expect(next).toBeDisabled();
   const input = dialog.getByLabel('Buscar ejemplos');
   for (const [query, name] of [
@@ -182,6 +182,7 @@ test('la colección pública presenta 28 obras y permite explorar sin abrir un e
 });
 
 for (const [query, id, count] of [
+  ['Cangrejos entrelazados', 'escher-pincers', 6],
   ['reloj', 'print-time', 10],
   ['búhos', 'print-watch', 10],
   ['El cielo entre las alas', 'print-flockflight', 7],

@@ -151,3 +151,18 @@ páginas de publicaciones. Obras de M. C. Escher © The M.C. Escher Company.
 Los derechos de las fotografías y ediciones corresponden a sus respectivos
 titulares. La licencia del código no se extiende a estas imágenes.
 [Información sobre derechos de reproducción](https://mcescher.com/licensing/).
+
+### Adaptaciones de la galería
+
+Los 14 archivos `docs/examples/escher-*.pattern.json`, sus miniaturas en
+`public/examples/` y la [lámina de estudios](images/escher.svg) son adaptaciones
+de las referencias anteriores. El número y la posición en cada ficha
+identifican la imagen utilizada. Los títulos de la galería son descriptivos.
+Se mantienen los derechos de las obras de origen, separados de la licencia
+del software.
+
+Se reconstruyeron a mano los perfiles compartidos de las imágenes 6, 7,
+8 izquierda y ambas mitades de 9. Para las otras nueve versiones se emplearon
+Sharp y Potrace como herramientas locales de lectura y vectorización por tintas.
+Estas herramientas no se distribuyen con la aplicación. Los estudios 2 y 3
+conservan el encuadre finito, sin generar una repetición de la página impresa.
