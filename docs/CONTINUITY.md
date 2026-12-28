@@ -1,5 +1,15 @@
 # Continuidad de Pattern Studio
 
+## Aves y peces y Bandada naranja · 28 de diciembre
+
+Dos versiones del pez con cola bifurcada, aleta y perfil nuevo. Reconstrucción
+manual de las 24 aves de la celda de Bandada naranja y marfil. Regresión de
+costuras cúbicas en ambas direcciones, áreas y cruces. Miniaturas y lámina
+regeneradas y verificadas en LAN. FAST e INTEGRATION PASS. 1225 unitarias,
+246 E2E y 8 estáticas en raíz. Evidencia en
+`.runtime/qa/2026-12-28T19-19-25-239Z-8ec56106/report.json`.
+Pendiente la valoración artística de Pablo. Los 14 estudios son adaptaciones.
+
 ## 14 estudios de Escher · 28 de diciembre
 
 42 fichas públicas. Las 14 nuevas cargan por separado su archivo nativo

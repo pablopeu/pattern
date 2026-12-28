@@ -1,3 +1,4 @@
+import { latticeVectors } from '../symmetry/groups';
 import { paperPath } from '../geometry/paper';
 import { parseProject, serialize } from '../persistence/schema';
 import { describe, expect, it, vi } from 'vitest';
@@ -113,6 +114,7 @@ it('separa las diez referencias de Escher en catorce estudios nativos independie
     expect(copy.patterns[0].sourceGeometry[0].id).not.toBe(pat.sourceGeometry[0].id);
     if (
       ![
+        'escher-cranes',
         'escher-crossing',
         'escher-skimming',
         'escher-rays',
@@ -135,4 +137,39 @@ it('separa las diez referencias de Escher en catorce estudios nativos independie
     expect(area / (width * height * Math.sin((angle * Math.PI) / 180))).toBeCloseTo(1, 5);
   }
   expect(pages).toEqual([1, 1, 1, 1, 1, 1, 1, 2, 2, 3]);
+});
+
+it('la bandada y los dos estudios de aves y peces comparten cada curva entre dos animales', async () => {
+  for (const id of ['escher-cranes', 'escher-skimming', 'escher-crossing']) {
+    const pat = (await loadExample(id)).patterns[0];
+    const [a, b] = latticeVectors(pat.symmetry);
+    const shapes = pat.sourceGeometry.slice(0, 2).map((g) => paperPath(g) as paper.CompoundPath);
+    const pieces = id === 'escher-cranes' ? 12 : 1;
+    const edges: number[][] = [];
+    for (const shape of shapes) {
+      expect(shape.children).toHaveLength(pieces);
+      for (const p of shape.children as paper.Path[]) {
+        expect(p.closed).toBe(true);
+        for (const curve of p.curves) edges.push(curve.values);
+      }
+      shape.remove();
+    }
+    for (const edge of edges) {
+      const matches = edges.filter((other) => {
+        const dx = edge[0] - other[6],
+          dy = edge[1] - other[7];
+        const j = Math.round(dy / b.y),
+          i = Math.round((dx - j * b.x) / a.x);
+        return edge.every(
+          (v, k) =>
+            Math.abs(
+              v -
+                other[6 - 2 * Math.floor(k / 2) + (k % 2)] -
+                (k % 2 ? j * b.y : i * a.x + j * b.x),
+            ) < 1e-6,
+        );
+      });
+      expect(matches).toHaveLength(1);
+    }
+  }
 });

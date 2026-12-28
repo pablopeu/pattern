@@ -1787,3 +1787,13 @@ usar el mismo comando sin --sheet. Verificados los 14 guardados y la lámina
 en LAN. FAST, INTEGRATION y FULL PASS. 1224 unitarias, 246 E2E y 8 estáticas
 por instalación. Evidencia en `.runtime/qa/2026-12-28T19-02-55-797Z-8d2572b9/report.json`.
 Pablo pidió mejorar el pez de Aves y peces y algunas aves de Bandada naranja.
+
+## Aves y peces y Bandada naranja · 28 de diciembre
+
+Dos versiones del pez con cola bifurcada, aleta y perfil nuevo. Reconstrucción
+manual de las 24 aves de la celda de Bandada naranja y marfil. Regresión de
+costuras cúbicas en ambas direcciones, áreas y cruces. Miniaturas y lámina
+regeneradas y verificadas en LAN. FAST e INTEGRATION PASS. 1225 unitarias,
+246 E2E y 8 estáticas en raíz. Evidencia en
+`.runtime/qa/2026-12-28T19-19-25-239Z-8ec56106/report.json`.
+Pendiente la valoración artística de Pablo. Los 14 estudios son adaptaciones.

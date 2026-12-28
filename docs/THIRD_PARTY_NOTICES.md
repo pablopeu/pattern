@@ -161,8 +161,8 @@ identifican la imagen utilizada. Los títulos de la galería son descriptivos.
 Se mantienen los derechos de las obras de origen, separados de la licencia
 del software.
 
-Se reconstruyeron a mano los perfiles compartidos de las imágenes 6, 7,
-8 izquierda y ambas mitades de 9. Para las otras nueve versiones se emplearon
+Se reconstruyeron a mano los perfiles compartidos de las imágenes 5, 6, 7,
+8 izquierda y ambas mitades de 9. Para las otras ocho versiones se emplearon
 Sharp y Potrace como herramientas locales de lectura y vectorización por tintas.
 Estas herramientas no se distribuyen con la aplicación. Los estudios 2 y 3
 conservan el encuadre finito, sin generar una repetición de la página impresa.
