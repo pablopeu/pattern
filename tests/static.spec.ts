@@ -20,6 +20,21 @@ test('IH y referencias estáticos: catálogo real, JSON y worker desde subcarpet
   await page.getByRole('button', { name: 'Referencias', exact: true }).click();
   const references = page.getByRole('dialog', { name: 'Repositorios y referencias' });
   await expect(references.locator('a[href^="https://github.com/"]')).toHaveCount(22);
+  const studies = references.locator('.reference-images img');
+  await expect(studies).toHaveCount(10);
+  const urls = await studies.evaluateAll((images) =>
+    Promise.all(
+      images.map(async (node) => {
+        const image = node as HTMLImageElement;
+        await image.decode();
+        return image.closest('a')?.href === image.src && image.alt ? image.src : '';
+      }),
+    ),
+  );
+  expect(new Set(urls).size).toBe(10);
+  for (const url of urls)
+    expect(url.startsWith(new URL('references/escher/', baseURL!).href)).toBe(true);
+  await expect(references.locator('a[href="https://mcescher.com/licensing/"]')).toHaveCount(1);
   const href = await references
     .getByRole('link', { name: 'Avisos de las bibliotecas' })
     .getAttribute('href');

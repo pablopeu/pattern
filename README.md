@@ -140,11 +140,13 @@ links to the repositories consulted and the studio's libraries.
 
 ### Interlocking shapes
 
-Open **File → Example gallery → Interlocking shapes**. Look at the bottom row first. Each swallow’s beak cuts the fork in the next tail. The butterflies share even the curves of their antennae. In the third print, the trailing edges of the blue swallows shape the wings of the golden butterflies. The top row adds the engraving to those same outlines.
+Open **File → Example gallery → Interlocking shapes**. Look at the bottom row first. Each swallow’s beak cuts the fork in the next tail. The butterflies share even the curves of their antennae. In the third print, the trailing edges of the blue swallows shape the wings of the golden butterflies. A few lines in the top row mark the feathers, veins and eyes. Each study pairs complementary colours.
 
 [![Three engravings and their undecorated silhouettes](docs/images/encastres.svg)](docs/images/encastres.svg)
 
 Editable studies · [Sky Between Wings](docs/examples/print-flockflight.pattern.json) · [Silken Antennae](docs/examples/print-papilio.pattern.json) · [From Air to Silk](docs/examples/print-migration.pattern.json)
+
+**References** includes ten visual studies of M. C. Escher’s work. Open a thumbnail to view it at its original size. These images are outside the code licence. See [rights and licensing](https://mcescher.com/licensing/).
 
 ### Twenty-five original prints
 
@@ -786,11 +788,13 @@ enlaces a los repositorios consultados y las bibliotecas del estudio.
 
 ### Encastres
 
-Abrí **Archivo → Galería de ejemplos → Encastres**. Mirá primero la fila de abajo. El pico de cada golondrina abre la cola de la siguiente. Las mariposas comparten hasta las curvas de las antenas. En la tercera obra, las plumas de las golondrinas azules recortan las alas de las mariposas doradas. Arriba se ve el grabado sobre esos mismos contornos.
+Abrí **Archivo → Galería de ejemplos → Encastres**. Mirá primero la fila de abajo. El pico de cada golondrina abre la cola de la siguiente. Las mariposas comparten hasta las curvas de las antenas. En la tercera obra, las plumas de las golondrinas azules recortan las alas de las mariposas doradas. Arriba, unas pocas líneas marcan las plumas, las nervaduras y los ojos. Cada estudio combina colores complementarios.
 
 [![Tres grabados y sus siluetas sin dibujo interior](docs/images/encastres.svg)](docs/images/encastres.svg)
 
 Estudios editables · [El cielo entre las alas](docs/examples/print-flockflight.pattern.json) · [Antenas de seda](docs/examples/print-papilio.pattern.json) · [Del aire a la seda](docs/examples/print-migration.pattern.json)
+
+En **Referencias** podés ver diez imágenes de la obra de M. C. Escher. Abrí cada miniatura para verla en su tamaño original. Estas imágenes quedan fuera de la licencia del código. Consultá los [derechos y licencias](https://mcescher.com/licensing/).
 
 ### Veinticinco estampas originales
 

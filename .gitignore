@@ -19,6 +19,7 @@ __pycache__/
 
 # Uploaded originals; published copies live under public/ or src/assets/
 /*.zip
+/docs/escher/
 /caratula.jpg
 /icono.png
 /pattern_shares/

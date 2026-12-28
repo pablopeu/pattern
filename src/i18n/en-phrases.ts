@@ -1,5 +1,18 @@
 /** Frases de interfaz (clave = texto en español). Ampliar al traducir componentes. */
 export const englishPhrases: Record<string, string> = {
+  'Referencias visuales': 'Visual references',
+  'Las obras de M. C. Escher y sus reproducciones quedan fuera de la licencia del código.': 'The code licence does not cover the works of M. C. Escher or their reproductions.',
+  'Derechos y licencias': 'Rights and licensing',
+  'Peces en la portada de Virtual Realities': 'Fish on the cover of Virtual Realities',
+  'Transición entre aves y peces': 'Transition between birds and fish',
+  'Lagartos alrededor de un centro': 'Lizards around a centre',
+  'Peces de tres colores': 'Fish in three colours',
+  'Aves naranjas y grises': 'Orange and grey birds',
+  'Aves rojas y blancas': 'Red and white birds',
+  'Estudio de peces con silueta aislada': 'Fish study with an isolated silhouette',
+  'Dos estudios de peces': 'Two fish studies',
+  'Páginas con motivos marinos y aves': 'Pages with marine motifs and birds',
+  'Tres estudios con aves y crustáceos': 'Three studies with birds and crustaceans',
   'Encastres': 'Interlocking shapes',
   'El cielo entre las alas': 'Sky Between Wings',
   'Antenas de seda': 'Silken Antennae',

@@ -130,6 +130,47 @@ const otherReferences = [
   ],
 ] as const;
 
+const escherStudies = [
+  ['1.webp', 'Peces en la portada de Virtual Realities'],
+  ['2.webp', 'Transición entre aves y peces'],
+  ['3.webp', 'Lagartos alrededor de un centro'],
+  ['4.webp', 'Peces de tres colores'],
+  ['5.avif', 'Aves naranjas y grises'],
+  ['6.jpg', 'Aves rojas y blancas'],
+  ['7.webp', 'Estudio de peces con silueta aislada'],
+  ['8.webp', 'Dos estudios de peces'],
+  ['9.jpg', 'Páginas con motivos marinos y aves'],
+  ['10.jpg', 'Tres estudios con aves y crustáceos'],
+] as const;
+
+function VisualReferences() {
+  return (
+    <section className="visual-references">
+      <h3>M. C. Escher · {tr('Referencias visuales')}</h3>
+      <div className="reference-images">
+        {escherStudies.map(([file, caption]) => {
+          const url = `${import.meta.env.BASE_URL}references/escher/${file}`;
+          return (
+            <a key={file} href={url} target="_blank" rel="noopener noreferrer" title={tr(caption)}>
+              <img src={url} alt={tr(caption)} decoding="async" />
+            </a>
+          );
+        })}
+      </div>
+      <p>
+        © The M.C. Escher Company.{' '}
+        {tr(
+          'Las obras de M. C. Escher y sus reproducciones quedan fuera de la licencia del código.',
+        )}
+      </p>
+      <a href="https://mcescher.com/licensing/" target="_blank" rel="noopener noreferrer">
+        {tr('Derechos y licencias')}
+        <ExternalLink size={13} aria-hidden="true" />
+      </a>
+    </section>
+  );
+}
+
 export function ReferencesDialog({ onClose }: { onClose: () => void }) {
   return (
     <Modal label={tr('Repositorios y referencias')} className="references-modal" onClose={onClose}>
@@ -139,8 +180,11 @@ export function ReferencesDialog({ onClose }: { onClose: () => void }) {
           <X size={20} />
         </button>
       </header>
-      <p className="help-text">Fuentes consultadas y bibliotecas que hacen posible Patterns.</p>
+      <p className="help-text">
+        {tr('Fuentes consultadas y bibliotecas que hacen posible Patterns.')}
+      </p>
       <div className="references-scroll" tabIndex={0} aria-label={tr('Listado de referencias')}>
+        <VisualReferences />
         {[
           ['Repositorios consultados', consultedRepositories],
           ['Bibliotecas del estudio', libraries],

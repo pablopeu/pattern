@@ -5,9 +5,9 @@ import { lazyExample } from '../lazy-entry';
 import { contour, period, pitch, type Wing } from './profiles';
 import { drawing } from './engraving';
 
-const fleet = ['#196375', '#aa3c27', '#f9eac1', '#e7ad50'];
-const garden = ['#f78761', '#ffe2a1', '#563470', '#185970'];
-const crossover = ['#226080', '#185562', '#ed873c', '#ffd274'];
+const fleet = ['#427f86', '#82b9ac', '#f9eac8', '#df6949'];
+const garden = ['#ebb543', '#ffedac', '#8a709f', '#c2abd7'];
+const crossover = ['#4674a0', '#84afc9', '#e99145', '#ffdb90'];
 const designs = [
   {
     id: 'print-flockflight',
@@ -48,8 +48,7 @@ function flock(design: (typeof designs)[number]) {
   const bodies: Geometry[] = [],
     wash: string[] = [],
     ink: string[] = [],
-    gold: string[] = [],
-    eyes: string[] = [];
+    gold: string[] = [];
   const paired = species[0] !== species[1];
   const centerButterfly = !paired && species[0] === 'moth';
   for (let row = 0; row < species.length; row++) {
@@ -72,12 +71,11 @@ function flock(design: (typeof designs)[number]) {
         transform,
         fill: colors[i],
         stroke: '#101919',
-        strokeWidth: 0.54,
+        strokeWidth: 0.68,
       });
       wash.push(move(plate.wash, transform));
       ink.push(move(plate.ink, transform));
       gold.push(move(plate.gold, transform));
-      eyes.push(move(plate.cuts, transform));
     }
   }
   const layer = (name: string, d: string[], fill: string): Geometry => ({
@@ -90,9 +88,9 @@ function flock(design: (typeof designs)[number]) {
   });
   pattern.sourceGeometry = [
     ...bodies,
-    { ...layer('Medias tintas', wash, '#741d0f'), fillOpacity: 0.28 },
+    { ...layer('Medias tintas', wash, '#372630'), fillOpacity: 0.18 },
     layer('Talla', ink, '#131c30'),
-    { ...layer('Luces', [...gold, ...eyes], '#fff3ca'), fillRule: 'evenodd' },
+    { ...layer('Luces', gold, '#fff3ca'), fillRule: 'evenodd' },
   ];
   pattern.placementTransform = multiply(rotate(angle), scale(size));
   pattern.symmetryMode = 'own';

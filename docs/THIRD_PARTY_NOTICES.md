@@ -142,3 +142,12 @@ Fuentes adicionales consultadas (sin material redistribuido): einarwh/escher-wor
 Openclipart 167216 (escena submarina rasterizada, analizada sin integrar),
 Paulo Henrique Siqueira · tessellation (sólo recursos raster). Detalle completo
 en docs/ESCHER_VECTOR_SOURCES.md.
+
+## M. C. Escher · Referencias visuales
+
+Las diez imágenes de `public/references/escher/` se reproducen en la sección
+Referencias. Incluyen reproducciones de obras de M. C. Escher, una portada y
+páginas de publicaciones. Obras de M. C. Escher © The M.C. Escher Company.
+Los derechos de las fotografías y ediciones corresponden a sus respectivos
+titulares. La licencia del código no se extiende a estas imágenes.
+[Información sobre derechos de reproducción](https://mcescher.com/licensing/).

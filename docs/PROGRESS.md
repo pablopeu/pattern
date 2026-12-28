@@ -1766,3 +1766,14 @@ Lámina verificada en LAN (124 instancias) y galería a 390 y 1440 px.
 FAST e INTEGRATION PASS, 1223 unitarias, 245 E2E y 8 estáticas en raíz.
 Evidencia en `.runtime/qa/2026-12-28T16-04-18-283Z-c19921ad/report.json`.
 Pendiente la valoración visual de Pablo sobre la lectura de ambas especies.
+
+## Paletas y Referencias · 28 de diciembre
+
+Tres pares complementarios y trazos interiores reducidos en Encastres.
+Diez copias en public/references/escher con créditos y enlace de derechos.
+Originales en docs/escher, sin modificar. Imágenes verificadas en LAN en
+español e inglés, escritorio y móvil. FAST, INTEGRATION y FULL PASS.
+1223 unitarias, 245 E2E, 8 estáticas por instalación. Evidencia en
+`.runtime/qa/2026-12-28T16-18-57-212Z-a43da6ad/report.json`.
+Próximo incremento solicitado por Pablo, convertir cada dibujo de las diez
+referencias en un estudio independiente, separando las páginas con varios.

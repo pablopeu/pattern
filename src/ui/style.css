@@ -2257,6 +2257,17 @@ input[type='color']::-webkit-color-swatch {
 .references-scroll a span { min-width:0; }
 .references-scroll a svg { flex-shrink:0; }
 .references-scroll p { font-size:12px; color:var(--muted); margin:5px 0 0; }
+.visual-references { padding-bottom:14px; border-bottom:1px solid var(--line); }
+.reference-images { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.reference-images a { background:#f6f3e9; border-radius:4px; }
+.reference-images img { width:100%; aspect-ratio:1; object-fit:contain; border-radius:inherit; }
+.reference-images a:hover, .reference-images a:focus-visible { outline:2px solid var(--ink); }
+.visual-references > a { margin-top:6px; text-decoration:underline; }
+@media (max-width:520px) {
+  .reference-images { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .reference-images a:last-child { grid-column:1 / -1; }
+  .reference-images a:last-child img { aspect-ratio:3; }
+}
 .references-notices { margin-top:20px; margin-bottom:4px; }
 .isohedral-gallery { width:900px; }
 .isohedral-gallery header p { margin:6px 0 0; font-size:12px; color:var(--muted); }
