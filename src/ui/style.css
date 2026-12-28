@@ -3216,3 +3216,35 @@ input[type='color']::-webkit-color-swatch {
 .simple-symmetry-chips .wide-button {
   grid-column: 1 / -1;
 }
+
+/* In the print collection the picture takes the space left by its caption.
+   Keep every disk intact. Periodic prints extend to the four edges. */
+.print-gallery .example-card {
+  padding: 0 0 10px;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 5px;
+}
+.print-gallery .example-card img {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  max-height: none;
+  border-radius: 0;
+  object-fit: cover;
+}
+.print-gallery .example-card .example-category,
+.print-gallery .example-card small { display: none; }
+.print-gallery .example-card strong,
+.print-gallery .example-card .example-description {
+  margin-inline: 12px;
+}
+.print-gallery .example-card strong { margin-top: 4px; font-size: 15px; }
+.print-gallery .example-card .example-description { font-size: 12px; }
+@media (max-height: 520px) {
+  .print-gallery .example-card .example-description { display: none; }
+  .print-gallery .example-card strong { margin-top: 0; font-size: 13px; }
+}
+@media (min-height: 521px) {
+  .print-gallery .example-card .example-description { min-height: 2.5em; }
+}

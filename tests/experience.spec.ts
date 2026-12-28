@@ -183,7 +183,7 @@ test('integridad: idioma, tema y modo no modifican un proyecto complejo ni el hi
   const context = await browser.newContext({ locale: 'es-AR', storageState: { cookies: [], origins: [] } });
   const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 950 });
-  await page.goto(base);
+  await page.goto(new URL('?collection=archive', base).href);
   await ready(page);
   // Proyecto complejo real: ejemplo recurrente de la galería.
   await page.locator('.main-menu summary').click();

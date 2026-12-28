@@ -33,7 +33,7 @@ async function settledSource(page: Page) {
   return (await model(page))!.patterns[0].sourceGeometry;
 }
 async function load(page: Page) {
-  await page.goto('/');
+  await page.goto('/?collection=archive');
   await model(page);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();

@@ -7,7 +7,7 @@ import {
 } from '../examples/reference-builders';
 import { serialize, parseProject } from '../persistence/schema';
 import { buildScene } from '../patterns/engine';
-import { exampleCatalog } from '../examples/catalog';
+import { learningArchive as exampleCatalog } from '../examples/learning';
 
 const studies = {
   'gallery-spiral-lizards': spiralLizards,
@@ -68,7 +68,7 @@ describe('estudios de referencia del incremento de galería', () => {
     }
   });
 
-  test('el catálogo publica los cuatro estudios una sola vez', () => {
+  test('el archivo interno conserva los cuatro estudios una sola vez', () => {
     for (const id of Object.keys(studies)) {
       const entries = exampleCatalog.filter((entry) => entry.id === id);
       expect(entries).toHaveLength(1);

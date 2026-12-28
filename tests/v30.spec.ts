@@ -50,7 +50,7 @@ for (const viewport of [
 ]) {
   test(`v3 galería y controles de composición accesibles ${viewport.width}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/?collection=archive');
     const before = await project(page);
     const dialog = await gallery(page);
     const overflow = await dialog.evaluate((el) => ({

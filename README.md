@@ -138,9 +138,13 @@ links to the repositories consulted and the studio's libraries.
 
 ## Usage examples
 
-### Fish, birds, recursion and spirals
+### Twenty-five original prints
 
-Open **File → Example gallery** to browse 25 editable studies. Select **Prints** to see how the same pair of carp can fill a plane or spiral towards a point.
+Open **File → Example gallery**. Search for a subject, or choose **Engravings** for repeating patterns, **Whirlpools** for circular compositions and **Prints** for the two original carp studies.
+
+[![The 25 prints in the gallery](docs/images/estampas.svg)](docs/images/estampas.svg)
+
+Try opening [Midnight](docs/examples/print-midnight.pattern.json) and [Forest Watch](docs/examples/print-watch.pattern.json) in turn. The same owl appears in rows and in a six-armed spiral. Trace the tips of its ears to find the next bird’s feet. In [Home Port](docs/examples/print-home.pattern.json), follow the alternating lighthouses and sailboats towards the centre.
 
 [![Eye of the Tide, eight spirals of indigo and amber carp](public/examples/gallery-maelstrom.png)](docs/images/gallery-maelstrom.svg)
 
@@ -153,6 +157,11 @@ Open **File → Example gallery** to browse 25 editable studies. Select **Prints
 **Countercurrent** shows the flat pattern. Each snout cuts into the next tail. The dorsal fins share a curve with the bellies in the next row. Hide the details to see the fit of the two silhouettes.
 
 [Download the editable pattern](docs/examples/gallery-countercurrent.pattern.json) · [View the SVG](docs/images/gallery-countercurrent.svg)
+
+<details>
+<summary>Technical exercises from the teaching archive</summary>
+
+The following studies are preserved as editable files. Download a JSON and open it in the studio.
 
 **Fish · Square limit of functional geometry** uses the credited vector data
 from *Programming with Escher*. One source and 412 instances form the classic
@@ -171,7 +180,7 @@ It is a finite artistic exercise: spaces are intentional. For continuous
 interlocks, choose the **Figurative** category or the Poincaré examples with
 shared edges.
 
-![Self-similar rosette from the new gallery](public/examples/gallery-spiral.png)
+![Self-similar rosette from the teaching archive](public/examples/gallery-spiral.png)
 
 [Download the rosette](docs/examples/gallery-spiral.pattern.json).
 
@@ -348,9 +357,11 @@ Its flat source lets you keep editing the silhouettes and colours.
 If a computation exceeds the budget, reduce the window or the compression, or
 increase the projection tolerance. Cancelling keeps all the flat work.
 
+</details>
+
 ### Explore a motif without losing the original drawing
 
-In **File → Example gallery**, open **Blue birds · IH44** or draw your own motif. Enter **Symmetries → Explore all symmetries**. Hover p1, p4m and p6m and confirm an option. Thumbnails update with your motif; the selection, the tool and the sources stay available. [Download this example project](docs/examples/studio-symmetry.json).
+In **File → Example gallery**, open **The Canopy** or draw your own motif. Enter **Symmetries → Explore all symmetries**. Hover p1, p4m and p6m and confirm an option. Thumbnails update with your motif; the selection, the tool and the sources stay available. [Download this example project](docs/examples/studio-symmetry.json).
 
 Design and Pattern are emphasis views of the same document. **Split view** shows one editable cell, centred on the left, and the repetition on the right. Both share the zoom, including the wheel. Opening it fits the cell to the available space. **One cell** shows it on a single canvas, also from Pattern mode. The cell stays centred both here and in split; zoom works with buttons or Ctrl + wheel. To pan, go back to the repeated pattern. Patterns without a periodic cell show the full motif. Sets can inherit the main symmetry, have their own or stay free.
 
@@ -459,7 +470,7 @@ If there is already work, creating or opening another project, loading an exampl
 
 ![Confirmation before replacing the current work](docs/images/work-protection.png)
 
-The File gallery gathers twenty-five editable examples and keeps eight quick accesses. Opening examples or creating projects keeps the previous ones in **This browser's library**. The visible logo uses the local `src/assets/icono.png` file supplied by the user.
+The File gallery gathers twenty-five editable examples. Opening examples or creating projects keeps the previous ones in **This browser's library**. The visible logo uses the local `src/assets/icono.png` file supplied by the user.
 
 ## Scope and limits
 
@@ -765,9 +776,13 @@ enlaces a los repositorios consultados y las bibliotecas del estudio.
 
 ## Ejemplos de uso
 
-### Peces, aves, recursión y espirales
+### Veinticinco estampas originales
 
-En **Archivo → Galería de ejemplos** hay 25 estudios editables. Elegí **Estampas** para ver cómo la misma pareja de carpas puede cubrir el plano o formar un remolino.
+Abrí **Archivo → Galería de ejemplos**. Podés buscar un motivo o elegir **Grabados** para ver los patrones planos, **Remolinos** para las composiciones circulares y **Estampas** para las dos obras originales de carpas.
+
+[![Las 25 obras de la galería](docs/images/estampas.svg)](docs/images/estampas.svg)
+
+Probá abrir [Medianoche](docs/examples/print-midnight.pattern.json) y [La guardia del bosque](docs/examples/print-watch.pattern.json). El mismo búho aparece en filas y en una espiral de seis brazos. Seguí la punta de las orejas hasta encontrar las patas del ave vecina. En [Puerto de regreso](docs/examples/print-home.pattern.json) se alternan faros y veleros alrededor del centro.
 
 [![El ojo de la marea, ocho espirales de carpas de índigo y ámbar](public/examples/gallery-maelstrom.png)](docs/images/gallery-maelstrom.svg)
 
@@ -781,9 +796,14 @@ En **Contracorriente** se ve el patrón plano. Cada hocico recorta la cola del p
 
 [Descargar el patrón editable](docs/examples/gallery-countercurrent.pattern.json) · [Ver el SVG](docs/images/gallery-countercurrent.svg)
 
+<details>
+<summary>Ejercicios técnicos del archivo de aprendizaje</summary>
+
+Los siguientes estudios se conservan como archivos editables. Descargá el JSON que te interese y abrilo en el estudio.
+
 **Peces · Límite cuadrado de geometría funcional** usa los datos vectoriales
-acreditados de *Programming with Escher*. Una fuente y412 instancias forman la
-construcción clásica. En **Simetrías → Composición**, la profundidad0–5 cambia
+acreditados de *Programming with Escher*. Una fuente y 412 instancias forman la
+construcción clásica. En **Simetrías → Composición**, la profundidad 0–5 cambia
 el detalle; **Editar motivo fuente** permite modificar el pez. Los datos y su
 licencia GPL3 se conservan en el repositorio y en los avisos; JSON y SVG llevan
 su procedencia. No se incluye una imagen del grabado.
@@ -798,7 +818,7 @@ Es un ensayo artístico finito: los espacios son intencionales. Para encastres
 continuos, elegí la categoría **Figurativas** o los ejemplos de Poincaré con
 bordes compartidos.
 
-![Roseta autosimilar de la nueva galería](public/examples/gallery-spiral.png)
+![Roseta autosimilar del archivo de aprendizaje](public/examples/gallery-spiral.png)
 
 [Descargar la roseta](docs/examples/gallery-spiral.pattern.json).
 
@@ -974,9 +994,11 @@ completo. Su fuente plana permite seguir editando las siluetas y los colores.
 Si un cálculo supera el presupuesto, reducí la ventana o la compresión, o aumentá
 la tolerancia de proyección. Cancelar conserva todo el trabajo plano.
 
+</details>
+
 ### Explorar un motivo sin perder el dibujo original
 
-En **Archivo → Galería de ejemplos**, abrí **Aves azules · IH44** o dibujá tu propio motivo. Entrá en **Simetrías → Explorar todas las simetrías**. Pasá por p1, p4m y p6m y confirmá una opción. Las miniaturas se actualizan con tu motivo; la selección, la herramienta y las fuentes siguen disponibles. [Descargar este proyecto de ejemplo](docs/examples/studio-symmetry.json).
+En **Archivo → Galería de ejemplos**, abrí **El dosel** o dibujá tu propio motivo. Entrá en **Simetrías → Explorar todas las simetrías**. Pasá por p1, p4m y p6m y confirmá una opción. Las miniaturas se actualizan con tu motivo; la selección, la herramienta y las fuentes siguen disponibles. [Descargar este proyecto de ejemplo](docs/examples/studio-symmetry.json).
 
 Diseño y Patrón son vistas de énfasis del mismo documento. **Vista dividida** muestra una celda editable, centrada a la izquierda, y la repetición a la derecha. Ambas comparten el zoom, incluso con la rueda. Al abrirla se ajusta la celda al espacio disponible. **Una celda** permite verla en un solo lienzo, también desde el modo Patrón. La celda queda centrada tanto aquí como en split; el zoom funciona con botones o Ctrl + rueda. Para desplazarte, volvé al patrón repetido. En patrones sin celda periódica se muestra el motivo completo. Los conjuntos pueden heredar la simetría principal, tener una propia o permanecer libres.
 
@@ -1094,7 +1116,7 @@ Si ya hay trabajo, crear o abrir otro proyecto, cargar un ejemplo o recuperar un
 
 ![Confirmación antes de reemplazar el trabajo actual](docs/images/work-protection.png)
 
-La galería de Archivo reúne veinticinco ejemplos editables y conserva ocho accesos rápidos. Abrir ejemplos o crear proyectos conserva los anteriores en **Biblioteca de este navegador**. El logo visible usa el archivo local `src/assets/icono.png` aportado por el usuario.
+La galería de Archivo reúne veinticinco ejemplos editables. Abrir ejemplos o crear proyectos conserva los anteriores en **Biblioteca de este navegador**. El logo visible usa el archivo local `src/assets/icono.png` aportado por el usuario.
 
 ## Alcances y límites
 

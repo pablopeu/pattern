@@ -12,6 +12,8 @@ try {
     (await import('/src/examples/catalog.ts')).exampleCatalog.map((e) => e.id),
   );
   const only = process.env.CAPTURE_ONLY ? new Set(process.env.CAPTURE_ONLY.split(',')) : null;
+  const sheet = process.argv.includes('--sheet');
+  const prints = [];
   for (const id of ids) {
     if (only && !only.has(id)) continue;
     const result = await page.evaluate(async (id) => {
@@ -109,11 +111,76 @@ try {
         w = image.width * factor,
         h = image.height * factor;
       ctx.drawImage(image, (640 - w) / 2, (640 - h) / 2, w, h);
-      return { json: serialize(p), png: canvas.toDataURL('image/png').split(',')[1], report };
+      return {
+        svg,
+        title: p.metadata.name,
+        json: serialize(p),
+        png: canvas.toDataURL('image/png').split(',')[1],
+        report,
+      };
     }, id);
+    if (sheet) {
+      prints.push(result);
+      continue;
+    }
     await writeFile(`public/examples/${id}.png`, Buffer.from(result.png, 'base64'));
     await writeFile(`docs/examples/${id}.pattern.json`, result.json + '\n');
     console.log(JSON.stringify({ id, report: result.report ?? 'scene' }));
+  }
+  if (sheet) {
+    // Embed the actual exported paths, isolating each print's local fragment IDs.
+    const svg = await page.evaluate(
+      (items) => {
+        const ns = 'http://www.w3.org/2000/svg',
+          columns = 5,
+          width = 1620,
+          height = 20 + 354 * Math.ceil(items.length / columns);
+        const doc = document.implementation.createDocument(ns, 'svg');
+        const root = doc.documentElement;
+        root.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        const background = doc.createElementNS(ns, 'rect');
+        background.setAttribute('width', '100%');
+        background.setAttribute('height', '100%');
+        background.setAttribute('fill', '#f9f6ed');
+        root.append(background);
+        items.forEach(({ svg, title }, index) => {
+          const x = 20 + 320 * (index % columns),
+            y = 20 + 354 * Math.floor(index / columns);
+          const art = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+          if (art.localName !== 'svg') throw Error(title);
+          art.querySelectorAll('metadata, title').forEach((node) => node.remove());
+          art.querySelectorAll('[id]').forEach((node) => {
+            node.id = 'p' + index + '-' + node.id;
+          });
+          for (const node of art.querySelectorAll('use')) {
+            for (const attr of node.attributes)
+              if (attr.localName === 'href' && attr.value.startsWith('#')) {
+                attr.value = '#p' + index + '-' + attr.value.slice(1);
+              }
+          }
+          for (const [key, value] of Object.entries({
+            x,
+            y,
+            width: 300,
+            height: 300,
+            overflow: 'hidden',
+          }))
+            art.setAttribute(key, String(value));
+          const label = doc.createElementNS(ns, 'text');
+          label.textContent = title;
+          label.setAttribute('x', String(x + 150));
+          label.setAttribute('y', String(y + 327));
+          label.setAttribute('text-anchor', 'middle');
+          label.setAttribute('font-family', 'Georgia,serif');
+          label.setAttribute('font-size', '19');
+          label.setAttribute('fill', '#1c322c');
+          root.append(art, label);
+        });
+        return new XMLSerializer().serializeToString(doc);
+      },
+      prints.map(({ svg, title }) => ({ svg, title })),
+    );
+    await writeFile('docs/images/estampas.svg', svg + '\n');
   }
 } finally {
   await browser.close();

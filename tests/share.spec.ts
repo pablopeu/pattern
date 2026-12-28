@@ -46,7 +46,7 @@ async function model(page: Page) {
   return page.evaluate(async () => (await import('/src/persistence/storage.ts')).recover());
 }
 async function openFish(page: Page) {
-  await page.goto('/');
+  await page.goto('/?collection=archive');
   await model(page);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();

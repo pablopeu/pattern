@@ -1709,3 +1709,35 @@ inicia otro incremento. Monitor conserva timer real, secundaria sólo avisa.
   unitarias 1196, E2E 239, build, estáticas 8, compartir y carga diferida.
   Evidencia en .runtime/qa/2026-12-28T03-10-32-671Z-d7b8488c/report.json.
 - Se conservan los estudios históricos. Queda abierta la valoración artística.
+
+
+## 2026-12-28 · Sustitución de la galería pública
+
+- 16 matrices de dibujo originales en `src/examples/prints/` y 19 paletas.
+  Dos siluetas, cada una con cinco capas editables, producen 16 grabados y
+  siete composiciones circulares. En las parejas mixtas coinciden los perfiles
+  laterales. Se mantienen Contracorriente y El ojo de la marea.
+- Las curvas del borde opuesto invierten orden y controles. En las rosetas
+  se proyectan los nodos y sus tangentes, con una cantidad finita de niveles.
+  La prueba de las 25 obras revisa archivos portátiles, área en plano y
+  coincidencia interior de las cúbicas, sin exigir vecinos fuera del contorno
+  finito. Se comparan controles directamente para evitar errores de redondeo.
+- Correcciones tras la revisión a escala de impresión y el muestreo del borde
+  de las tintas. Se ajustaron la cola y el surtidor de las ballenas, la punta
+  de la pala, las alas, las viseras y los detalles de las lámparas.
+- Las 23 fichas anteriores se conservan en learning.ts y learning-metadata.json.
+  La navegación interna de aprendizaje usa `?collection=archive` sólo en loopback.
+  Los ensayos históricos apuntan allí y conservan sus verificaciones. Los archivos
+  existentes y los IDs siguen disponibles para reabrir proyectos.
+- Tarjetas ampliadas, imágenes periódicas a sangre y remolinos completos, búsqueda
+  localizada sin tildes. Verificado en LAN en ambos idiomas incluso con el
+  parámetro del archivo, 25 miniaturas por idioma en orden, sin descargar el
+  catálogo histórico. Capturas de revisión a 390, 812, 1366 y 1440 px.
+  `node scripts/capture-gallery.mjs --sheet` genera la lámina desde el exportador
+  SVG. Comprobados 25 títulos y 989 instancias visibles por HTTP en LAN.
+- FAST PASS 466 s (2026-12-28T14-01-55-799Z-d66cb853), INTEGRATION PASS 56 s
+  (2026-12-28T14-09-41-910Z-632484ee), FULL PASS 163 s. Evidencia final en
+  `.runtime/qa/2026-12-28T14-10-54-444Z-efee543b/report.json`, 37 pruebas de
+  infraestructura, 1219 unitarias, 242 E2E reutilizadas de 32 archivos,
+  validadores independientes y 8 pruebas estáticas en raíz y 8 en subcarpeta.
+  Cupo primario sin datos en el monitor. Pendiente de revisión artística en LAN.

@@ -130,7 +130,7 @@ test('cámaras cancela cálculo real, reintenta y conserva la fuente', async ({ 
 test('galería regenera el ejemplo de bordes compartidos y permite editar la fuente', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?collection=archive');
   await model(page);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();

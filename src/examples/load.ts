@@ -8,6 +8,10 @@ export async function loadExample(id: string, signal?: AbortSignal): Promise<Pro
   signal?.throwIfAborted();
   const entry = curatedCatalog.find((example) => example.id === id);
   if (entry) return entry.create();
+  const { learningArchive } = await import('./learning');
+  signal?.throwIfAborted();
+  const lesson = learningArchive.find((example) => example.id === id);
+  if (lesson) return lesson.create();
   const { compositionExample } = await import('./archive');
   signal?.throwIfAborted();
   return compositionExample(id);

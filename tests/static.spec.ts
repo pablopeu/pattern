@@ -77,7 +77,7 @@ test('v3 estático: ejemplos originales, receta portable y raster sin Internet',
     }
     return route.continue();
   });
-  await page.goto(baseURL!);
+  await page.goto(new URL('?collection=archive', baseURL!).href);
   await expect(page.locator('.save-indicator')).toHaveText(/Guardado local/);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();
@@ -364,7 +364,7 @@ test('Poincaré estático: galería, worker y SVG físico sin Internet', async (
     }
     return route.continue();
   });
-  await page.goto(baseURL!);
+  await page.goto(new URL('?collection=archive', baseURL!).href);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();
   const gallery = page.getByRole('dialog', { name: 'Galería de ejemplos', exact: true });
@@ -403,7 +403,7 @@ test('disco artístico estático: miniatura/worker/SVG desde subcarpeta sin Inte
     }
     return route.continue();
   });
-  await page.goto(baseURL!);
+  await page.goto(new URL('?collection=archive', baseURL!).href);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();
   const gallery = page.getByRole('dialog', { name: 'Galería de ejemplos', exact: true });
@@ -440,7 +440,7 @@ test('cámaras estáticas: galería y worker con bordes compartidos sin Internet
     }
     return route.continue();
   });
-  await page.goto(baseURL!);
+  await page.goto(new URL('?collection=archive', baseURL!).href);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();
   const gallery = page.getByRole('dialog', { name: 'Galería de ejemplos', exact: true });

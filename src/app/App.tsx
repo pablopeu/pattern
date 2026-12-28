@@ -35,7 +35,7 @@ const DiskDialog = deferDialog(async () => ({ default: (await import('../ui/Disk
 const SphereDialog = deferDialog(async () => ({ default: (await import('../ui/SphereDialog')).SphereDialog }));
 const AnimationDialog = deferDialog(async () => ({ default: (await import('../ui/AnimationDialog')).AnimationDialog }));
 const ShareDialog = deferDialog(async () => ({ default: (await import('../ui/ShareDialog')).ShareDialog }));
-const ExampleGallery = deferDialog(async () => ({ default: (await import('../ui/ExampleGallery')).ExampleGallery }));
+const ExampleGallery = deferDialog(async () => (await import('../ui/ExampleGallery')).loadGallery());
 const ReferencesDialog = deferDialog(async () => ({ default: (await import('../ui/ReferencesDialog')).ReferencesDialog }));
 const IsohedralGallery = deferDialog(async () => ({ default: (await import('../ui/IsohedralGallery')).IsohedralGallery }));
 const ExportDialog = deferDialog(async () => ({ default: (await import('../ui/ExportDialog')).ExportDialog }));

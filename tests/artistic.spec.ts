@@ -212,7 +212,7 @@ test('disco artístico cancela un worker real y vuelve a generar sin perder la f
 test('galería artística carga dos fuentes originales y sus miniaturas derivadas reales', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?collection=archive');
   await model(page);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();

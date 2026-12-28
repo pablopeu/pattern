@@ -12,6 +12,7 @@ import { newTiling } from '../tiling/tiles';
 import { apply, multiply, rotate, translate } from '../geometry/matrix';
 import { axesFingerprint, collectFillInputs, createTileFill, fillContext } from '../fill/service';
 import { drawingStyle } from '../app/styles';
+import { learningArchive } from '../examples/learning';
 import { exampleCatalog } from '../examples/catalog';
 
 function fixture() {
@@ -37,7 +38,9 @@ describe('composición integrada con fuente/archivos/Scene', () => {
   it('los ejemplos originales son portables y reproducen la misma disposición', () => {
     expect(exampleCatalog).toHaveLength(25);
     expect(new Set(exampleCatalog.map((e) => e.id)).size).toBe(25);
-    for (const entry of exampleCatalog.filter((e) => e.featured && e.artwork === 'original')) {
+    for (const entry of [...exampleCatalog, ...learningArchive].filter(
+      (e) => e.featured && e.artwork === 'original',
+    )) {
       const project = entry.create(),
         restored = parseProject(serialize(project));
       expect(project.metadata.example?.artwork).toBe('original');

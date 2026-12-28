@@ -10,7 +10,7 @@ for (const width of [1440, 390])
     page,
   }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
-    await page.goto('/');
+    await page.goto('/?collection=archive');
     await model(page);
     await page.locator('.main-menu summary').click();
     await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();

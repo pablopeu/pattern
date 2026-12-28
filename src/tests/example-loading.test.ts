@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import snapshot from '../examples/catalog-metadata.json';
+import { learningArchive } from '../examples/learning';
+import lessons from '../examples/learning-metadata.json';
 import { curatedCatalog } from '../examples/curated';
 import { exampleCards } from '../examples/metadata';
 import { lazyExample } from '../examples/lazy-entry';
@@ -13,6 +15,14 @@ describe('catálogo bajo demanda', () => {
       ({ create: _create, thumbnail: _thumbnail, ...metadata }) => metadata,
     );
     expect(actual).toEqual(snapshot);
+    expect(
+      learningArchive.map(({ create: _create, thumbnail: _thumbnail, ...metadata }) => metadata),
+    ).toEqual(lessons);
+    expect(lessons).toHaveLength(23);
+    for (const { id } of lessons) {
+      expect(existsSync(`public/examples/${id}.png`)).toBe(true);
+      expect(exampleCards.some((card) => card.id === id)).toBe(false);
+    }
     expect(exampleCards).toHaveLength(25);
     for (const card of exampleCards) {
       expect(existsSync(`public/examples/${card.id}.png`)).toBe(true);
@@ -38,7 +48,8 @@ describe('catálogo bajo demanda', () => {
   });
 
   it('cada selección construye sólo el estudio solicitado y produce identidades independientes', async () => {
-    const spies = curatedCatalog.map((entry) => vi.spyOn(entry, 'create'));
+    const all = [...curatedCatalog, ...learningArchive];
+    const spies = all.map((entry) => vi.spyOn(entry, 'create'));
     try {
       const id = 'gallery-cutting';
       const a = await loadExample(id),
@@ -46,7 +57,7 @@ describe('catálogo bajo demanda', () => {
       expect(a.metadata.example?.id).toBe(id);
       expect(b.metadata.id).not.toBe(a.metadata.id);
       expect(b.patterns[0].sourceGeometry[0].id).not.toBe(a.patterns[0].sourceGeometry[0].id);
-      for (const [index, entry] of curatedCatalog.entries())
+      for (const [index, entry] of all.entries())
         expect(spies[index]).toHaveBeenCalledTimes(entry.id === id ? 2 : 0);
     } finally {
       for (const spy of spies) spy.mockRestore();
@@ -60,7 +71,7 @@ describe('catálogo bajo demanda', () => {
   });
 
   it('una selección cancelada no construye su proyecto al finalizar la importación', async () => {
-    const entry = curatedCatalog.find((example) => example.id === 'gallery-cutting')!;
+    const entry = learningArchive.find((example) => example.id === 'gallery-cutting')!;
     const create = vi.spyOn(entry, 'create');
     try {
       const controller = new AbortController();

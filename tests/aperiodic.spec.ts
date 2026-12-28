@@ -81,7 +81,7 @@ for (const viewport of [
 test('Spectre: ejemplo, edición de fuente, copias, exportación y regreso al motivo', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?collection=archive');
   await model(page);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();

@@ -58,7 +58,7 @@ test('explorar sólo descarga metadatos; cancelar la selección no carga un estu
     await gate.waiting;
     await route.continue();
   });
-  await page.goto('/');
+  await page.goto('/?collection=archive');
   const before = await model(page);
   await gallery(page);
   const dialog = page.getByRole('dialog', { name: 'Galería de ejemplos', exact: true });

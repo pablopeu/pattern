@@ -21,7 +21,7 @@ for (const viewport of [
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/?collection=archive');
     const before = await project(page),
       dialog = await gallery(page);
     await dialog.getByLabel('Categoría de ejemplos', { exact: true }).selectOption('Figurativas');
@@ -63,7 +63,7 @@ for (const viewport of [
 test('pez: borde enlazado actualiza silueta en vivo, conserva detalles y pasa a composición', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?collection=archive');
   await project(page);
   const dialog = await gallery(page);
   await dialog.getByLabel('Buscar ejemplos', { exact: true }).fill('IH43');
@@ -96,7 +96,9 @@ test('pez: borde enlazado actualiza silueta en vivo, conserva detalles y pasa a 
   expect(p.patterns[0].sourceGeometry).toHaveLength(original.length);
   expect(p.patterns[0].sourceGeometry.slice(1)).toEqual(details);
   await expect(page.locator('.studio-canvas [data-tiled-pattern]')).toHaveCount(0);
-  await expect(page.locator(`.studio-canvas defs path[fill="${original[0].fill}"]`).first()).toBeAttached();
+  await expect(
+    page.locator(`.studio-canvas defs path[fill="${original[0].fill}"]`).first(),
+  ).toBeAttached();
   await page.screenshot({ path: '.runtime/figurative-to-composition.png' });
   await page.reload();
   p = (await project(page))!;
@@ -119,6 +121,81 @@ for (const [name, id] of [
     expect(before.sourceGeometry).toHaveLength(10);
     await page.reload();
     expect((await project(page))!.patterns[0]).toEqual(before);
+    await expect(page.locator('.studio-canvas use').first()).toBeAttached();
+  });
+}
+
+test('la colección pública presenta 25 obras y permite explorar sin abrir un estudio', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const before = await project(page);
+  const dialog = await gallery(page);
+  const titles = new Set<string>();
+  const next = dialog.getByRole('button', { name: 'Más ejemplos' });
+  for (let i = 0; i < 7; i++) {
+    const images = dialog.locator('.example-card img');
+    await expect(images).toHaveCount(i === 6 ? 1 : 4);
+    const urls = await images.evaluateAll(async (nodes) =>
+      Promise.all(
+        nodes.map(async (item) => {
+          const img = item as HTMLImageElement;
+          await img.decode();
+          return {
+            url: img.src,
+            width: img.naturalWidth,
+            height: img.getBoundingClientRect().height,
+          };
+        }),
+      ),
+    );
+    for (const { url, width, height } of urls) {
+      expect(url).toMatch(
+        /\/examples\/(print-[a-z]+|gallery-maelstrom|gallery-countercurrent)\.png$/,
+      );
+      expect(width).toBeGreaterThanOrEqual(640);
+      expect(height).toBeGreaterThan(170);
+      titles.add(url);
+    }
+    if (i < 6) await next.click();
+  }
+  expect(titles.size).toBe(25);
+  await expect(next).toBeDisabled();
+  const input = dialog.getByLabel('Buscar ejemplos');
+  for (const [query, name] of [
+    ['buhos', 'La guardia del bosque'],
+    ['obreros', 'Bajo tierra'],
+    ['soldados', 'Cambio de guardia'],
+    ['radios', 'Onda corta'],
+    ['palas', 'La huerta'],
+  ]) {
+    await input.fill(query);
+    await expect(
+      dialog.getByRole('button', { name: 'Abrir ejemplo ' + name, exact: true }),
+    ).toBeVisible();
+  }
+  await input.fill('IH43');
+  await expect(dialog.locator('.example-card')).toHaveCount(0);
+  await dialog.getByRole('button', { name: 'Cerrar galería de ejemplos' }).click();
+  expect(await project(page)).toEqual(before);
+});
+
+for (const [query, id] of [
+  ['reloj', 'print-time'],
+  ['búhos', 'print-watch'],
+]) {
+  test(`la galería abre, guarda y recupera ${id}`, async ({ page }) => {
+    await page.goto('/');
+    await project(page);
+    const dialog = await gallery(page);
+    await dialog.getByLabel('Buscar ejemplos').fill(query);
+    await dialog.locator('.example-card').first().click();
+    await expect.poll(async () => (await project(page))?.metadata.example?.id).toBe(id);
+    const initial = (await project(page))!.patterns[0];
+    expect(initial.sourceGeometry).toHaveLength(10);
+    await page.reload();
+    expect((await project(page))!.patterns[0]).toEqual(initial);
     await expect(page.locator('.studio-canvas use').first()).toBeAttached();
   });
 }

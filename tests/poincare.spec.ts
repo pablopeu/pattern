@@ -159,7 +159,7 @@ test('Poincaré cancela trabajo real del worker, mantiene la fuente y permite re
 test('galería Poincaré ofrece ejemplos reales y permite volver a sus fuentes editables', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?collection=archive');
   await model(page);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();

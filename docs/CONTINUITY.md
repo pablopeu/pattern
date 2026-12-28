@@ -1,5 +1,15 @@
 # Continuidad de Pattern Studio
 
+## Galería de 25 estampas · 28 de diciembre
+
+23 obras nuevas (16 grabados y 7 remolinos) más las dos carpas. Archivo de
+aprendizaje separado para las 23 fichas históricas y sus regresiones. Lámina
+vectorial en `docs/images/estampas.svg`. Verificación LAN en español e inglés,
+25 obras sin fichas antiguas. FAST, INTEGRATION y FULL PASS. Evidencia final
+`.runtime/qa/2026-12-28T14-10-54-444Z-efee543b/report.json` con 1219 unitarias,
+242 E2E reutilizadas de 32 archivos y 8 estáticas por instalación. Sigue
+pendiente la apreciación visual de Pablo. Servicios 4173 y 4174 activos.
+
 ## Estampas · 28 de diciembre
 
 El ojo de la marea abre la galería. Contracorriente muestra la pareja plana.

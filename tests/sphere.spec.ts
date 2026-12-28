@@ -105,7 +105,7 @@ test('esfera derivada: sólidos geodésicos, textura artística, vista y persist
 test('la galería abre el ejemplo esférico con la vista derivada activa', async ({ page }) => {
   test.setTimeout(90000);
   await page.setViewportSize({ width: 1440, height: 950 });
-  await page.goto('/');
+  await page.goto('/?collection=archive');
   await model(page);
   await page.locator('.main-menu summary').click();
   await page.getByRole('button', { name: 'Galería de ejemplos', exact: true }).click();
