@@ -129,6 +129,8 @@ export function useStudio() {
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
   const replace = useCallback((p: Project) => {
+    // Commit the pending status with the edit, before passive effects run.
+    if (hydrated.current && ref.current !== p) setSaved('Guardando…');
     ref.current = p;
     setProject(p);
   }, []);
@@ -224,15 +226,23 @@ export function useStudio() {
       return;
     }
     setSaved('Guardando…');
+    // Cancelling the debounce cannot cancel a write already inside IndexedDB.
+    let active = true;
     const timer = setTimeout(() => {
       autosave(project)
-        .then(() => setSaved('Guardado local'))
+        .then(() => {
+          if (active && ref.current === project) setSaved('Guardado local');
+        })
         .catch((e) => {
+          if (!active || ref.current !== project) return;
           setSaved('Error de guardado');
           setMessage(`El almacenamiento local falló: ${e.message}. Guardá un archivo JSON.`);
         });
     }, 600);
-    return () => clearTimeout(timer);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, [project, loaded]);
   useEffect(() => {
     const start = (e: PointerEvent) => {

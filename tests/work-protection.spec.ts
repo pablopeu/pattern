@@ -213,3 +213,51 @@ test('autosave inválido rechaza sin reemplazar last ni la copia del proyecto', 
   expect(result.last).toEqual(result.expected);
   expect(result.archived).toEqual(result.expected);
 });
+
+test('una confirmación tardía no marca como guardada la siguiente edición', async ({ page }) => {
+  await page.goto('/');
+  await model(page);
+  // Defer only delivery of the IndexedDB completion event. Both writes must
+  // still reach the real database and the second one must survive a reload.
+  await page.evaluate(() => {
+    const pending: IDBTransaction[] = [];
+    const original = IDBDatabase.prototype.transaction;
+    IDBDatabase.prototype.transaction = function (...args) {
+      const tx = original.apply(this, args);
+      if (this.name === 'pattern-studio' && tx.mode === 'readwrite') {
+        tx.addEventListener(
+          'complete',
+          (event) => {
+            event.stopImmediatePropagation();
+            pending.push(tx);
+          },
+          { once: true },
+        );
+      }
+      return tx;
+    };
+    Object.assign(window, {
+      pendingWrites: () => pending.length,
+      acknowledge: () => pending.shift()!.dispatchEvent(new Event('complete')),
+    });
+  });
+  const add = page.getByRole('button', { name: 'Crear polígono regular', exact: true });
+  const pending = () => page.evaluate(() => Reflect.get(window, 'pendingWrites')());
+  const acknowledge = () => page.evaluate(() => Reflect.get(window, 'acknowledge')());
+  await add.click();
+  await expect.poll(pending).toBe(1);
+  await add.click();
+  await expect.poll(pending).toBe(2);
+  await acknowledge();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  await expect(page.locator('.save-indicator')).toHaveText('Guardando…', { timeout: 1000 });
+  await acknowledge();
+  expect((await model(page))!.patterns[0].sourceGeometry).toHaveLength(2);
+  await page.reload();
+  expect((await model(page))!.patterns[0].sourceGeometry).toHaveLength(2);
+});

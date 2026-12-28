@@ -1,5 +1,16 @@
 # Continuidad de Pattern Studio
 
+## Autoguardado · 28 de diciembre
+
+En QA de GitHub 52367455608, snap.spec.ts leyó un solo relleno mientras el
+lienzo mostraba dos y el indicador decía Guardado local. Se reprodujo la
+confirmación tardía con transacciones reales de IndexedDB. Cada edición
+marca el guardado pendiente y descarta avisos de escrituras anteriores.
+La nueva prueba falló antes del cambio. Después, 6/6 ejecuciones dirigidas
+y FAST, INTEGRATION, FULL PASS. 1225 unitarias, 247 E2E y 8 estáticas por
+instalación. Evidencia en `.runtime/qa/2026-12-28T20-10-26-889Z-f51222b8/report.json`.
+La nueva ejecución remota queda pendiente de notificación de GitHub.
+
 ## Aves y peces y Bandada naranja · 28 de diciembre
 
 Dos versiones del pez con cola bifurcada, aleta y perfil nuevo. Reconstrucción

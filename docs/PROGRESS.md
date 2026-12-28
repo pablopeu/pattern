@@ -1797,3 +1797,14 @@ regeneradas y verificadas en LAN. FAST e INTEGRATION PASS. 1225 unitarias,
 246 E2E y 8 estáticas en raíz. Evidencia en
 `.runtime/qa/2026-12-28T19-19-25-239Z-8ec56106/report.json`.
 Pendiente la valoración artística de Pablo. Los 14 estudios son adaptaciones.
+
+## Autoguardado · 28 de diciembre
+
+En QA de GitHub 52367455608, snap.spec.ts leyó un solo relleno mientras el
+lienzo mostraba dos y el indicador decía Guardado local. Se reprodujo la
+confirmación tardía con transacciones reales de IndexedDB. Cada edición
+marca el guardado pendiente y descarta avisos de escrituras anteriores.
+La nueva prueba falló antes del cambio. Después, 6/6 ejecuciones dirigidas
+y FAST, INTEGRATION, FULL PASS. 1225 unitarias, 247 E2E y 8 estáticas por
+instalación. Evidencia en `.runtime/qa/2026-12-28T20-10-26-889Z-f51222b8/report.json`.
+La nueva ejecución remota queda pendiente de notificación de GitHub.
