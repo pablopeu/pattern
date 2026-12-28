@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 7,
+  "drawingStyle": {
+    "stroke": "#233b2d",
+    "fill": "#3b82f6",
+    "strokeWidth": 0.65,
+    "strokeCap": "round",
+    "strokeJoin": "round",
+    "miterLimit": 10,
+    "opacity": 1,
+    "fillOpacity": 1,
+    "strokeOpacity": 1,
+    "fillRule": "evenodd",
+    "strokeDash": [],
+    "strokeDashOffset": 0,
+    "strokeProfile": {
+      "version": 1,
+      "kind": "uniform",
+      "points": [
+        {
+          "at": 0,
+          "width": 1
+        },
+        {
+          "at": 1,
+          "width": 1
+        }
+      ]
+    }
+  },
+  "stylePresets": [],
+  "palette": {
+    "colors": [],
+    "recent": [],
+    "favorites": []
+  },
+  "mainSymmetry": {
+    "family": "none",
+    "group": "none",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "orientation": 0,
+    "width": 60,
+    "height": 60,
+    "angle": 90,
+    "sectors": 8,
+    "center": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "mainSymmetryProfiles": {},
+  "metadata": {
+    "id": "f4c308a8-9415-4536-85ec-3922a85b3bb0",
+    "name": "Paso de gigantes",
+    "createdAt": "2026-12-28T14:00:38.620Z",
+    "updatedAt": "2026-12-28T14:00:38.620Z",
+    "example": {
+      "id": "print-giants",
+      "description": "Una caravana de elefantes con orejas en abanico.",
+      "category": "Grabados",
+      "artwork": "original",
+      "author": "Pattern Studio",
+      "validity": "ARTISTIC",
+      "references": [],
+      "construction": "Dos matrices de cinco tintas sobre una red de traslaciones."
+    }
+  },
+  "documentUnits": "mm",
+  "patterns": [
+    {
+      "id": "9afb53c2-8ae9-4547-938b-fd037980cab6",
+      "name": "Paso de gigantes",
+      "sourceGeometry": [
+        {
+          "id": "f382c52a-2fe6-4c1b-8ae4-05fcf86646dd",
+          "name": "1 · Silueta",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            -80,
+            -40
+          ],
+          "stroke": "#301732",
+          "fill": "#723557",
+          "strokeWidth": 0.76,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M0 0C8.666666666666668 -6 18 -6.333333333333334 28 -1C40 6 61 -8 80 0C73.33333333333333 6 71.33333333333333 13.666666666666666 74 23C80 37 84 46 72 53C68.66666666666667 57 69 60.666666666666664 73 64C79 69.33333333333333 84.33333333333333 68.66666666666667 89 62L86 72L80 80C61 72 40 86 28 79C18 73.66666666666667 8.666666666666668 74 0 80L6 72L9 62C4.333333333333333 68.66666666666667 -1 69.33333333333333 -7 64C-11 60.666666666666664 -11.333333333333334 57 -8 53C4 46 0 37 -6 23C-8.666666666666666 13.666666666666666 -6.666666666666667 6 0 0Z"
+        },
+        {
+          "id": "4b8aff26-5f2f-4ddf-afb2-2039b0fe6dad",
+          "name": "1 · Segunda tinta",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            -80,
+            -40
+          ],
+          "stroke": "none",
+          "fill": "#b76a85",
+          "strokeWidth": 0.2,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M15 7C29 -10 55 12 68 6C73 25 60 45 41 52Q31 48 15 7Z M-5 21C11 35 14 54 -6 62L-8 57C8 47 0 30 -5 21Z M24 56L37 43L60 51L64 68L31 76Z"
+        },
+        {
+          "id": "0db1da8b-38fe-459f-9642-ec9cd4c70c70",
+          "name": "1 · Luz",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            -80,
+            -40
+          ],
+          "stroke": "none",
+          "fill": "#f6ceb0",
+          "strokeWidth": 0.2,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M14 3Q22 -1 39 6L27 12L18 26L12 21Z M3 27C26 37 17 60 -6 52Q10 52 3 27Z M20 13Q40 1 60 10Q49 13 26 18Z M39 48Q54 42 65 21Q63 43 39 48Z M11 68L25 47L32 54L19 70Z M3 15a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z"
+        },
+        {
+          "id": "ab49adfb-a8eb-4aa3-b386-1c2dd2a15572",
+          "name": "1 · Grabado",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            -80,
+            -40
+          ],
+          "stroke": "none",
+          "fill": "#301732",
+          "strokeWidth": 0.2,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M0 10Q8 4 16 12Q6 9 0 14Z M1 14Q9 11 16 17L12 17Q4 21 1 14Z M4 20L14 19L10 21Z M15 24Q21 12 34 13C19 19 31 40 40 52Q22 39 22 26Q28 55 2 62Q17 51 16 38Z M-8 55Q-3 54 0 58Q1 62 -6 61Z M0 29Q12 35 5 47Q8 37 0 29Z M26 65L40 51L54 60L42 60L37 74Z M58 57L66 40L71 51L67 68L66 56Z M30 17Q43 11 62 13Q42 14 30 17Z M31 20.5Q44 15 60 17.5Q43 18 31 20.5Z M32 24Q45 19 58 22Q44 22 32 24Z M33 27.5Q46 23 56 26.5Q45 26 33 27.5Z M34 31Q47 27 54 31Q46 30 34 31Z M35 34.5Q48 31 52 35.5Q47 34 35 34.5Z M36 38Q49 35 50 40Q48 38 36 38ZM-4 22l6 -1l-6 2.4Z M-3 26l6 -1l-6 2.4Z M-2 30l6 -1l-6 2.4Z M-1 34l6 -1l-6 2.4Z M0 38l6 -1l-6 2.4ZM12 71a2 3 0 1 0 4 0a2 3 0 1 0 -4 0Z M17 71a2 3 0 1 0 4 0a2 3 0 1 0 -4 0Z M22 71a2 3 0 1 0 4 0a2 3 0 1 0 -4 0Z"
+        },
+        {
+          "id": "863f8f89-1fc0-43d9-903f-d26201670053",
+          "name": "1 · Reservas",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            -80,
+            -40
+          ],
+          "stroke": "none",
+          "fill": "#ffefd2",
+          "strokeWidth": 0.2,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M4.8 15a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM-6.4 58a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0ZM21.85 12a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M24.85 18a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M27.85 24a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M30.85 30a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M33.85 36a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M36.85 42a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0ZM10 22Q21 30 16 40L15 31Z M34 55L42 58L40 63Z M68 20Q65 35 55 41Q64 30 68 20Z M41 68L44 62L55 67Z"
+        },
+        {
+          "id": "527f74f1-f3a5-4f64-aea4-afc22b8a2a4b",
+          "name": "2 · Silueta",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -40
+          ],
+          "stroke": "#113a4f",
+          "fill": "#63b7ad",
+          "strokeWidth": 0.76,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M0 0C8.666666666666668 -6 18 -6.333333333333334 28 -1C40 6 61 -8 80 0C73.33333333333333 6 71.33333333333333 13.666666666666666 74 23C80 37 84 46 72 53C68.66666666666667 57 69 60.666666666666664 73 64C79 69.33333333333333 84.33333333333333 68.66666666666667 89 62L86 72L80 80C61 72 40 86 28 79C18 73.66666666666667 8.666666666666668 74 0 80L6 72L9 62C4.333333333333333 68.66666666666667 -1 69.33333333333333 -7 64C-11 60.666666666666664 -11.333333333333334 57 -8 53C4 46 0 37 -6 23C-8.666666666666666 13.666666666666666 -6.666666666666667 6 0 0Z"
+        },
+        {
+          "id": "168b3572-7fd1-48e5-a256-fe83de7cd2fa",
+          "name": "2 · Segunda tinta",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -40
+          ],
+          "stroke": "none",
+          "fill": "#197c7b",
+          "strokeWidth": 0.2,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M15 7C29 -10 55 12 68 6C73 25 60 45 41 52Q31 48 15 7Z M-5 21C11 35 14 54 -6 62L-8 57C8 47 0 30 -5 21Z M24 56L37 43L60 51L64 68L31 76Z"
+        },
+        {
+          "id": "d1a8b3a8-ea87-49f2-966c-c550377ebca2",
+          "name": "2 · Luz",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -40
+          ],
+          "stroke": "none",
+          "fill": "#f6e5bd",
+          "strokeWidth": 0.2,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M14 3Q22 -1 39 6L27 12L18 26L12 21Z M3 27C26 37 17 60 -6 52Q10 52 3 27Z M20 13Q40 1 60 10Q49 13 26 18Z M39 48Q54 42 65 21Q63 43 39 48Z M11 68L25 47L32 54L19 70Z M3 15a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z"
+        },
+        {
+          "id": "95e73479-043b-483b-800f-cb02cc785278",
+          "name": "2 · Grabado",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -40
+          ],
+          "stroke": "none",
+          "fill": "#113a4f",
+          "strokeWidth": 0.2,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M0 10Q8 4 16 12Q6 9 0 14Z M1 14Q9 11 16 17L12 17Q4 21 1 14Z M4 20L14 19L10 21Z M15 24Q21 12 34 13C19 19 31 40 40 52Q22 39 22 26Q28 55 2 62Q17 51 16 38Z M-8 55Q-3 54 0 58Q1 62 -6 61Z M0 29Q12 35 5 47Q8 37 0 29Z M26 65L40 51L54 60L42 60L37 74Z M58 57L66 40L71 51L67 68L66 56Z M30 17Q43 11 62 13Q42 14 30 17Z M31 20.5Q44 15 60 17.5Q43 18 31 20.5Z M32 24Q45 19 58 22Q44 22 32 24Z M33 27.5Q46 23 56 26.5Q45 26 33 27.5Z M34 31Q47 27 54 31Q46 30 34 31Z M35 34.5Q48 31 52 35.5Q47 34 35 34.5Z M36 38Q49 35 50 40Q48 38 36 38ZM-4 22l6 -1l-6 2.4Z M-3 26l6 -1l-6 2.4Z M-2 30l6 -1l-6 2.4Z M-1 34l6 -1l-6 2.4Z M0 38l6 -1l-6 2.4ZM12 71a2 3 0 1 0 4 0a2 3 0 1 0 -4 0Z M17 71a2 3 0 1 0 4 0a2 3 0 1 0 -4 0Z M22 71a2 3 0 1 0 4 0a2 3 0 1 0 -4 0Z"
+        },
+        {
+          "id": "b38fd34d-d599-4c66-bad7-432168bcd9ba",
+          "name": "2 · Reservas",
+          "kind": "compound",
+          "nodes": [],
+          "closed": true,
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -40
+          ],
+          "stroke": "none",
+          "fill": "#ffffcc",
+          "strokeWidth": 0.2,
+          "strokeCap": "round",
+          "strokeJoin": "round",
+          "miterLimit": 10,
+          "opacity": 1,
+          "fillOpacity": 1,
+          "strokeOpacity": 1,
+          "fillRule": "nonzero",
+          "strokeDash": [],
+          "strokeDashOffset": 0,
+          "strokeProfile": {
+            "version": 1,
+            "kind": "uniform",
+            "points": [
+              {
+                "at": 0,
+                "width": 1
+              },
+              {
+                "at": 1,
+                "width": 1
+              }
+            ]
+          },
+          "visible": true,
+          "locked": false,
+          "pathData": "M4.8 15a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM-6.4 58a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0ZM21.85 12a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M24.85 18a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M27.85 24a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M30.85 30a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M33.85 36a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z M36.85 42a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0ZM10 22Q21 30 16 40L15 31Z M34 55L42 58L40 63Z M68 20Q65 35 55 41Q64 30 68 20Z M41 68L44 62L55 67Z"
+        }
+      ],
+      "generator": {
+        "kind": "motif",
+        "version": 1,
+        "seed": 42,
+        "count": 12,
+        "rows": 4,
+        "columns": 4,
+        "spacing": 22,
+        "offset": 0.5,
+        "aspectRatio": 1,
+        "staggerAxis": "rows",
+        "rotation": 0,
+        "scale": 1,
+        "scaleRatio": 0.9,
+        "amplitude": 6,
+        "frequency": 3,
+        "phase": 0,
+        "radius": 28,
+        "ratio": 0.35,
+        "distribution": "rectangular",
+        "periodicWarp": true,
+        "placements": [
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "visible": true,
+      "symmetryMode": "own",
+      "symmetryProfiles": {},
+      "placementTransform": [
+        0.7724090936184249,
+        -0.10855501874885104,
+        0.10855501874885104,
+        0.7724090936184249,
+        0,
+        0
+      ],
+      "symmetry": {
+        "family": "wallpaper",
+        "group": "p1",
+        "origin": {
+          "x": 0,
+          "y": 0
+        },
+        "orientation": -8,
+        "width": 124.80000000000001,
+        "height": 62.400000000000006,
+        "angle": 90,
+        "sectors": 8,
+        "center": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "regions": [],
+  "applications": [],
+  "preferences": {
+    "styleDefaultsFollowSelection": true,
+    "stylePanelPinned": false,
+    "fillCloseTolerance": 0,
+    "fillLinkedDefault": true,
+    "structureVisible": false,
+    "structureOpacity": 0.22,
+    "grid": false,
+    "snap": false,
+    "snapRadiusPx": 8,
+    "snapNodes": true,
+    "guides": false,
+    "split": false,
+    "background": "#301732",
+    "fundamental": false,
+    "axes": false,
+    "centers": false,
+    "continuity": false,
+    "outside": false,
+    "sourceView": false,
+    "repetitionView": "extended"
+  }
+}
