@@ -1,3 +1,4 @@
+import { ImageOverlayProvider } from '../ui/ImageOverlay';
 import { useProjectFiles } from './useProjectFiles';
 import { ProjectFileInputs, ProjectSaveDialogs, ProjectImportDialogs } from './ProjectFileDialogs';
 import {
@@ -590,6 +591,7 @@ export default function App() {
           </button>
         </div>
       </header>
+      <ImageOverlayProvider>
       <main className={`workspace ${collapsed ? 'panel-collapsed' : ''}`}>
         <nav className="tool-rail" aria-label={tr('Herramientas y categorías')}>
           <div className="category-rail" role="group" aria-label={message('rail.categories')}>
@@ -935,6 +937,7 @@ export default function App() {
           </nav>
         </div>
       </main>
+      </ImageOverlayProvider>
       <SiteFooter />
       <ProjectFileInputs files={files} />
       {s.message && (

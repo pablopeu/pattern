@@ -1,3 +1,4 @@
+import { ImageOverlay, OverlayControl } from '../ui/ImageOverlay';
 import { useCanvasViewport, PIXELS_PER_MM, centeredView } from './useCanvasViewport';
 import { finiteGenerator, isAperiodic } from '../aperiodic/model';
 import { generatedBounds } from '../composition/generated';
@@ -1808,6 +1809,7 @@ export function Canvas({
                 ))}
             </g>
           ))}
+        <ImageOverlay viewport={actualView} preview={previewOnly} />
         {!s.project.preferences.structureVisible &&
           s.project.preferences.guides &&
           !editorOnly &&
@@ -2208,6 +2210,7 @@ export function Canvas({
         <button aria-label={tr('Ajustar al patrón')} title={tr('Ajustar al patrón')} onClick={() => fit(true)}>
           <Scan size={17} />
         </button>
+        <OverlayControl compact />
         <i />
         {!editorOnly && s.mode !== 'apply' && (
           <>

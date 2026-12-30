@@ -1,3 +1,4 @@
+import { ImageOverlayPanel } from './ImageOverlay';
 import { GirihPanel, activateGirih } from './GirihPanel';
 import { sceneLayers } from '../patterns/layers';
 import { AperiodicPanel, activateAperiodic } from './AperiodicPanel';
@@ -326,6 +327,7 @@ export function Panels({
         </div>
       )}
       <div ref={scrollRef} className={`panel-scroll context-${category}`}>
+        {category === 'layers' && <ImageOverlayPanel />}
         {category === 'layers' && tab === 'design' && s.mode !== 'apply' && (
           <div className="pattern-set-list" aria-label={tr('Conjuntos de composición')}>
             <p className="help-text">

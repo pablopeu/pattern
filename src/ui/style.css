@@ -3259,3 +3259,47 @@ input[type='color']::-webkit-color-swatch {
 @media (min-height: 521px) {
   .print-gallery .example-card .example-description { min-height: 2.5em; }
 }
+
+/* Local tracing guide, independent of the editable layers. */
+.canvas-container:has(.image-overlay) .empty-canvas { display: none; }
+.overlay-panel { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 12px; }
+.overlay-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  border-radius: 6px;
+}
+.overlay-panel .overlay-add, .overlay-panel details button {
+  width: 100%;
+  background: var(--ui-accent-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.overlay-panel button:hover { color: var(--ui-accent); border-color: currentColor; }
+.overlay-row { display: flex; align-items: center; gap: 3px; }
+.overlay-row button { width: 28px; padding: 0; }
+.overlay-row img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 5px;
+  margin-right: 5px;
+  background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 / 10px 10px;
+}
+.overlay-row div { flex: 1; min-width: 0; }
+.overlay-row span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.overlay-panel label:not(.overlay-anchor) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+.overlay-panel label span:last-child { text-align: right; }
+.overlay-panel input[type=range] { grid-column: 1 / -1; grid-row: 2; min-width: 0; width: 100%; margin: 0; accent-color: var(--ui-accent); }
+.overlay-anchor { display: flex; gap: 6px; align-items: center; }
+.overlay-panel summary { cursor: pointer; margin: 10px 0; }
+.overlay-panel p { font-size: 11px; margin: 8px 0 0; color: var(--muted); }

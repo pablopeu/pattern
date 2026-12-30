@@ -375,6 +375,19 @@ increase the projection tolerance. Cancelling keeps all the flat work.
 
 </details>
 
+### Preview a print on a T-shirt
+
+Open **Sky Between Wings** in the gallery. Save the [T-shirt template](docs/images/plantilla-remera.png)
+and load it from **Layers → Add image overlay**. Set **Image opacity** to 100% to see the
+print through the transparent area. Pan and zoom to choose which part of the print to show.
+
+![A bird pattern seen through a transparent T-shirt template](docs/images/overlay.png)
+
+Use the eye to hide the image without losing its opacity setting. For tracing, lower the
+opacity and enable **Anchor to drawing** so the image moves and scales with the drawing.
+**Size and position** adjusts the image independently. PNG, WebP and JPEG files stay in
+the current tab until you remove them or reload. Projects and exports omit this guide.
+
 ### Explore a motif without losing the original drawing
 
 In **File → Example gallery**, open **The Canopy** or draw your own motif. Enter **Symmetries → Explore all symmetries**. Hover p1, p4m and p6m and confirm an option. Thumbnails update with your motif; the selection, the tool and the sources stay available. [Download this example project](docs/examples/studio-symmetry.json).
@@ -1027,6 +1040,19 @@ Si un cálculo supera el presupuesto, reducí la ventana o la compresión, o aum
 la tolerancia de proyección. Cancelar conserva todo el trabajo plano.
 
 </details>
+
+### Probar un estampado en una remera
+
+Abrí **El cielo entre las alas** en la galería. Guardá la [plantilla de remera](docs/images/plantilla-remera.png)
+y cargala desde **Capas → Superponer imagen**. Llevá **Opacidad de la imagen** al 100 % para
+ver el estampado por la abertura transparente. Desplazá el patrón y cambiá el zoom para elegir el encuadre.
+
+![Patrón de aves visto a través de una plantilla de remera transparente](docs/images/overlay.png)
+
+El ojo oculta la imagen y conserva la opacidad elegida. Para calcar, bajá la opacidad y
+activá **Anclar al dibujo** para que la imagen acompañe el zoom y el desplazamiento.
+En **Tamaño y posición** podés ajustar la imagen por separado. La guía admite PNG, WebP y
+JPEG y queda en la pestaña hasta que la quites o recargues. Se excluye del proyecto y de las exportaciones.
 
 ### Explorar un motivo sin perder el dibujo original
 

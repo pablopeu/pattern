@@ -1808,3 +1808,17 @@ La nueva prueba falló antes del cambio. Después, 6/6 ejecuciones dirigidas
 y FAST, INTEGRATION, FULL PASS. 1225 unitarias, 247 E2E y 8 estáticas por
 instalación. Evidencia en `.runtime/qa/2026-12-28T20-10-26-889Z-f51222b8/report.json`.
 La nueva ejecución remota queda pendiente de notificación de GitHub.
+
+## Imagen superpuesta · 30 de diciembre de 2026
+
+Capas permite cargar una guía PNG, WebP o JPEG con opacidad, visibilidad,
+escala y posición. Por defecto queda fija en pantalla. Anclar al dibujo
+la vincula a las coordenadas del lienzo. Vive en la pestaña hasta quitarla
+o recargar, fuera del proyecto, el historial y las exportaciones.
+README incluye la plantilla de remera y una captura real con El cielo entre las alas.
+
+FAST, INTEGRATION y FULL PASS. 1225 unitarias, 248 E2E, 37 de infraestructura
+y 8 estáticas por instalación. Prueba adicional en LAN con vista dividida,
+escala, opacidad cero, eliminación y descarga de SVG sin la guía.
+Evidencia en `.runtime/qa/2026-12-30T19-28-46-683Z-a5992077/report.json`.
+Pendiente la revisión visual de Pablo en LAN.
